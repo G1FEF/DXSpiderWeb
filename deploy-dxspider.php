@@ -1,0 +1,143 @@
+<?php
+
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
+require_once __DIR__ . '/update-dxspider.php';
+
+function deploymentCommand(array $command, array $allowedStatuses = [0]): void
+{
+    $process = proc_open(
+        $command,
+        [0 => ['file', '/dev/null', 'r'], 1 => ['pipe', 'w'], 2 => ['redirect', 1]],
+        $pipes,
+    );
+    if (!is_resource($process)) {
+        throw new RuntimeException("Could not start {$command[0]}.");
+    }
+    stream_copy_to_stream($pipes[1], STDOUT);
+    fclose($pipes[1]);
+    $status = proc_close($process);
+    if (!in_array($status, $allowedStatuses, true)) {
+        throw new RuntimeException("{$command[0]} exited with status $status.");
+    }
+}
+
+function insideDirectory(string $path, string $directory): bool
+{
+    return $path === $directory || str_starts_with($path, rtrim($directory, '/') . '/');
+}
+
+function removeDeploymentStage(string $stage): void
+{
+    $files = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($stage, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST,
+    );
+    foreach ($files as $file) {
+        if ($file->isDir() && !$file->isLink()) {
+            rmdir($file->getPathname());
+        } else {
+            unlink($file->getPathname());
+        }
+    }
+    rmdir($stage);
+}
+
+function deployWebsite(array $args): int
+{
+    $dryRun = ($args[0] ?? '') === '--dry-run';
+    if ($dryRun) {
+        array_shift($args);
+    }
+    if (count($args) !== 2) {
+        fwrite(STDERR, "Usage: php deploy-dxspider.php [--dry-run] /path/to/web-root /path/to/private-state\n");
+        return 2;
+    }
+    requireUpdaterRuntime();
+    if (!$dryRun && !stream_isatty(STDIN)) {
+        throw new RuntimeException('Run the deployment in a terminal to review and confirm it, or use --dry-run.');
+    }
+
+    [$webArgument, $stateArgument] = $args;
+    $web = realpath($webArgument);
+    $checkout = __DIR__;
+    if ($web === false || !is_dir($web) || (!$dryRun && !is_writable($web))) {
+        throw new RuntimeException('Use an existing web root that the deployment account can write to.');
+    }
+    if (insideDirectory($web, $checkout) || insideDirectory($checkout, $web)) {
+        throw new RuntimeException('Keep the checkout and the live web root in separate directories.');
+    }
+    $state = updaterStateDirectory($stateArgument);
+    if (insideDirectory($state, $web)) {
+        throw new RuntimeException('Keep the updater state directory outside the web root.');
+    }
+
+    $lock = acquireUpdaterLock($state);
+    if ($lock === null) {
+        throw new RuntimeException('The updater or another deployment is running. Try again when it finishes.');
+    }
+
+    $stage = null;
+    try {
+        if (git('-C', $checkout, 'status', '--porcelain', '--untracked-files=no') !== '') {
+            throw new RuntimeException('Commit or otherwise resolve tracked changes before deploying.');
+        }
+        deploymentCommand(['git', '-C', $checkout, 'pull', '--ff-only']);
+        $commit = git('-C', $checkout, 'rev-parse', '--short', 'HEAD');
+
+        $path = $state . '/deploy-' . bin2hex(random_bytes(8));
+        if (!mkdir($path, 0700)) {
+            throw new RuntimeException('Could not create the staging directory.');
+        }
+        $stage = $path;
+        $archive = $stage . '/public.tar';
+        deploymentCommand(['git', '-C', $checkout, 'archive', '--format=tar', '-o', $archive, 'HEAD', 'public/']);
+        deploymentCommand(['tar', '-xf', $archive, '-C', $stage]);
+
+        $public = $stage . '/public';
+        echo "Checking staged website from Git commit $commit.\n";
+        if (updateHomepages($public . '/index.html', $state, false) !== 0) {
+            throw new RuntimeException('The staged updater reported errors. Resolve them before publishing.');
+        }
+
+        echo "\nDifferences between the live and staged site\n";
+        deploymentCommand(['diff', '-ru', $web, $public], [0, 1]);
+
+        $transfer = ['-rci', '--delay-updates', $public . '/', rtrim($web, '/') . '/'];
+        echo "\nFiles that would be published\n";
+        deploymentCommand(['rsync', '--dry-run', ...$transfer]);
+        if ($dryRun) {
+            echo "Preview complete. The live site was not changed.\n";
+        } else {
+            echo "\nType deploy to publish these files: ";
+            if (trim((string) fgets(STDIN)) === 'deploy') {
+                deploymentCommand(['rsync', ...$transfer]);
+                echo "Published Git commit $commit with the staged version and link updates.\n";
+            } else {
+                echo "Deployment cancelled.\n";
+            }
+        }
+
+        removeDeploymentStage($stage);
+        return 0;
+    } catch (Throwable $error) {
+        if ($stage !== null && is_dir($stage)) {
+            fwrite(STDERR, "Staging files kept at $stage\n");
+        }
+        throw $error;
+    } finally {
+        fclose($lock);
+    }
+}
+
+try {
+    exit(deployWebsite(array_slice($argv, 1)));
+} catch (Throwable $error) {
+    fwrite(STDERR, 'DXSpider deployment: ' . $error->getMessage() . "\n");
+    exit(2);
+}

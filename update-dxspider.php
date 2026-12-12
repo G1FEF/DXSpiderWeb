@@ -283,45 +283,80 @@ function updateHomepages(string $page, string $state, bool $dryRun): int
     return $issues === [] ? 0 : 1;
 }
 
-try {
-    $args = array_slice($argv, 1);
+function requireUpdaterRuntime(): void
+{
+    if (PHP_VERSION_ID < 80400 || !class_exists(Dom\HTMLDocument::class)
+        || !extension_loaded('curl') || !function_exists('proc_open')) {
+        throw new RuntimeException('PHP 8.4 CLI with DOM, cURL and proc_open is required.');
+    }
+}
+
+function updaterStateDirectory(string $path): string
+{
+    if (!is_dir($path) && !mkdir($path, 0700, true) && !is_dir($path)) {
+        throw new RuntimeException('Could not create the private state directory.');
+    }
+    $state = realpath($path);
+    if ($state === false || !is_writable($state)) {
+        throw new RuntimeException('Could not access the private state directory.');
+    }
+    return $state;
+}
+
+/** @return resource|null */
+function acquireUpdaterLock(string $state)
+{
+    $lock = fopen($state . '/update.lock', 'c');
+    if ($lock === false) {
+        throw new RuntimeException('Could not open the updater lock.');
+    }
+    if (flock($lock, LOCK_EX | LOCK_NB, $wouldBlock)) {
+        return $lock;
+    }
+
+    fclose($lock);
+    if ($wouldBlock) {
+        return null;
+    }
+    throw new RuntimeException('Could not acquire the updater lock.');
+}
+
+function runUpdater(array $args): int
+{
     $dryRun = ($args[0] ?? '') === '--dry-run';
     if ($dryRun) {
         array_shift($args);
     }
     if (count($args) !== 2) {
         fwrite(STDERR, "Usage: php update-dxspider.php [--dry-run] /path/to/index.html /path/to/private-state\n");
-        exit(2);
+        return 2;
     }
-    if (PHP_VERSION_ID < 80400 || !class_exists(Dom\HTMLDocument::class)
-        || !extension_loaded('curl') || !function_exists('proc_open')) {
-        throw new RuntimeException('PHP 8.4 CLI with DOM, cURL and proc_open is required.');
-    }
+
+    requireUpdaterRuntime();
     [$pageArgument, $stateArgument] = $args;
     $page = realpath($pageArgument);
     if ($page === false || !is_file($page) || is_link($pageArgument)) {
         throw new RuntimeException('The homepage must be an existing regular file.');
     }
-    if (!is_dir($stateArgument) && !mkdir($stateArgument, 0700, true) && !is_dir($stateArgument)) {
-        throw new RuntimeException('Could not create the private state directory.');
-    }
-    $state = realpath($stateArgument);
-    if ($state === false || !is_writable($state)) {
-        throw new RuntimeException('Could not access the private state directory.');
-    }
-    $lock = fopen($state . '/update.lock', 'c');
-    if ($lock === false) {
-        throw new RuntimeException('Could not open the updater lock.');
-    }
-    if (!flock($lock, LOCK_EX | LOCK_NB, $wouldBlock)) {
-        if ($wouldBlock) {
-            exit(0);
-        }
-        throw new RuntimeException('Could not acquire the updater lock.');
+
+    $state = updaterStateDirectory($stateArgument);
+    $lock = acquireUpdaterLock($state);
+    if ($lock === null) {
+        return 0;
     }
 
-    exit(updateHomepages($page, $state, $dryRun));
-} catch (Throwable $error) {
-    fwrite(STDERR, 'DXSpider updater: ' . $error->getMessage() . "\n");
-    exit(2);
+    try {
+        return updateHomepages($page, $state, $dryRun);
+    } finally {
+        fclose($lock);
+    }
+}
+
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+    try {
+        exit(runUpdater(array_slice($argv, 1)));
+    } catch (Throwable $error) {
+        fwrite(STDERR, 'DXSpider updater: ' . $error->getMessage() . "\n");
+        exit(2);
+    }
 }

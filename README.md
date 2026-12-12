@@ -49,33 +49,24 @@ Check cron's output for updates and link errors. If your server has cron mail co
 
 ## Stage and deploy future updates
 
-Keep the Git checkout separate from the live web root. Run the following steps as the updater account during a window when the live cron job is idle and is scheduled to stay idle until deployment finishes.
+Run `deploy-dxspider.php` from the server checkout as the updater account. It uses the same PHP 8.4 CLI and shared state directory as cron, and needs Git, tar, diff, and rsync on `PATH`. The script holds the updater's lock until it finishes, so an overlapping cron run skips that check. The existing crontab command stays the same.
 
-1. Pull into the checkout, copy the public files into a temporary staging directory, and run the updater against the staged English homepage. The updater refreshes the version and checks links for all ten staged pages before anything goes live.
+If the checkout predates the deployment script, run `git pull --ff-only` from the checkout once to get it. After that, the script pulls the configured branch with a fast-forward only, stages the tracked `public/` files in the private state directory, and runs the updater against all ten staged pages.
 
-   ```sh
-   cd /srv/dxspider/DXSpiderWeb &&
-     git pull --ff-only &&
-     stage=$(mktemp -d) &&
-     rsync -r public/ "$stage/" &&
-     /usr/bin/php8.4 update-dxspider.php "$stage/index.html" /srv/dxspider/state
-   ```
+Preview the deployment:
 
-   For a deployment ZIP, extract its contents into the staging directory in place of the `rsync` copy, then run the same updater command. Resolve any updater errors before publishing.
+```sh
+/usr/bin/php8.4 /srv/dxspider/DXSpiderWeb/deploy-dxspider.php --dry-run /var/www/dxspider/public /srv/dxspider/state
+```
 
-2. Compare staging with the live site. Review the version badge and any link changes alongside the expected changes from Git. A diff exit status of `1` means the files differ.
+The preview updates the Git checkout and runs the updater on the staging copy. It shows the diff against the web root and the files rsync would transfer. Check that the Mojo badge and working links agree with what you expect to publish.
 
-   ```sh
-   diff -ru /var/www/dxspider/public "$stage"
-   ```
+To publish, run without `--dry-run` from an interactive terminal:
 
-   If an old URL can no longer redirect to a working URL already present on the live site, carry that working URL into the affected staged pages and rerun the updater to verify it. Commit the corrected link to `translations/english-base.html` and the generated pages so the next checkout starts with the working URL.
+```sh
+/usr/bin/php8.4 /srv/dxspider/DXSpiderWeb/deploy-dxspider.php /var/www/dxspider/public /srv/dxspider/state
+```
 
-3. Once the staged changes are verified, deploy the staged files. The first command previews the transfer. The second publishes it, putting updated files into place at the end of the transfer.
+Review the diff and type `deploy` to publish that same staged copy. Rsync puts updated files into place at the end of the transfer. Check the English homepage and a translated page after deployment.
 
-   ```sh
-   rsync -rcni --delay-updates "$stage/" /var/www/dxspider/public/
-   rsync -rci --delay-updates "$stage/" /var/www/dxspider/public/
-   ```
-
-   Check the English homepage and a translated page in your browser, then remove the temporary staging directory.
+If the staged updater reports an error, the script stops before publishing and prints the path to the preserved staging files for diagnosis. An older URL may stop redirecting to a working URL that cron previously wrote to the live site. In that case, update the link in `translations/english-base.html` and its generated pages, commit the fix to the deployment branch, and rerun the script. The diff also lets you catch an old URL that now returns a different page.
