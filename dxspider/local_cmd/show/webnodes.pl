@@ -1,4 +1,4 @@
-# Report node software and versions to configured read-only collectors.
+# Report node software, versions, and advertised user counts to read-only collectors.
 # Install this command on the DXSpider node and set @main::webnodes_collectors.
 
 my ($self) = @_;
@@ -6,9 +6,18 @@ my %collectors = map { uc($_) => 1 } @main::webnodes_collectors;
 return (1, $self->msg('e5')) unless $collectors{uc($self->call)};
 
 my @out = ('DXSPIDER-NODE-SOFTWARE 1');
+my @counts;
+my $advertised = DXHealth->can('pc92k_advertised_get');
 for my $node (sort { $a->call cmp $b->call } Route::Node::get_all()) {
     my $call = $node->call;
     next unless $call =~ /\A[A-Z0-9]{2,10}(?:-[0-9]{1,2})?\z/;
+
+    if ($advertised && $call ne $main::mycall) {
+        my $report = $advertised->($call);
+        if ($report && $report->{users} =~ /\A[0-9]+\z/ && $report->{seen} =~ /\A[1-9][0-9]*\z/) {
+            push @counts, join(' ', $call, $report->{users}, $report->{seen});
+        }
+    }
 
     my $user = DXUser::get_current($call);
     my $software = '';
@@ -45,4 +54,7 @@ for my $node (sort { $a->call cmp $b->call } Route::Node::get_all()) {
     push @out, join(' ', $call, $software, $version, $build);
 }
 push @out, 'END DXSPIDER-NODE-SOFTWARE';
+if ($advertised) {
+    push @out, 'DXSPIDER-NODE-USERS 1', @counts, 'END DXSPIDER-NODE-USERS';
+}
 return (1, @out);

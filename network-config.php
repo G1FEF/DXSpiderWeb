@@ -8,7 +8,7 @@ return [
     'observers' => [
         'G1FEF-2' => [
             'host' => 'dxc.hamserve.uk', 'port' => 7300,
-            // 'collect_node_versions' => true, // Enable after configuring show/webnodes on this node.
+            // 'collect_node_versions' => true, // Enable show/webnodes for versions and advertised user counts.
         ],
         // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300, 'login' => 'YOUR-CALL-90', 'collect_node_versions' => true],
     ],

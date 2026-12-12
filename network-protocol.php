@@ -243,6 +243,23 @@ function parseDxWebNodes(string $response): ?array
     return $nodes;
 }
 
+/** Read the optional PC92K counts appended to the software report. */
+function parseDxWebNodeUsers(string $response): array
+{
+    if (!preg_match('/^DXSPIDER-NODE-USERS 1\n(.*?)^END DXSPIDER-NODE-USERS$/ms', $response, $report)) {
+        return [];
+    }
+
+    $nodes = [];
+    foreach (explode("\n", $report[1]) as $line) {
+        if (preg_match('/^(' . DX_CALL_PATTERN . ') (0|[1-9][0-9]{0,8}) ([1-9][0-9]{0,10})$/D', $line, $match)
+            && dxCallsign($match[1])) {
+            $nodes[$match[1]] = ['count' => (int) $match[2], 'seen' => (int) $match[3]];
+        }
+    }
+    return $nodes;
+}
+
 /** Read software data advertised to an observer that permits show/node. */
 function parseDxNodeSoftware(string $response): array
 {

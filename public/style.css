@@ -196,6 +196,7 @@ code { direction: ltr; unicode-bidi: isolate; }
 .activity-table thead { position: sticky; top: 0; background: var(--paper); }
 .activity-table tbody th { white-space: nowrap; }
 .activity-cell-label { display: none; }
+.activity-count-time { display: block; font-size: .8em; }
 
 @media (max-width: 64rem) {
   .activity-table :is(table, tbody) { display: block; }

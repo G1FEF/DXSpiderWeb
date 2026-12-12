@@ -10,6 +10,9 @@ if (PHP_SAPI !== 'cli') {
 require_once __DIR__ . '/update-dxspider.php';
 require_once __DIR__ . '/network-protocol.php';
 
+const DX_ADVERTISED_USERS_MAX_AGE = 7200;
+const DX_OBSERVER_CLOCK_TOLERANCE = 300;
+
 function checkNetworkConfig(array $config): void
 {
     if (!is_string($config['login'] ?? null) || !dxCallsign($config['login'])
@@ -49,11 +52,14 @@ function pollObserver(string $call, array $endpoint, string $login): array
         $version = null;
         $links = [];
         $software = [];
+        $advertisedUsers = [];
         try {
             $version = parseDxVersion($session->command('show/version'));
             $links = parseDxLinks($session->command('links'));
             if ($endpoint['collect_node_versions'] ?? false) {
-                $software = parseDxWebNodes($session->command('show/webnodes'));
+                $response = $session->command('show/webnodes');
+                $software = parseDxWebNodes($response);
+                $advertisedUsers = parseDxWebNodeUsers($response);
                 if ($software === null) {
                     $software = [];
                     foreach (array_chunk(array_keys($routes), 25) as $calls) {
@@ -69,7 +75,10 @@ function pollObserver(string $call, array $endpoint, string $login): array
         } catch (RuntimeException $problem) {
             fwrite(STDERR, "$call optional statistics: {$problem->getMessage()}\n");
         }
-        return ['routes' => $routes, 'version' => $version, 'links' => $links, 'software' => $software];
+        return [
+            'routes' => $routes, 'version' => $version, 'links' => $links,
+            'software' => $software, 'advertised_users' => $advertisedUsers,
+        ];
     } finally {
         $session->close();
     }
@@ -133,6 +142,9 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
     $version = [];
     $software = [];
     $users = [];
+    $localUsers = [];
+    $advertisedUsers = [];
+    $usersObservedAt = [];
     $direct = [];
     $previous = $db->query('SELECT callsign, last_success FROM observer_history')->fetchAll(PDO::FETCH_KEY_PAIR);
     foreach ($config['observers'] as $name => $endpoint) {
@@ -158,12 +170,31 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
         foreach ($result['routes'] as $call => $count) {
             $routes[$call][] = $name;
             $users[$call] ??= $count;
+            if ($call === $name && $count !== null) {
+                $localUsers[$call] = $count;
+            }
+        }
+        foreach ($result['advertised_users'] as $call => $report) {
+            $seen = $report['seen'];
+            if ($seen >= $now - DX_ADVERTISED_USERS_MAX_AGE
+                && $seen <= $now + DX_OBSERVER_CLOCK_TOLERANCE
+                && $seen > ($advertisedUsers[$call]['seen'] ?? 0)) {
+                $advertisedUsers[$call] = $report;
+            }
         }
         foreach ($result['links'] as $call => $link) {
             $links[$call][] = ['observer' => $name, ...$link];
             $software[$call] ??= DX_SOFTWARE_NAMES[$link['software']] ?? null;
         }
     }
+
+    foreach ($advertisedUsers as $call => $report) {
+        if (!isset($localUsers[$call])) {
+            $users[$call] = $report['count'];
+            $usersObservedAt[$call] = $report['seen'];
+        }
+    }
+    $users = $localUsers + $users;
 
     $healthy = array_keys($observations);
     foreach ($config['direct_checks'] as $call => $endpoint) {
@@ -228,6 +259,7 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
             'seen_by' => $visible,
             'missing_from' => $missing,
             'users' => $users[$call] ?? null,
+            'users_observed_at' => $usersObservedAt[$call] ?? null,
             'software' => $software[$call] ?? null,
             'version' => $version[$call] ?? null,
             'direct_check' => $probe,
@@ -241,7 +273,7 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
             $nodes[$call] = [
                 'callsign' => $call, 'first_seen' => null, 'last_seen' => null,
                 'status' => $probe['status'] === 'unreachable' ? 'endpoint_unreachable' : 'not_seen',
-                'seen_by' => [], 'missing_from' => $healthy, 'users' => null,
+                'seen_by' => [], 'missing_from' => $healthy, 'users' => null, 'users_observed_at' => null,
                 'software' => null, 'version' => null, 'direct_check' => $probe['status'], 'links' => [],
             ];
         }

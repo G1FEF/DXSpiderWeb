@@ -32,6 +32,20 @@ function time(timestamp) {
   return timestamp == null ? '—' : prettyTime.format(new Date(timestamp * 1000));
 }
 
+function reportedUsers(node) {
+  if (node.users == null) return '—';
+  const count = prettyNumber.format(node.users);
+  if (node.users_observed_at == null) return count;
+
+  const timestamp = document.createElement('time');
+  timestamp.className = 'activity-count-time';
+  timestamp.dateTime = new Date(node.users_observed_at * 1000).toISOString();
+  timestamp.textContent = `${time(node.users_observed_at)} UTC`;
+  const value = document.createDocumentFragment();
+  value.append(count, timestamp);
+  return value;
+}
+
 function renderRows() {
   const needle = search.value.trim().toUpperCase();
   const matches = nodes.filter(node => node.callsign.includes(needle)
@@ -66,7 +80,7 @@ function renderRows() {
       messages[node.status] ?? messages.unknown,
       [software, node.version].filter(Boolean).join(' ') || messages.unknown,
       node.seen_by.join(', ') || '—',
-      node.missing_from.join(', ') || '—', node.users == null ? '—' : prettyNumber.format(node.users),
+      node.missing_from.join(', ') || '—', reportedUsers(node),
       time(node.first_seen), time(node.last_seen), direct.join(' · ') || '—',
     ];
     for (const [index, value] of values.entries()) {
@@ -76,7 +90,7 @@ function renderRows() {
       label.className = 'activity-cell-label';
       label.setAttribute('aria-hidden', 'true');
       label.textContent = columnLabels[index];
-      cell.append(label, document.createTextNode(value));
+      cell.append(label, value);
       row.append(cell);
     }
     nodesTable.append(row);

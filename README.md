@@ -108,7 +108,9 @@ Key each `observers` or `direct_checks` entry by the DXSpider node's expected ca
 | Not seen | The responding observers omitted it and its reachability is unknown. |
 | Endpoint unreachable | No responding observer reported the route and the configured direct port failed to connect. This is a measurement from the collector. |
 
-Reported user counts come from the first responding observer with a count in its routing table. When that count is missing, a direct check can fill it using the target's local user count from `show/cluster`. A dash means the collector has no count from either source. The software column uses direct peer types, verified DXSpider versions from observer and direct sessions, and reported software from observers configured with `'collect_node_versions' => true`. Use the read-only node-side command below, or an existing observer login already permitted to run `show/node`. Remote software details can be missing or based on the observer’s last report. Direct link uptime and RTT measure an observer's own link. The public snapshot includes node callsigns and aggregate counts. User callsigns, endpoint addresses, login callsigns, and the SQLite database stay private. If all observers fail, the collector retains the previous public snapshot, which the page marks stale after 15 minutes.
+For a remote node, the collector uses the newest PC92K user count received by a responding observer within the last two hours. The UTC timestamp under the count shows when that observer received it. An observer's own local count takes precedence for its row when available. The collector can also use routing-table counts or configured direct checks as fallbacks. A reported zero is displayed as zero. A dash means no count was available.
+
+The software column uses direct peer types, verified DXSpider versions from observer and direct sessions, and reported software from observers configured with `'collect_node_versions' => true`. Use the read-only node-side command below, or an existing observer login already permitted to run `show/node`. Remote software details can be missing or based on the observer’s last report. Direct link uptime and RTT measure an observer's own link. The public snapshot includes node callsigns and aggregate counts. User callsigns, endpoint addresses, login callsigns, and the SQLite database stay private. If all observers fail, the collector retains the previous public snapshot, which the page marks stale after 15 minutes.
 
 Add this entry to the vhost account's crontab. For a custom web root like `https/`, append `--web-root https`.
 
@@ -120,11 +122,11 @@ Adjust the directory and PHP CLI as in the updater example. The collector shares
 
 Network Activity and the footer policy pages use the same ten languages as the homepage. The language picker saves the selected language in the first-party `dxspider_lang` cookie. To regenerate localized pages after editing the templates or translation strings, run `python3 translations/build.py`.
 
-### Collect versions from a DXSpider observer
+### Collect versions and advertised user counts from a DXSpider observer
 
-Public user commands show the software families of direct peers through `links`, and the observer's own build through `show/version`. To collect versions advertised by other nodes, install the optional read-only [`show/webnodes` command](dxspider/local_cmd/show/webnodes.pl) on an observer you administer. It returns only node callsigns, software families, and versions or builds known to that observer.
+Install or replace the optional read-only [`show/webnodes` command](dxspider/local_cmd/show/webnodes.pl) on an observer you administer. It returns node callsigns, software and build details, and the latest advertised user counts with their receipt times when the observer has them.
 
-1. On the DXSpider host, install the supplied file as `/spider/local_cmd/show/webnodes.pl`, substituting your DXSpider installation path if needed.
+1. On the DXSpider host, install the supplied file as `/spider/local_cmd/show/webnodes.pl`, substituting your DXSpider installation path if needed. If DXSpider still serves the old command after replacement, run `load/cmd_cache` from the node's sysop console and retry.
 2. Add the collector's callsign to `/spider/local/DXVars.pm` in its `main` package, before the module's final true value. For the default collector:
 
    ```perl
@@ -143,4 +145,6 @@ Public user commands show the software families of direct peers through `links`,
    ],
    ```
 
-4. Run the collector again from the vhost directory, for example `php network-collector.php --web-root https` if that is your public directory. Versions are last reported and can be absent for nodes that have not advertised them.
+4. Run `show/webnodes` as the collector login to check the installation. A supported observer includes a `DXSPIDER-NODE-USERS 1` section. Each row contains the node callsign, advertised count, and Unix receipt timestamp. Then run the collector again from the vhost directory, for example `php network-collector.php --web-root https` if that is your public directory.
+
+Advertised counts require an observer build that provides `DXHealth::pc92k_advertised_get` and has DXSpider metrics collection enabled. On builds with DXWeb Admin, enable metrics collection there. In the Mojo implementation this writes `/spider/local_data/dxweb-metrics-policy.json` with `{"enabled":true}`. The observer fills its in-memory cache as keepalives arrive, normally about once an hour per advertising DXSpider node. Older observers and older copies of `show/webnodes` continue to supply versions through the existing protocol. The same `collect_node_versions` setting enables both sources when the updated command is present.
