@@ -79,8 +79,8 @@
           </label>
         </div>
         <p id="results-count" role="status"></p>
-        <div class="activity-table" role="region" aria-label="DX 集群节点" tabindex="0">
-          <table>
+        <div class="activity-table">
+          <table role="table">
             <caption class="visually-hidden">最新节点观测。时间均为 UTC。</caption>
             <thead>
               <tr>
@@ -95,7 +95,7 @@
                 <th scope="col">直接观测</th>
               </tr>
             </thead>
-            <tbody id="node-rows"></tbody>
+            <tbody id="node-rows" role="rowgroup"></tbody>
           </table>
         </div>
         <nav class="activity-pagination" aria-label="节点分页">

@@ -79,8 +79,8 @@
           </label>
         </div>
         <p id="results-count" role="status"></p>
-        <div class="activity-table" role="region" aria-label="DX ক্লাস্টার নোড" tabindex="0">
-          <table>
+        <div class="activity-table">
+          <table role="table">
             <caption class="visually-hidden">সর্বশেষ নোড পর্যবেক্ষণ। সময় UTC-তে।</caption>
             <thead>
               <tr>
@@ -95,7 +95,7 @@
                 <th scope="col">সরাসরি পর্যবেক্ষণ</th>
               </tr>
             </thead>
-            <tbody id="node-rows"></tbody>
+            <tbody id="node-rows" role="rowgroup"></tbody>
           </table>
         </div>
         <nav class="activity-pagination" aria-label="নোডের পৃষ্ঠা">

@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+const DX_SOFTWARE_NAMES = ['DXSP' => 'DXSpider', 'CLX' => 'CLX', 'DXNT' => 'DXNet',
+    'AR-C' => 'AR-Cluster', 'AK1A' => 'AK1A', 'CCCL' => 'CC Cluster'];
 const DX_CALL_PATTERN = '[A-Z0-9]{2,10}(?:-[0-9]{1,2})?';
 
 function dxCallsign(string $value): bool
@@ -188,7 +190,7 @@ function parseDxLinks(string $response): array
     foreach (explode("\n", $response) as $line) {
         $call = trim(substr($line, 0, 10));
         $software = trim(substr($line, 11, 4));
-        if (!dxCallsign($call) || !in_array($software, ['DXSP', 'CLX', 'DXNT', 'AR-C', 'AK1A', 'CCCL'], true)) {
+        if (!dxCallsign($call) || !isset(DX_SOFTWARE_NAMES[$software])) {
             continue;
         }
         $uptime = trim(substr($line, 33, 13));
@@ -208,6 +210,28 @@ function parseDxVersion(string $response): string
         throw new RuntimeException('The endpoint did not return a DXSpider version.');
     }
     return "v{$version[1]} build {$version[2]}";
+}
+
+/** A null response means the optional node-side command is unavailable. */
+function parseDxWebNodes(string $response): ?array
+{
+    if (!preg_match('/^DXSPIDER-NODE-SOFTWARE 1\n(.*?)^END DXSPIDER-NODE-SOFTWARE$/ms', $response, $report)) {
+        return null;
+    }
+
+    $nodes = [];
+    foreach (explode("\n", $report[1]) as $line) {
+        if (!preg_match('/^(' . DX_CALL_PATTERN . ') ([A-Z0-9-]+) (-|[0-9]+(?:-[0-9]+)?(?:\.[0-9]+)+) (-|[1-9][0-9]*)$/', $line, $match)
+            || !isset(DX_SOFTWARE_NAMES[$match[2]]) || !dxCallsign($match[1])) {
+            continue;
+        }
+        $version = $match[3] === '-' ? null : ($match[2] === 'DXSP' ? 'v' : '') . $match[3];
+        if ($match[4] !== '-') {
+            $version = trim(($version ?? '') . ' build ' . $match[4]);
+        }
+        $nodes[$match[1]] = ['software' => DX_SOFTWARE_NAMES[$match[2]], 'version' => $version];
+    }
+    return $nodes;
 }
 
 /** Read software data advertised to an observer that permits show/node. */

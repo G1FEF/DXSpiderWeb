@@ -79,8 +79,8 @@
           </label>
         </div>
         <p id="results-count" role="status"></p>
-        <div class="activity-table" role="region" aria-label="Nodos de clúster DX" tabindex="0">
-          <table>
+        <div class="activity-table">
+          <table role="table">
             <caption class="visually-hidden">Últimas observaciones de nodos. Horas en UTC.</caption>
             <thead>
               <tr>
@@ -95,7 +95,7 @@
                 <th scope="col">Observaciones directas</th>
               </tr>
             </thead>
-            <tbody id="node-rows"></tbody>
+            <tbody id="node-rows" role="rowgroup"></tbody>
           </table>
         </div>
         <nav class="activity-pagination" aria-label="Páginas de nodos">

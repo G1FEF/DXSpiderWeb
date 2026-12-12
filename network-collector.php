@@ -32,6 +32,7 @@ function checkNetworkConfig(array $config): void
                     || filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME))
                 || !is_int($port) || $port < 1 || $port > 65535
                 || !is_bool($endpoint['collect_node_versions'] ?? false)
+                || !is_bool($endpoint['collect_version'] ?? false)
                 || !is_string($login) || !dxCallsign($login)) {
                 throw new RuntimeException("Invalid host, port or login for $call.");
             }
@@ -51,13 +52,17 @@ function pollObserver(string $call, array $endpoint, string $login): array
             $version = parseDxVersion($session->command('show/version'));
             $links = parseDxLinks($session->command('links'));
             if ($endpoint['collect_node_versions'] ?? false) {
-                foreach (array_chunk(array_keys($routes), 25) as $calls) {
-                    $response = $session->command('show/node ' . implode(' ', $calls));
-                    if (!preg_match('/^Node Call\s+Sort\s+Version\s*$/m', $response)) {
-                        fwrite(STDERR, "$call did not provide show/node software data.\n");
-                        break;
+                $software = parseDxWebNodes($session->command('show/webnodes'));
+                if ($software === null) {
+                    $software = [];
+                    foreach (array_chunk(array_keys($routes), 25) as $calls) {
+                        $response = $session->command('show/node ' . implode(' ', $calls));
+                        if (!preg_match('/^Node Call\s+Sort\s+Version\s*$/m', $response)) {
+                            fwrite(STDERR, "$call did not provide software data. Install show/webnodes or use a login permitted to run show/node.\n");
+                            break;
+                        }
+                        $software += parseDxNodeSoftware($response);
                     }
-                    $software += parseDxNodeSoftware($response);
                 }
             }
         } catch (RuntimeException $problem) {
@@ -117,8 +122,6 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
     $observers = [];
     $version = [];
     $software = [];
-    $linkSoftware = ['DXSP' => 'DXSpider', 'CLX' => 'CLX', 'DXNT' => 'DXNet',
-        'AR-C' => 'AR-Cluster', 'AK1A' => 'AK1A', 'CCCL' => 'CC Cluster'];
     $users = [];
     $direct = [];
     $previous = $db->query('SELECT callsign, last_success FROM observer_history')->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -148,13 +151,14 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
         }
         foreach ($result['links'] as $call => $link) {
             $links[$call][] = ['observer' => $name, ...$link];
-            $software[$call] ??= $linkSoftware[$link['software']] ?? null;
+            $software[$call] ??= DX_SOFTWARE_NAMES[$link['software']] ?? null;
         }
     }
 
     $healthy = array_keys($observations);
     foreach ($config['direct_checks'] as $call => $endpoint) {
-        if (count($routes[$call] ?? []) < count($healthy)) {
+        if (count($routes[$call] ?? []) < count($healthy)
+            || (($endpoint['collect_version'] ?? false) && !isset($version[$call]))) {
             $direct[$call] = probeNode($call, $endpoint, $config['login']);
             if ($direct[$call]['version'] !== null) {
                 $version[$call] = $direct[$call]['version'];

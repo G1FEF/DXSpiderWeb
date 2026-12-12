@@ -2,6 +2,7 @@
 
 const statusNote = document.querySelector('#snapshot-status');
 const nodesTable = document.querySelector('#node-rows');
+const columnLabels = Array.from(document.querySelectorAll('.activity-table th[scope="col"]'), cell => cell.textContent).slice(1);
 const search = document.querySelector('#node-search');
 const filter = document.querySelector('#node-status');
 const pageSize = document.querySelector('#page-size');
@@ -44,8 +45,10 @@ function renderRows() {
   nodesTable.replaceChildren();
   for (const node of matches.slice(offset, end)) {
     const row = document.createElement('tr');
+    row.setAttribute('role', 'row');
     const heading = document.createElement('th');
     heading.scope = 'row';
+    heading.setAttribute('role', 'rowheader');
     heading.textContent = node.callsign;
     row.append(heading);
 
@@ -59,15 +62,21 @@ function renderRows() {
     }
     const software = node.software
       ?? (node.version ? 'DXSpider' : linkSoftware[node.links[0]?.software]);
-    for (const value of [
+    const values = [
       messages[node.status] ?? messages.unknown,
       [software, node.version].filter(Boolean).join(' ') || messages.unknown,
       node.seen_by.join(', ') || '—',
       node.missing_from.join(', ') || '—', node.users == null ? '—' : prettyNumber.format(node.users),
       time(node.first_seen), time(node.last_seen), direct.join(' · ') || '—',
-    ]) {
+    ];
+    for (const [index, value] of values.entries()) {
       const cell = document.createElement('td');
-      cell.textContent = value;
+      cell.setAttribute('role', 'cell');
+      const label = document.createElement('span');
+      label.className = 'activity-cell-label';
+      label.setAttribute('aria-hidden', 'true');
+      label.textContent = columnLabels[index];
+      cell.append(label, document.createTextNode(value));
       row.append(cell);
     }
     nodesTable.append(row);
@@ -75,7 +84,6 @@ function renderRows() {
   document.querySelector('#results-count').textContent = matches.length
     ? translate('results', {start: offset + 1, end, total: matches.length}) : messages.no_results;
   document.querySelector('#current-page').textContent = translate('page', {page, total: pages});
-  nodesTable.closest('.activity-table').scrollTop = 0;
   previous.disabled = page === 1;
   next.disabled = page === pages;
 }

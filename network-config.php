@@ -6,13 +6,16 @@ return [
     // Use a dedicated read-only login, distinct from any operator or peer link.
     'login' => 'G1FEF-89',
     'observers' => [
-        'G1FEF-2' => ['host' => 'dxc.hamserve.uk', 'port' => 7300],
+        'G1FEF-2' => [
+            'host' => 'dxc.hamserve.uk', 'port' => 7300,
+            // 'collect_node_versions' => true, // Enable after configuring show/webnodes on this node.
+        ],
         // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300, 'login' => 'YOUR-CALL-90', 'collect_node_versions' => true],
     ],
     // Optional direct DXSpider user endpoints, keyed by the node callsign.
-    // Probes run when a successful observer is missing the route.
+    // Probes run when an observer misses the route. Set collect_version to also check visible nodes with no reported version.
     'direct_checks' => [
-        // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300],
+        // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300, 'collect_version' => true],
     ],
     'retention_days' => 30,
 ];

@@ -79,8 +79,8 @@
           </label>
         </div>
         <p id="results-count" role="status"></p>
-        <div class="activity-table" role="region" aria-label="DX क्लस्टर नोड" tabindex="0">
-          <table>
+        <div class="activity-table">
+          <table role="table">
             <caption class="visually-hidden">नोडों की नवीनतम जाँच। समय UTC में है।</caption>
             <thead>
               <tr>
@@ -95,7 +95,7 @@
                 <th scope="col">सीधी जाँच</th>
               </tr>
             </thead>
-            <tbody id="node-rows"></tbody>
+            <tbody id="node-rows" role="rowgroup"></tbody>
           </table>
         </div>
         <nav class="activity-pagination" aria-label="नोड के पृष्ठ">

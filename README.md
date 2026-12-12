@@ -99,7 +99,7 @@ install -d -m 0700 .dxspider-state
 cp -n DXSpiderWeb/network-config.php .dxspider-state/network-config.php
 ```
 
-Key each `observers` or `direct_checks` entry by the DXSpider node's expected callsign. Give each endpoint a `host` and optional `port` and `login`. Use a dedicated user login that receives an English routing table, and choose observers with different peer links for better coverage. Optional `direct_checks` are only attempted for explicitly configured endpoints when a responding observer lacks the route. A successful direct check verifies the responding DXSpider callsign and version. The collector polls each observer independently and compares the views of only those that answered.
+Key each `observers` or `direct_checks` entry by the DXSpider node's expected callsign. Give each endpoint a `host` and optional `port` and `login`. Use a dedicated user login that receives an English routing table, and choose observers with different peer links for better coverage. Optional `direct_checks` are attempted for configured endpoints when a responding observer lacks the route. Add `'collect_version' => true` to a direct check to also query a visible node whose version is missing. A successful direct check verifies the responding DXSpider callsign and version. The collector polls each observer independently and compares the views of only those that answered.
 
 | Status | Evidence |
 | --- | --- |
@@ -108,7 +108,7 @@ Key each `observers` or `direct_checks` entry by the DXSpider node's expected ca
 | Not seen | The responding observers omitted it and its reachability is unknown. |
 | Endpoint unreachable | No responding observer reported the route and the configured direct port failed to connect. This is a measurement from the collector. |
 
-Reported user counts come from the first responding observer with a count for that node. The software column uses direct peer types, verified DXSpider versions from observer and direct sessions, and reported software from observers configured with `'collect_node_versions' => true`. Enable that option only for a login permitted to run `show/node`. Remote software details can be missing or based on the observer’s last report. Direct link uptime and RTT measure an observer's own link. The public snapshot includes node callsigns and aggregate counts. User callsigns, endpoint addresses, login callsigns, and the SQLite database stay private. If all observers fail, the collector retains the previous public snapshot, which the page marks stale after 15 minutes.
+Reported user counts come from the first responding observer with a count for that node. The software column uses direct peer types, verified DXSpider versions from observer and direct sessions, and reported software from observers configured with `'collect_node_versions' => true`. Use the read-only node-side command below, or an existing observer login already permitted to run `show/node`. Remote software details can be missing or based on the observer’s last report. Direct link uptime and RTT measure an observer's own link. The public snapshot includes node callsigns and aggregate counts. User callsigns, endpoint addresses, login callsigns, and the SQLite database stay private. If all observers fail, the collector retains the previous public snapshot, which the page marks stale after 15 minutes.
 
 Add this entry to the vhost account's crontab. For a custom web root like `https/`, append `--web-root https`.
 
@@ -119,3 +119,28 @@ Add this entry to the vhost account's crontab. For a custom web root like `https
 Adjust the directory and PHP CLI as in the updater example. The collector shares the deployer's lock and skips overlapping runs.
 
 Network Activity and the footer policy pages use the same ten languages as the homepage. The language picker saves the selected language in the first-party `dxspider_lang` cookie. To regenerate localized pages after editing the templates or translation strings, run `python3 translations/build.py`.
+
+### Collect versions from a DXSpider observer
+
+Public user commands show the software families of direct peers through `links`, and the observer's own build through `show/version`. To collect versions advertised by other nodes, install the optional read-only [`show/webnodes` command](dxspider/local_cmd/show/webnodes.pl) on an observer you administer. It returns only node callsigns, software families, and versions or builds known to that observer.
+
+1. On the DXSpider host, install the supplied file as `/spider/local_cmd/show/webnodes.pl`, substituting your DXSpider installation path if needed.
+2. Add the collector's callsign to `/spider/local/DXVars.pm` in its `main` package, before the module's final true value. For the default collector:
+
+   ```perl
+   our @webnodes_collectors = qw(G1FEF-89);
+   ```
+
+   Apply the DXVars change using your normal DXSpider restart procedure. The list scopes access to the collector login without granting it sysop privileges.
+
+3. In the website's private `.dxspider-state/network-config.php`, set `'collect_node_versions' => true` on that observer. For example:
+
+   ```php
+   'G1FEF-2' => [
+       'host' => 'dxc.hamserve.uk',
+       'port' => 7300,
+       'collect_node_versions' => true,
+   ],
+   ```
+
+4. Run the collector again from the vhost directory, for example `php network-collector.php --web-root https` if that is your public directory. Versions are last reported and can be absent for nodes that have not advertised them.
