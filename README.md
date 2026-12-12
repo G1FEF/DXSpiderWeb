@@ -108,7 +108,7 @@ Key each `observers` or `direct_checks` entry by the DXSpider node's expected ca
 | Not seen | The responding observers omitted it and its reachability is unknown. |
 | Endpoint unreachable | No responding observer reported the route and the configured direct port failed to connect. This is a measurement from the collector. |
 
-Reported user counts come from the first responding observer with a count for that node. Direct link uptime and RTT measure an observer's own link. The public snapshot includes node callsigns and aggregate counts. User callsigns, endpoint addresses, login callsigns, and the SQLite database stay private. If all observers fail, the collector retains the previous public snapshot, which the page marks stale after 15 minutes.
+Reported user counts come from the first responding observer with a count for that node. The software column uses direct peer types, verified DXSpider versions from observer and direct sessions, and reported software from observers configured with `'collect_node_versions' => true`. Enable that option only for a login permitted to run `show/node`. Remote software details can be missing or based on the observer’s last report. Direct link uptime and RTT measure an observer's own link. The public snapshot includes node callsigns and aggregate counts. User callsigns, endpoint addresses, login callsigns, and the SQLite database stay private. If all observers fail, the collector retains the previous public snapshot, which the page marks stale after 15 minutes.
 
 Add this entry to the vhost account's crontab. For a custom web root like `https/`, append `--web-root https`.
 
@@ -117,3 +117,5 @@ Add this entry to the vhost account's crontab. For a custom web root like `https
 ```
 
 Adjust the directory and PHP CLI as in the updater example. The collector shares the deployer's lock and skips overlapping runs.
+
+Network Activity and the footer policy pages use the same ten languages as the homepage. The language picker saves the selected language in the first-party `dxspider_lang` cookie. To regenerate localized pages after editing the templates or translation strings, run `python3 translations/build.py`.

@@ -1,0 +1,71 @@
+Aller au contenu
+Menu principal
+Accueil
+Activité du réseau
+Consultez les nœuds de cluster DX visibles par nos observateurs DXSpider et comparez leurs vues.
+Chargement du dernier relevé…
+Activez JavaScript pour afficher le dernier relevé du réseau.
+Couverture des observateurs
+Nombre de nœuds visibles sur les dernières 24 heures
+Chaque ligne présente le dernier relevé réussi de cette heure UTC.
+Nœuds de cluster DX
+Une route manquante signifie qu’un autre observateur, un lien direct ou une vérification directe a vu le nœud. Un point d’accès inaccessible indique un échec de connexion directe depuis le collecteur. Dans les autres cas, un nœud absent chez tous les observateurs ayant répondu reste de joignabilité inconnue.
+Rechercher un nœud
+Saisissez un indicatif
+Filtrer par état
+Tous les états
+Visible
+Route manquante
+Non observé
+Point d’accès inaccessible
+Nœuds par page
+Dernières observations des nœuds. Heures en UTC.
+Nœud
+État
+Vu par
+Absent chez
+Utilisateurs signalés
+Première observation
+Dernière observation
+Observations directes
+Pages des nœuds
+Précédente
+Suivante
+Relevé ancien.
+Dernier relevé réussi : {date} UTC.
+Certains observateurs n’ont pas répondu.
+{nodes} nœuds distincts dans les tables de routage de {responding} observateurs sur {total} configurés.
+{nodes} nœuds visibles
+Indisponible · dernière interrogation réussie : {date}
+Aucune pour le moment
+{date} UTC · {nodes} nœuds · {responding}/{total} observateurs
+Page {page} sur {total}
+Nœuds {start} à {end} sur {total}.
+Aucun nœud ne correspond à ces filtres.
+Point d’accès
+Joignable
+Inaccessible
+Inconnu
+Lien actif depuis {uptime}
+RTT de {rtt} s
+Les observations du réseau sont temporairement indisponibles.
+Cookies
+Préférence linguistique
+DXSpider dépose un cookie de préférence interne, dxspider_lang, pour mémoriser votre choix de langue. Il contient le code de langue et expire un an après votre dernier choix. Les sites accessibles par nos liens peuvent utiliser leurs propres cookies.
+Vos choix
+Modifiez votre langue dans le sélecteur ou effacez le cookie de votre navigateur. Si le navigateur le bloque, vous pouvez toujours ouvrir directement chaque version linguistique. Pour toute question sur les cookies ou la confidentialité, contactez le responsable du site.
+Confidentialité
+Informations utilisées
+DXSpider est un site d’information ouvert au public. Le cookie de langue mémorise votre choix. L’hébergeur peut traiter des informations telles que les adresses IP, les pages demandées et les erreurs pour fournir le site, prévenir les abus et résoudre les incidents. Si vous nous écrivez, nous utilisons votre message et vos coordonnées pour vous répondre.
+Observations publiques du réseau
+La page d’activité publie les indicatifs des nœuds, les observations de routage et des statistiques agrégées. Par défaut, le collecteur conserve jusqu’à 30 jours d’historique. Le relevé public exclut les indicatifs de connexion individuels et les adresses des nœuds. Les services externes disposent de leurs propres règles de confidentialité.
+Vos droits et vos questions
+Contactez le responsable du site pour poser une question sur vos données ou exercer un droit à la protection des données applicable. Au Royaume-Uni, vous pouvez également saisir l’Information Commissioner’s Office.
+Conditions d’utilisation
+Utilisation du site
+DXSpider.net présente le projet, des liens vers sa documentation et des observations du réseau de clusters DX radioamateurs. Utilisez le site dans le respect de la loi et des conditions des nœuds et services consultés. DXSpider est disponible sous la licence fournie avec son code source.
+Contenu et disponibilité
+Les statistiques reflètent les observateurs ayant répondu lors de la collecte et peuvent évoluer ou devenir obsolètes. Les informations sont fournies à titre général. Les sites liés sont responsables de leur contenu et de leurs conditions. Les fonctionnalités peuvent évoluer ou être interrompues pour maintenance.
+Vos droits et contact
+Ces conditions s’appliquent sous réserve de vos droits légaux et des responsabilités que la loi interdit de limiter. Contactez le responsable du site pour toute question.
+Logiciel et version

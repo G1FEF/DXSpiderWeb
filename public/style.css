@@ -176,7 +176,7 @@ code { direction: ltr; unicode-bidi: isolate; }
 .activity-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.25rem .75rem; }
 .activity-filters label { display: grid; gap: .2rem; font-weight: 700; }
 .activity-filters :is(input, select),
-.activity-more {
+.activity-pagination button {
   border: 1px solid var(--green);
   border-radius: .35rem;
   padding: .45rem .65rem;
@@ -185,8 +185,17 @@ code { direction: ltr; unicode-bidi: isolate; }
   font: inherit;
 }
 .activity-table { overflow: auto; max-height: 38rem; margin-block: .65rem; border: 1px solid var(--line); background: var(--white); }
-.activity-table table { border-collapse: separate; border-spacing: 0; min-width: 67rem; width: 100%; }
+.activity-table table { border-collapse: separate; border-spacing: 0; min-width: 73rem; width: 100%; }
 .activity-table :is(th, td) { border-bottom: 1px solid var(--line); padding: .5rem .65rem; text-align: start; vertical-align: top; }
 .activity-table thead { position: sticky; top: 0; background: var(--paper); }
 .activity-table tbody th { white-space: nowrap; }
-.activity-more { cursor: pointer; }
+.activity-pagination { align-items: center; justify-content: center; margin-top: .75rem; }
+.activity-pagination button { cursor: pointer; }
+.activity-pagination button:disabled { cursor: auto; opacity: .6; }
+.footer-links { gap: .5rem 1rem; }
+footer .language-picker ul { inset-block-end: 100%; margin: 0 0 .35rem; }
+footer .language-picker summary::after { transform: rotate(225deg) translate(-.1rem, -.05rem); }
+.policy { max-width: 52rem; }
+.policy h1 { margin-top: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.policy section + section, .policy > p { margin-top: 1.5rem; }
+.policy h2 { font-size: 1.35rem; margin-bottom: .5rem; }

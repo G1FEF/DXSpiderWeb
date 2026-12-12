@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>नेटवर्क गतिविधि | DXSpider</title>
+<meta name="description" content="देखें कि हमारे DXSpider पर्यवेक्षकों को कौन से DX क्लस्टर नोड दिखाई देते हैं और उनके नतीजे कहाँ अलग हैं।">
+<link rel="canonical" href="https://www.dxspider.net/network-activity-hi.html">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/network-activity.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/network-activity-zh-hans.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/network-activity-hi.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/network-activity-es.html">
+<link rel="alternate" hreflang="ar" href="https://www.dxspider.net/network-activity-ar.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/network-activity-fr.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/network-activity-bn.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/network-activity-pt.html">
+<link rel="alternate" hreflang="id" href="https://www.dxspider.net/network-activity-id.html">
+<link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
+<script src="language.js" defer></script>
+<script src="network-activity.js" defer></script>
+<script type="application/json" id="activity-text">{"visible": "दिखाई देता है", "missing_route": "मार्ग गायब", "not_seen": "नहीं देखा गया", "endpoint_unreachable": "एंडपॉइंट पहुँच से बाहर", "stale": "स्नैपशॉट पुराना है।", "captured": "आखिरी सफल जाँच: {date} UTC।", "partial": "कुछ पर्यवेक्षकों ने जवाब नहीं दिया।", "overview": "{total} कॉन्फ़िगर किए गए पर्यवेक्षकों में से {responding} की रूटिंग तालिकाओं में {nodes} अलग-अलग नोड दिखे।", "observer_count": "{nodes} नोड दिखाई दिए", "observer_down": "अनुपलब्ध · आखिरी सफल जाँच: {date}", "never": "अभी तक कोई नहीं", "history_sample": "{date} UTC · {nodes} नोड · {responding}/{total} पर्यवेक्षक", "page": "पृष्ठ {page} / {total}", "results": "{total} में से {start}–{end} नोड दिखाए जा रहे हैं।", "no_results": "इन फ़िल्टरों से कोई नोड नहीं मिला।", "endpoint": "एंडपॉइंट", "reachable": "पहुँच योग्य", "unreachable": "पहुँच से बाहर", "unknown": "अज्ञात", "uptime": "लिंक {uptime} से चालू है", "rtt": "RTT {rtt} सेकंड", "unavailable": "नेटवर्क के नतीजे कुछ समय के लिए अनुपलब्ध हैं।"}</script>
+</head>
+<body>
+<a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="hi.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="मुख्य नेविगेशन"><a href="hi.html">मुखपृष्ठ</a><a href="network-activity-hi.html" aria-current="page">नेटवर्क गतिविधि</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">नेटवर्क गतिविधि</h1>
+      <p class="lede">देखें कि हमारे DXSpider पर्यवेक्षकों को कौन से DX क्लस्टर नोड दिखाई देते हैं और उनके नतीजे कहाँ अलग हैं।</p>
+      <p id="snapshot-status" class="activity-message" role="status">नवीनतम स्नैपशॉट लोड हो रहा है…</p>
+      <noscript><p>नवीनतम नेटवर्क स्नैपशॉट देखने के लिए JavaScript चालू करें।</p></noscript>
+    </div>
+  </section>
+  <div id="network-data" hidden>
+    <section class="section" aria-labelledby="observer-heading">
+      <div class="wrap">
+        <h2 id="observer-heading">पर्यवेक्षकों की कवरेज</h2>
+        <p id="network-summary" class="section-intro"></p>
+        <ul id="observer-list" class="activity-observers"></ul>
+        <details class="activity-history">
+          <summary>पिछले 24 घंटों में दिखने वाले नोडों की संख्या</summary>
+          <p>हर पंक्ति उस UTC घंटे की आखिरी सफल जाँच दिखाती है।</p>
+          <ol id="network-history"></ol>
+        </details>
+      </div>
+    </section>
+    <section class="section guide-section" aria-labelledby="node-heading">
+      <div class="wrap">
+        <h2 id="node-heading">DX क्लस्टर नोड</h2>
+        <p class="section-intro">मार्ग गायब होने का मतलब है कि दूसरे पर्यवेक्षक, सीधे लिंक या सीधी जाँच ने नोड को देखा। एंडपॉइंट तक न पहुँच पाने का मतलब है कि कलेक्टर का सीधा कनेक्शन विफल रहा। अन्य मामलों में, अगर किसी भी जवाब देने वाले पर्यवेक्षक ने नोड नहीं देखा, तो उसकी पहुँच अज्ञात है।</p>
+        <div class="activity-filters">
+          <label for="node-search">नोड ढूँढें
+            <input id="node-search" type="search" placeholder="कॉलसाइन डालें" autocomplete="off">
+          </label>
+          <label for="node-status">स्थिति के अनुसार फ़िल्टर करें
+            <select id="node-status">
+              <option value="">सभी स्थितियाँ</option>
+              <option value="visible">दिखाई देता है</option>
+              <option value="missing_route">मार्ग गायब</option>
+              <option value="not_seen">नहीं देखा गया</option>
+              <option value="endpoint_unreachable">एंडपॉइंट पहुँच से बाहर</option>
+            </select>
+          </label>
+          <label for="page-size">प्रति पृष्ठ नोड
+            <select id="page-size">
+              <option value="10">10</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+              <option value="500">500</option>
+            </select>
+          </label>
+        </div>
+        <p id="results-count" role="status"></p>
+        <div class="activity-table" role="region" aria-label="DX क्लस्टर नोड" tabindex="0">
+          <table>
+            <caption class="visually-hidden">नोडों की नवीनतम जाँच। समय UTC में है।</caption>
+            <thead>
+              <tr>
+                <th scope="col">नोड</th>
+                <th scope="col">स्थिति</th>
+                <th scope="col">सॉफ़्टवेयर और संस्करण</th>
+                <th scope="col">इन्हें दिखाई दिया</th>
+                <th scope="col">इन्हें दिखाई नहीं दिया</th>
+                <th scope="col">रिपोर्ट किए गए उपयोगकर्ता</th>
+                <th scope="col">पहली बार देखा गया (UTC)</th>
+                <th scope="col">आखिरी बार देखा गया (UTC)</th>
+                <th scope="col">सीधी जाँच</th>
+              </tr>
+            </thead>
+            <tbody id="node-rows"></tbody>
+          </table>
+        </div>
+        <nav class="activity-pagination" aria-label="नोड के पृष्ठ">
+          <button id="previous-page" type="button">पिछला</button>
+          <span id="current-page"></span>
+          <button id="next-page" type="button">अगला</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="मुख्य नेविगेशन"><a href="cookies-hi.html">कुकीज़</a> <a href="privacy-hi.html">गोपनीयता</a> <a href="terms-of-use-hi.html">उपयोग की शर्तें</a></nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">भाषा: </span><img src="flags/in.png" alt="" width="20" height="14"> <span lang="hi" dir="auto">हिन्दी</span></summary>
+        <ul>
+          <li><a href="network-activity.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-activity-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-activity-hi.html" data-language-page hreflang="hi" lang="hi" aria-current="page"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-activity-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-activity-ar.html" data-language-page hreflang="ar" lang="ar"><img src="flags/sa.png" alt="" width="20" height="14"> <bdi>العربية</bdi></a></li>
+          <li><a href="network-activity-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-activity-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-activity-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-activity-id.html" data-language-page hreflang="id" lang="id"><img src="flags/id.png" alt="" width="20" height="14"> <bdi>Bahasa Indonesia</bdi></a></li>
+          <li><a href="network-activity-ur.html" data-language-page hreflang="ur" lang="ur"><img src="flags/pk.png" alt="" width="20" height="14"> <bdi>اردو</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</footer>
+</body>
+</html>

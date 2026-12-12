@@ -1,5 +1,6 @@
 from html import escape
 import json
+import re
 from pathlib import Path
 
 translations_dir = Path(__file__).resolve().parent
@@ -50,9 +51,93 @@ language_label = {
 }
 
 def url(code):
-    return base_url + ('' if code == 'en' else languages[code][2])
+    return base_url + ('' if code == 'en' else page_file('home', code))
 
-for code, (name, flag, file) in languages.items():
+page_keys = """
+skip main home activity lead loading javascript coverage history history_note nodes explainer search placeholder
+status_filter all visible missing_route not_seen endpoint_unreachable page_size caption node status seen_by
+missing_from reported_users first_seen last_seen direct_observations pagination previous next stale captured
+partial overview observer_count observer_down never history_sample page results no_results endpoint reachable
+unreachable unknown uptime rtt unavailable cookies cookie_heading cookie_body choices choice_body privacy
+privacy_info privacy_info_body privacy_network privacy_network_body rights rights_body terms terms_use
+terms_use_body terms_content terms_content_body terms_rights terms_rights_body software_version
+""".split()
+
+dynamic_keys = """
+visible missing_route not_seen endpoint_unreachable stale captured partial overview observer_count observer_down
+never history_sample page results no_results endpoint reachable unreachable unknown uptime rtt unavailable
+""".split()
+
+policy_sections = {
+    'cookies': [('cookie_heading', 'cookie_body'), ('choices', 'choice_body')],
+    'privacy': [('privacy_info', 'privacy_info_body'), ('privacy_network', 'privacy_network_body'), ('rights', 'rights_body')],
+    'terms': [('terms_use', 'terms_use_body'), ('terms_content', 'terms_content_body'), ('terms_rights', 'terms_rights_body')],
+}
+
+def page_file(kind, code):
+    if kind == 'home':
+        return languages[code][2]
+    stem = {'cookies': 'cookies', 'privacy': 'privacy', 'terms': 'terms-of-use'}.get(kind, 'network-activity')
+    return stem + ('' if code == 'en' else '-' + code.lower()) + '.html'
+
+def alternate_links(kind):
+    result = [f'<link rel="alternate" hreflang="{code}" href="{base_url}{page_file(kind, code)}">' for code in languages]
+    result.append(f'<link rel="alternate" hreflang="x-default" href="{base_url}{page_file(kind, "en")}">')
+    return '\n'.join(result)
+
+def language_menu(code, kind):
+    name, flag, _ = languages[code]
+    summary = f'<span class="visually-hidden">{language_label[code]}: </span><img src="flags/{flag}.png" alt="" width="20" height="14"> <span lang="{code}" dir="auto">{name}</span>'
+    choices = []
+    for other, (other_name, other_flag, _) in languages.items():
+        href = page_file(kind, other)
+        active = ' aria-current="page"' if other == code else ''
+        choices.append(f'          <li><a href="{href}" data-language-page hreflang="{other}" lang="{other}"{active}><img src="flags/{other_flag}.png" alt="" width="20" height="14"> <bdi>{other_name}</bdi></a></li>')
+    return '\n'.join([
+        '      <details class="language-picker">', f'        <summary>{summary}</summary>',
+        '        <ul>', *choices, '        </ul>', '      </details>',
+    ])
+
+def site_footer(code, kind, text):
+    links = []
+    for policy in policy_sections:
+        current = ' aria-current="page"' if kind == policy else ''
+        links.append(f'<a href="{page_file(policy, code)}"{current}>{escape(text[policy])}</a>')
+    return '\n'.join([
+        '  <div class="wrap footer-row">',
+        '    <p>DXSpider</p>',
+        f'    <nav class="footer-links" aria-label="{escape(text["main"])}">{" ".join(links)}</nav>',
+        language_menu(code, kind),
+        '  </div>',
+    ])
+
+activity_template = (translations_dir / 'network-activity-base.html').read_text()
+policy_template = (translations_dir / 'policy-base.html').read_text()
+
+def render_additional_page(kind, code, direction, text):
+    values = {key: escape(value) for key, value in text.items()}
+    values.update(
+        lang=code, direction=direction, canonical=base_url + page_file(kind, code),
+        alternates=alternate_links(kind), home_url=page_file('home', code),
+        self=page_file(kind, code), activity_url=page_file('activity', code),
+        footer=site_footer(code, kind, text),
+    )
+    if kind == 'activity':
+        values['messages'] = json.dumps({key: text[key] for key in dynamic_keys}, ensure_ascii=False).replace('<', r'\u003c')
+        template = activity_template
+    else:
+        sections = policy_sections[kind]
+        values['title'] = values[kind]
+        values['description'] = values[sections[0][1]]
+        values['content'] = '\n    '.join(
+            f'<section><h2>{values[heading]}</h2><p>{values[body]}</p></section>'
+            for heading, body in sections
+        )
+        template = policy_template
+    (out / page_file(kind, code)).write_text(re.sub(r'\{\{(\w+)\}\}', lambda match: values[match[1]], template))
+
+
+for code, (_, _, file) in languages.items():
     direction = 'rtl' if code in {'ar', 'ur'} else 'ltr'
     texts = phrases
     build_format = 'Mojo · {release} build {build}'
@@ -61,15 +146,12 @@ for code, (name, flag, file) in languages.items():
         assert len(texts) == len(phrases), (code, len(texts), len(phrases))
     translations = dict(zip(phrases, texts))
     assert {key for key in ('{release}', '{build}') if key in build_format} == {'{release}', '{build}'}
-    summary = f'<span class="visually-hidden">{language_label[code]}: </span><img src="flags/{flag}.png" alt="" width="20" height="14"> <span lang="{code}" dir="auto">{name}</span>'
-    choices = []
-    for other, (other_name, other_flag, href) in languages.items():
-        active = ' aria-current="page"' if other == code else ''
-        choices.append(f'          <li><a href="{href}" data-language-page hreflang="{other}" lang="{other}"{active}><img src="flags/{other_flag}.png" alt="" width="20" height="14"> <bdi>{other_name}</bdi></a></li>')
-    menu = '\n'.join([
-        '      <details class="language-picker">', f'        <summary>{summary}</summary>',
-        '        <ul>', *choices, '        </ul>', '      </details>',
-    ])
+    records = (translations_dir / 'pages' / f'{code}.txt').read_text().strip().splitlines()
+    assert len(records) == len(page_keys), (code, len(records), len(page_keys))
+    page_text = dict(zip(page_keys, records))
+    for kind in ('activity', *policy_sections):
+        render_additional_page(kind, code, direction, page_text)
+
     page = source
     start = page.index('<script type="application/ld+json">\n') + len('<script type="application/ld+json">\n')
     end = page.index('\n</script>', start)
@@ -93,13 +175,17 @@ for code, (name, flag, file) in languages.items():
     for i, value in enumerate(texts[:-1]):
         escaped = escape(value, quote=True).replace('&lt;code&gt;', '<code>').replace('&lt;/code&gt;', '</code>')
         page = page.replace(f'@@{i}@@', escaped)
-    page = page.replace('    </nav>\n', '    </nav>\n' + menu + '\n', 1)
+    page = page.replace('    </nav>\n', '    </nav>\n' + language_menu(code, 'home') + '\n', 1)
     page = page.replace('<pre><code>', '<pre dir="ltr"><code>', 1)
     page = page.replace('Mojo · v1.57 build 940</p>', build_format.format(
         release='<bdi id="mojo-release">v1.57</bdi>',
         build='<bdi id="mojo-build">940</bdi>') + '</p>', 1)
     page = page.replace(f'rel="canonical" href="{base_url}"', f'rel="canonical" href="{url(code)}"', 1)
     page = page.replace(f'property="og:url" content="{base_url}"', f'property="og:url" content="{url(code)}"', 1)
+    page = page.replace('href="network-activity.html" hreflang="en"', f'href="{page_file("activity", code)}" hreflang="{code}"')
+    links = ' '.join(f'<a href="{page_file(kind, code)}">{escape(page_text[kind])}</a>' for kind in policy_sections)
+    page = page.replace('  </div>\n</footer>', f'    <nav class="footer-links" aria-label="{escape(page_text["main"])}">{links}</nav>\n  </div>\n</footer>', 1)
+    page = page.replace('</head>', '<script src="language.js" defer></script>\n</head>', 1)
     alternate = [f'<link rel="alternate" hreflang="{alt}" href="{url(alt)}">' for alt in languages]
     alternate.append(f'<link rel="alternate" hreflang="x-default" href="{base_url}">')
     page = page.replace('<meta name="theme-color"', '\n'.join(alternate) + '\n<meta name="theme-color"', 1)

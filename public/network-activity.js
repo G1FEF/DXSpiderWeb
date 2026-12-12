@@ -4,19 +4,28 @@ const statusNote = document.querySelector('#snapshot-status');
 const nodesTable = document.querySelector('#node-rows');
 const search = document.querySelector('#node-search');
 const filter = document.querySelector('#node-status');
-const more = document.querySelector('#show-more');
-const prettyTime = new Intl.DateTimeFormat('en-GB', {
+const pageSize = document.querySelector('#page-size');
+const previous = document.querySelector('#previous-page');
+const next = document.querySelector('#next-page');
+const messages = JSON.parse(document.querySelector('#activity-text').textContent);
+const locale = document.documentElement.lang;
+const prettyTime = new Intl.DateTimeFormat(locale, {
   timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short',
 });
-const statusLabels = {
-  visible: 'Visible',
-  missing_route: 'Missing route',
-  not_seen: 'Not seen',
-  endpoint_unreachable: 'Endpoint unreachable',
+const prettyNumber = new Intl.NumberFormat(locale);
+const linkSoftware = {
+  DXSP: 'DXSpider', CLX: 'CLX', DXNT: 'DXNet', 'AR-C': 'AR-Cluster', AK1A: 'AK1A', CCCL: 'CC Cluster',
 };
 
 let nodes = [];
-let limit = 50;
+let page = 1;
+
+function translate(key, values = {}) {
+  return messages[key].replace(/\{(\w+)\}/g, (_, name) => {
+    const value = values[name];
+    return typeof value === 'number' ? prettyNumber.format(value) : value;
+  });
+}
 
 function time(timestamp) {
   return timestamp == null ? '—' : prettyTime.format(new Date(timestamp * 1000));
@@ -26,24 +35,35 @@ function renderRows() {
   const needle = search.value.trim().toUpperCase();
   const matches = nodes.filter(node => node.callsign.includes(needle)
     && (!filter.value || node.status === filter.value));
+  const size = Number(pageSize.value);
+  const pages = Math.max(1, Math.ceil(matches.length / size));
+  page = Math.min(page, pages);
+  const offset = (page - 1) * size;
+  const end = Math.min(offset + size, matches.length);
+
   nodesTable.replaceChildren();
-  for (const node of matches.slice(0, limit)) {
+  for (const node of matches.slice(offset, end)) {
     const row = document.createElement('tr');
     const heading = document.createElement('th');
     heading.scope = 'row';
     heading.textContent = node.callsign;
     row.append(heading);
+
     const direct = [];
-    if (node.version) direct.push(node.version);
-    if (node.direct_check) direct.push(`Endpoint: ${node.direct_check}`);
+    if (node.direct_check) direct.push(`${messages.endpoint}: ${messages[node.direct_check]}`);
     for (const link of node.links) {
-      const uptime = link.uptime ? `, link up ${link.uptime}` : '';
-      const rtt = link.rtt_seconds == null ? '' : `, RTT ${link.rtt_seconds} s`;
-      direct.push(`${link.observer}: ${link.software}${uptime}${rtt}`);
+      const details = [`${link.observer}: ${link.software}`];
+      if (link.uptime) details.push(translate('uptime', {uptime: link.uptime}));
+      if (link.rtt_seconds != null) details.push(translate('rtt', {rtt: link.rtt_seconds}));
+      direct.push(details.join(', '));
     }
+    const software = node.software
+      ?? (node.version ? 'DXSpider' : linkSoftware[node.links[0]?.software]);
     for (const value of [
-      statusLabels[node.status] ?? 'Unknown', node.seen_by.join(', ') || '—',
-      node.missing_from.join(', ') || '—', node.users ?? '—',
+      messages[node.status] ?? messages.unknown,
+      [software, node.version].filter(Boolean).join(' ') || messages.unknown,
+      node.seen_by.join(', ') || '—',
+      node.missing_from.join(', ') || '—', node.users == null ? '—' : prettyNumber.format(node.users),
       time(node.first_seen), time(node.last_seen), direct.join(' · ') || '—',
     ]) {
       const cell = document.createElement('td');
@@ -52,20 +72,25 @@ function renderRows() {
     }
     nodesTable.append(row);
   }
-  document.querySelector('#results-count').textContent =
-    `Showing ${Math.min(limit, matches.length)} of ${matches.length} nodes.`;
-  more.hidden = matches.length <= limit;
+  document.querySelector('#results-count').textContent = matches.length
+    ? translate('results', {start: offset + 1, end, total: matches.length}) : messages.no_results;
+  document.querySelector('#current-page').textContent = translate('page', {page, total: pages});
+  nodesTable.closest('.activity-table').scrollTop = 0;
+  previous.disabled = page === 1;
+  next.disabled = page === pages;
 }
 
 function renderSnapshot(snapshot) {
   const responding = snapshot.observers.filter(observer => observer.responding).length;
   const stale = Date.now() / 1000 - snapshot.generated_at > snapshot.stale_after_seconds;
-  statusNote.textContent = `${stale ? 'Stale snapshot. ' : ''}Last successful capture: ${time(snapshot.generated_at)} UTC.`;
-  if (responding < snapshot.observers.length) {
-    statusNote.textContent += ' Some observers did not respond.';
-  }
-  document.querySelector('#network-summary').textContent =
-    `${snapshot.visible_nodes} distinct nodes seen in routing tables by ${responding} of ${snapshot.observers.length} configured observers.`;
+  statusNote.textContent = [
+    stale ? messages.stale : '',
+    translate('captured', {date: time(snapshot.generated_at)}),
+    responding < snapshot.observers.length ? messages.partial : '',
+  ].filter(Boolean).join(' ');
+  document.querySelector('#network-summary').textContent = translate('overview', {
+    nodes: snapshot.visible_nodes, responding, total: snapshot.observers.length,
+  });
 
   const observers = document.querySelector('#observer-list');
   for (const observer of snapshot.observers) {
@@ -73,8 +98,8 @@ function renderSnapshot(snapshot) {
     const label = document.createElement('strong');
     label.textContent = observer.callsign;
     const description = observer.responding
-      ? `${observer.visible_nodes} visible nodes${observer.version ? ` · ${observer.version}` : ''}`
-      : `Unavailable · last successful poll: ${observer.last_success ? `${time(observer.last_success)} UTC` : 'none yet'}`;
+      ? [translate('observer_count', {nodes: observer.visible_nodes}), observer.version].filter(Boolean).join(' · ')
+      : translate('observer_down', {date: observer.last_success ? `${time(observer.last_success)} UTC` : messages.never});
     item.append(label, document.createTextNode(` — ${description}`));
     observers.append(item);
   }
@@ -83,7 +108,10 @@ function renderSnapshot(snapshot) {
   const peak = Math.max(1, ...snapshot.history.map(sample => sample.visible_nodes));
   for (const sample of snapshot.history) {
     const item = document.createElement('li');
-    const label = `${time(sample.observed_at)} UTC · ${sample.visible_nodes} nodes · ${sample.responding_observers}/${sample.configured_observers} observers`;
+    const label = translate('history_sample', {
+      date: time(sample.observed_at), nodes: sample.visible_nodes,
+      responding: sample.responding_observers, total: sample.configured_observers,
+    });
     const meter = document.createElement('meter');
     meter.max = peak;
     meter.value = sample.visible_nodes;
@@ -97,16 +125,12 @@ function renderSnapshot(snapshot) {
   document.querySelector('#network-data').hidden = false;
 }
 
-for (const field of [search, filter]) {
-  field.addEventListener('input', () => {
-    limit = 50;
-    renderRows();
-  });
+search.addEventListener('input', () => { page = 1; renderRows(); });
+for (const select of [filter, pageSize]) {
+  select.addEventListener('change', () => { page = 1; renderRows(); });
 }
-more.addEventListener('click', () => {
-  limit += 50;
-  renderRows();
-});
+previous.addEventListener('click', () => { page = Math.max(1, page - 1); renderRows(); });
+next.addEventListener('click', () => { page += 1; renderRows(); });
 
 fetch('network-activity.json', {cache: 'no-store'})
   .then(response => {
@@ -114,6 +138,4 @@ fetch('network-activity.json', {cache: 'no-store'})
     return response.json();
   })
   .then(renderSnapshot)
-  .catch(() => {
-    statusNote.textContent = 'Network observations are temporarily unavailable.';
-  });
+  .catch(() => { statusNote.textContent = messages.unavailable; });

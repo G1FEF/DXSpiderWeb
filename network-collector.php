@@ -31,6 +31,7 @@ function checkNetworkConfig(array $config): void
             if (!is_string($host) || !(filter_var($host, FILTER_VALIDATE_IP)
                     || filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME))
                 || !is_int($port) || $port < 1 || $port > 65535
+                || !is_bool($endpoint['collect_node_versions'] ?? false)
                 || !is_string($login) || !dxCallsign($login)) {
                 throw new RuntimeException("Invalid host, port or login for $call.");
             }
@@ -45,13 +46,24 @@ function pollObserver(string $call, array $endpoint, string $login): array
         $routes = parseDxRoutes($session->command('show/configuration all'), $call);
         $version = null;
         $links = [];
+        $software = [];
         try {
             $version = parseDxVersion($session->command('show/version'));
             $links = parseDxLinks($session->command('links'));
+            if ($endpoint['collect_node_versions'] ?? false) {
+                foreach (array_chunk(array_keys($routes), 25) as $calls) {
+                    $response = $session->command('show/node ' . implode(' ', $calls));
+                    if (!preg_match('/^Node Call\s+Sort\s+Version\s*$/m', $response)) {
+                        fwrite(STDERR, "$call did not provide show/node software data.\n");
+                        break;
+                    }
+                    $software += parseDxNodeSoftware($response);
+                }
+            }
         } catch (RuntimeException $problem) {
             fwrite(STDERR, "$call optional statistics: {$problem->getMessage()}\n");
         }
-        return ['routes' => $routes, 'version' => $version, 'links' => $links];
+        return ['routes' => $routes, 'version' => $version, 'links' => $links, 'software' => $software];
     } finally {
         $session->close();
     }
@@ -104,6 +116,9 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
     $links = [];
     $observers = [];
     $version = [];
+    $software = [];
+    $linkSoftware = ['DXSP' => 'DXSpider', 'CLX' => 'CLX', 'DXNT' => 'DXNet',
+        'AR-C' => 'AR-Cluster', 'AK1A' => 'AK1A', 'CCCL' => 'CC Cluster'];
     $users = [];
     $direct = [];
     $previous = $db->query('SELECT callsign, last_success FROM observer_history')->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -119,13 +134,21 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
         if ($result === null) {
             continue;
         }
-        $version[$name] = $result['version'];
+        if ($result['version'] !== null) {
+            $version[$name] = $result['version'];
+            $software[$name] = 'DXSpider';
+        }
+        foreach ($result['software'] as $call => $reported) {
+            $software[$call] ??= $reported['software'];
+            $version[$call] ??= $reported['version'];
+        }
         foreach ($result['routes'] as $call => $count) {
             $routes[$call][] = $name;
             $users[$call] ??= $count;
         }
         foreach ($result['links'] as $call => $link) {
             $links[$call][] = ['observer' => $name, ...$link];
+            $software[$call] ??= $linkSoftware[$link['software']] ?? null;
         }
     }
 
@@ -133,7 +156,10 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
     foreach ($config['direct_checks'] as $call => $endpoint) {
         if (count($routes[$call] ?? []) < count($healthy)) {
             $direct[$call] = probeNode($call, $endpoint, $config['login']);
-            $version[$call] ??= $direct[$call]['version'];
+            if ($direct[$call]['version'] !== null) {
+                $version[$call] = $direct[$call]['version'];
+                $software[$call] = 'DXSpider';
+            }
         }
     }
 
@@ -185,6 +211,7 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
             'seen_by' => $visible,
             'missing_from' => $missing,
             'users' => $users[$call] ?? null,
+            'software' => $software[$call] ?? null,
             'version' => $version[$call] ?? null,
             'direct_check' => $probe,
             'links' => $links[$call] ?? [],
@@ -198,7 +225,7 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
                 'callsign' => $call, 'first_seen' => null, 'last_seen' => null,
                 'status' => $probe['status'] === 'unreachable' ? 'endpoint_unreachable' : 'not_seen',
                 'seen_by' => [], 'missing_from' => $healthy, 'users' => null,
-                'version' => null, 'direct_check' => $probe['status'], 'links' => [],
+                'software' => null, 'version' => null, 'direct_check' => $probe['status'], 'links' => [],
             ];
         }
     }

@@ -209,3 +209,28 @@ function parseDxVersion(string $response): string
     }
     return "v{$version[1]} build {$version[2]}";
 }
+
+/** Read software data advertised to an observer that permits show/node. */
+function parseDxNodeSoftware(string $response): array
+{
+    $nodes = [];
+    foreach (explode("\n", $response) as $line) {
+        if (preg_match('/^(' . DX_CALL_PATTERN . ')\s+(Spider|Clx|DXNet|ARClus|CCClus|AK1A)(?:\s+(\d[0-9.\-]*)(?:\s+build:\s*(\d+))?)?\s*$/i', $line, $match)
+            && dxCallsign(strtoupper($match[1]))) {
+            $software = match (strtolower($match[2])) {
+                'spider' => 'DXSpider',
+                'arclus' => 'AR-Cluster',
+                'ccclus' => 'CC Cluster',
+                'clx' => 'CLX',
+                'dxnet' => 'DXNet',
+                default => 'AK1A',
+            };
+            $version = !empty($match[3]) ? $match[3] : null;
+            if ($version !== null && isset($match[4])) {
+                $version = "v$version build {$match[4]}";
+            }
+            $nodes[strtoupper($match[1])] = ['software' => $software, 'version' => $version];
+        }
+    }
+    return $nodes;
+}

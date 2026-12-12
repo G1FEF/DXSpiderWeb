@@ -1,0 +1,71 @@
+Ir para o conteúdo
+Menu principal
+Início
+Atividade da rede
+Veja quais nós de cluster DX são visíveis aos nossos observadores DXSpider e onde as visões deles divergem.
+Carregando a captura mais recente…
+Ative o JavaScript para ver a captura mais recente da rede.
+Cobertura dos observadores
+Nós visíveis nas últimas 24 horas
+Cada linha mostra a última captura bem-sucedida daquela hora em UTC.
+Nós de cluster DX
+Uma rota ausente indica que outro observador, um enlace direto ou uma verificação direta ainda viu o nó. Um ponto de conexão inacessível indica que o coletor não conseguiu se conectar diretamente. Nos demais casos, a disponibilidade de um nó ausente de todos os observadores que responderam é desconhecida.
+Buscar um nó
+Digite um indicativo
+Filtrar por estado
+Todos os estados
+Visível
+Rota ausente
+Não observado
+Ponto de conexão inacessível
+Nós por página
+Observações mais recentes dos nós. Horários em UTC.
+Nó
+Estado
+Visto por
+Ausente em
+Usuários reportados
+Primeira observação
+Última observação
+Observações diretas
+Páginas de nós
+Anterior
+Próxima
+Captura desatualizada.
+Última captura bem-sucedida: {date} UTC.
+Alguns observadores não responderam.
+{nodes} nós distintos nas tabelas de roteamento de {responding} entre {total} observadores configurados.
+{nodes} nós visíveis
+Indisponível · última consulta bem-sucedida: {date}
+Nenhuma até agora
+{date} UTC · {nodes} nós · {responding}/{total} observadores
+Página {page} de {total}
+Exibindo os nós {start}–{end} de {total}.
+Nenhum nó corresponde a estes filtros.
+Ponto de conexão
+Acessível
+Inacessível
+Desconhecido
+Enlace ativo há {uptime}
+RTT de {rtt} s
+As observações da rede estão temporariamente indisponíveis.
+Cookies
+Preferência de idioma
+O DXSpider usa um cookie próprio, dxspider_lang, para lembrar o idioma escolhido. Ele guarda o código do idioma e expira um ano após a última escolha. Outros sites acessados pelos nossos links podem usar seus próprios cookies.
+Suas opções
+Você pode trocar o idioma no seletor ou apagar o cookie no navegador. Se o navegador bloquear o cookie, ainda será possível abrir diretamente cada versão de idioma. Para dúvidas sobre privacidade ou cookies, entre em contato com o responsável pelo site.
+Privacidade
+Informações que usamos
+DXSpider é um site de informação pública. Usamos o cookie de idioma para lembrar sua escolha. O provedor de hospedagem pode processar endereços IP, páginas solicitadas e erros para servir o site, prevenir abusos e investigar problemas. Se você nos escrever, usaremos a mensagem e seus dados de contato para responder.
+Observações públicas da rede
+A página de atividade publica indicativos de nós, observações de roteamento e estatísticas agregadas. O coletor conserva até 30 dias de histórico por padrão. A captura pública exclui indicativos individuais de login e endereços dos nós. Serviços externos têm seus próprios avisos de privacidade.
+Seus direitos e dúvidas
+Entre em contato com o responsável pelo site para perguntar sobre seus dados ou exercer um direito aplicável de proteção de dados. No Reino Unido, você também pode procurar o Information Commissioner’s Office.
+Termos de uso
+Uso deste site
+DXSpider.net oferece informações sobre o projeto, links da documentação e observações da rede de clusters DX de radioamadores. Use o site de forma lícita e respeite as condições dos nós e serviços acessados. O software DXSpider está disponível sob a licença que acompanha seu código-fonte.
+Conteúdo e disponibilidade
+As estatísticas refletem os observadores que responderam durante a coleta e podem mudar ou ficar desatualizadas. As informações são de uso geral. Os sites vinculados são responsáveis pelo próprio conteúdo e termos. Os recursos podem mudar ou ficar indisponíveis durante manutenção.
+Seus direitos e contato
+Estes termos respeitam seus direitos legais e as responsabilidades que a lei não permite limitar. Se tiver dúvidas, fale com o responsável pelo site.
+Software e versão

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{direction}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{activity}} | DXSpider</title>
+<meta name="description" content="{{lead}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="stylesheet" href="style.css">
+{{alternates}}
+<script src="language.js" defer></script>
+<script src="network-activity.js" defer></script>
+<script type="application/json" id="activity-text">{{messages}}</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{home_url}}"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="{{main}}"><a href="{{home_url}}">{{home}}</a><a href="{{self}}" aria-current="page">{{activity}}</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">{{activity}}</h1>
+      <p class="lede">{{lead}}</p>
+      <p id="snapshot-status" class="activity-message" role="status">{{loading}}</p>
+      <noscript><p>{{javascript}}</p></noscript>
+    </div>
+  </section>
+  <div id="network-data" hidden>
+    <section class="section" aria-labelledby="observer-heading">
+      <div class="wrap">
+        <h2 id="observer-heading">{{coverage}}</h2>
+        <p id="network-summary" class="section-intro"></p>
+        <ul id="observer-list" class="activity-observers"></ul>
+        <details class="activity-history">
+          <summary>{{history}}</summary>
+          <p>{{history_note}}</p>
+          <ol id="network-history"></ol>
+        </details>
+      </div>
+    </section>
+    <section class="section guide-section" aria-labelledby="node-heading">
+      <div class="wrap">
+        <h2 id="node-heading">{{nodes}}</h2>
+        <p class="section-intro">{{explainer}}</p>
+        <div class="activity-filters">
+          <label for="node-search">{{search}}
+            <input id="node-search" type="search" placeholder="{{placeholder}}" autocomplete="off">
+          </label>
+          <label for="node-status">{{status_filter}}
+            <select id="node-status">
+              <option value="">{{all}}</option>
+              <option value="visible">{{visible}}</option>
+              <option value="missing_route">{{missing_route}}</option>
+              <option value="not_seen">{{not_seen}}</option>
+              <option value="endpoint_unreachable">{{endpoint_unreachable}}</option>
+            </select>
+          </label>
+          <label for="page-size">{{page_size}}
+            <select id="page-size">
+              <option value="10">10</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+              <option value="500">500</option>
+            </select>
+          </label>
+        </div>
+        <p id="results-count" role="status"></p>
+        <div class="activity-table" role="region" aria-label="{{nodes}}" tabindex="0">
+          <table>
+            <caption class="visually-hidden">{{caption}}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{node}}</th>
+                <th scope="col">{{status}}</th>
+                <th scope="col">{{software_version}}</th>
+                <th scope="col">{{seen_by}}</th>
+                <th scope="col">{{missing_from}}</th>
+                <th scope="col">{{reported_users}}</th>
+                <th scope="col">{{first_seen}} (UTC)</th>
+                <th scope="col">{{last_seen}} (UTC)</th>
+                <th scope="col">{{direct_observations}}</th>
+              </tr>
+            </thead>
+            <tbody id="node-rows"></tbody>
+          </table>
+        </div>
+        <nav class="activity-pagination" aria-label="{{pagination}}">
+          <button id="previous-page" type="button">{{previous}}</button>
+          <span id="current-page"></span>
+          <button id="next-page" type="button">{{next}}</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+{{footer}}
+</footer>
+</body>
+</html>

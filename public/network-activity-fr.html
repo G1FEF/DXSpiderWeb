@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activité du réseau | DXSpider</title>
+<meta name="description" content="Consultez les nœuds de cluster DX visibles par nos observateurs DXSpider et comparez leurs vues.">
+<link rel="canonical" href="https://www.dxspider.net/network-activity-fr.html">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/network-activity.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/network-activity-zh-hans.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/network-activity-hi.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/network-activity-es.html">
+<link rel="alternate" hreflang="ar" href="https://www.dxspider.net/network-activity-ar.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/network-activity-fr.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/network-activity-bn.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/network-activity-pt.html">
+<link rel="alternate" hreflang="id" href="https://www.dxspider.net/network-activity-id.html">
+<link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
+<script src="language.js" defer></script>
+<script src="network-activity.js" defer></script>
+<script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Route manquante", "not_seen": "Non observé", "endpoint_unreachable": "Point d’accès inaccessible", "stale": "Relevé ancien.", "captured": "Dernier relevé réussi : {date} UTC.", "partial": "Certains observateurs n’ont pas répondu.", "overview": "{nodes} nœuds distincts dans les tables de routage de {responding} observateurs sur {total} configurés.", "observer_count": "{nodes} nœuds visibles", "observer_down": "Indisponible · dernière interrogation réussie : {date}", "never": "Aucune pour le moment", "history_sample": "{date} UTC · {nodes} nœuds · {responding}/{total} observateurs", "page": "Page {page} sur {total}", "results": "Nœuds {start} à {end} sur {total}.", "no_results": "Aucun nœud ne correspond à ces filtres.", "endpoint": "Point d’accès", "reachable": "Joignable", "unreachable": "Inaccessible", "unknown": "Inconnu", "uptime": "Lien actif depuis {uptime}", "rtt": "RTT de {rtt} s", "unavailable": "Les observations du réseau sont temporairement indisponibles."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="fr.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Menu principal"><a href="fr.html">Accueil</a><a href="network-activity-fr.html" aria-current="page">Activité du réseau</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">Activité du réseau</h1>
+      <p class="lede">Consultez les nœuds de cluster DX visibles par nos observateurs DXSpider et comparez leurs vues.</p>
+      <p id="snapshot-status" class="activity-message" role="status">Chargement du dernier relevé…</p>
+      <noscript><p>Activez JavaScript pour afficher le dernier relevé du réseau.</p></noscript>
+    </div>
+  </section>
+  <div id="network-data" hidden>
+    <section class="section" aria-labelledby="observer-heading">
+      <div class="wrap">
+        <h2 id="observer-heading">Couverture des observateurs</h2>
+        <p id="network-summary" class="section-intro"></p>
+        <ul id="observer-list" class="activity-observers"></ul>
+        <details class="activity-history">
+          <summary>Nombre de nœuds visibles sur les dernières 24 heures</summary>
+          <p>Chaque ligne présente le dernier relevé réussi de cette heure UTC.</p>
+          <ol id="network-history"></ol>
+        </details>
+      </div>
+    </section>
+    <section class="section guide-section" aria-labelledby="node-heading">
+      <div class="wrap">
+        <h2 id="node-heading">Nœuds de cluster DX</h2>
+        <p class="section-intro">Une route manquante signifie qu’un autre observateur, un lien direct ou une vérification directe a vu le nœud. Un point d’accès inaccessible indique un échec de connexion directe depuis le collecteur. Dans les autres cas, un nœud absent chez tous les observateurs ayant répondu reste de joignabilité inconnue.</p>
+        <div class="activity-filters">
+          <label for="node-search">Rechercher un nœud
+            <input id="node-search" type="search" placeholder="Saisissez un indicatif" autocomplete="off">
+          </label>
+          <label for="node-status">Filtrer par état
+            <select id="node-status">
+              <option value="">Tous les états</option>
+              <option value="visible">Visible</option>
+              <option value="missing_route">Route manquante</option>
+              <option value="not_seen">Non observé</option>
+              <option value="endpoint_unreachable">Point d’accès inaccessible</option>
+            </select>
+          </label>
+          <label for="page-size">Nœuds par page
+            <select id="page-size">
+              <option value="10">10</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+              <option value="500">500</option>
+            </select>
+          </label>
+        </div>
+        <p id="results-count" role="status"></p>
+        <div class="activity-table" role="region" aria-label="Nœuds de cluster DX" tabindex="0">
+          <table>
+            <caption class="visually-hidden">Dernières observations des nœuds. Heures en UTC.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nœud</th>
+                <th scope="col">État</th>
+                <th scope="col">Logiciel et version</th>
+                <th scope="col">Vu par</th>
+                <th scope="col">Absent chez</th>
+                <th scope="col">Utilisateurs signalés</th>
+                <th scope="col">Première observation (UTC)</th>
+                <th scope="col">Dernière observation (UTC)</th>
+                <th scope="col">Observations directes</th>
+              </tr>
+            </thead>
+            <tbody id="node-rows"></tbody>
+          </table>
+        </div>
+        <nav class="activity-pagination" aria-label="Pages des nœuds">
+          <button id="previous-page" type="button">Précédente</button>
+          <span id="current-page"></span>
+          <button id="next-page" type="button">Suivante</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="Menu principal"><a href="cookies-fr.html">Cookies</a> <a href="privacy-fr.html">Confidentialité</a> <a href="terms-of-use-fr.html">Conditions d’utilisation</a></nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Langue: </span><img src="flags/fr.png" alt="" width="20" height="14"> <span lang="fr" dir="auto">Français</span></summary>
+        <ul>
+          <li><a href="network-activity.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-activity-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-activity-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-activity-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-activity-ar.html" data-language-page hreflang="ar" lang="ar"><img src="flags/sa.png" alt="" width="20" height="14"> <bdi>العربية</bdi></a></li>
+          <li><a href="network-activity-fr.html" data-language-page hreflang="fr" lang="fr" aria-current="page"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-activity-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-activity-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-activity-id.html" data-language-page hreflang="id" lang="id"><img src="flags/id.png" alt="" width="20" height="14"> <bdi>Bahasa Indonesia</bdi></a></li>
+          <li><a href="network-activity-ur.html" data-language-page hreflang="ur" lang="ur"><img src="flags/pk.png" alt="" width="20" height="14"> <bdi>اردو</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</footer>
+</body>
+</html>

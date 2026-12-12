@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网络动态 | DXSpider</title>
+<meta name="description" content="查看 DXSpider 观测节点能看到哪些 DX 集群节点，以及它们的视图有何不同。">
+<link rel="canonical" href="https://www.dxspider.net/network-activity-zh-hans.html">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/network-activity.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/network-activity-zh-hans.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/network-activity-hi.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/network-activity-es.html">
+<link rel="alternate" hreflang="ar" href="https://www.dxspider.net/network-activity-ar.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/network-activity-fr.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/network-activity-bn.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/network-activity-pt.html">
+<link rel="alternate" hreflang="id" href="https://www.dxspider.net/network-activity-id.html">
+<link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
+<script src="language.js" defer></script>
+<script src="network-activity.js" defer></script>
+<script type="application/json" id="activity-text">{"visible": "可见", "missing_route": "路由缺失", "not_seen": "未观测到", "endpoint_unreachable": "端点无法连接", "stale": "快照已过期。", "captured": "最近一次成功采集：{date} UTC。", "partial": "部分观测节点未响应。", "overview": "在 {total} 个已配置观测节点中，{responding} 个有响应，其路由表共报告 {nodes} 个不同节点。", "observer_count": "{nodes} 个可见节点", "observer_down": "不可用 · 最近一次成功轮询：{date}", "never": "暂无", "history_sample": "{date} UTC · {nodes} 个节点 · {responding}/{total} 个观测节点", "page": "第 {page} 页，共 {total} 页", "results": "显示第 {start}–{end} 个节点，共 {total} 个。", "no_results": "没有节点符合这些筛选条件。", "endpoint": "端点", "reachable": "可达", "unreachable": "不可达", "unknown": "未知", "uptime": "链路已连接 {uptime}", "rtt": "往返时延 {rtt} 秒", "unavailable": "暂时无法获取网络观测数据。"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="zh-hans.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="主导航"><a href="zh-hans.html">首页</a><a href="network-activity-zh-hans.html" aria-current="page">网络动态</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">网络动态</h1>
+      <p class="lede">查看 DXSpider 观测节点能看到哪些 DX 集群节点，以及它们的视图有何不同。</p>
+      <p id="snapshot-status" class="activity-message" role="status">正在加载最新快照…</p>
+      <noscript><p>请启用 JavaScript 以查看最新网络快照。</p></noscript>
+    </div>
+  </section>
+  <div id="network-data" hidden>
+    <section class="section" aria-labelledby="observer-heading">
+      <div class="wrap">
+        <h2 id="observer-heading">观测范围</h2>
+        <p id="network-summary" class="section-intro"></p>
+        <ul id="observer-list" class="activity-observers"></ul>
+        <details class="activity-history">
+          <summary>最近 24 小时内可见节点数</summary>
+          <p>每行显示该 UTC 小时内最后一次成功采集的快照。</p>
+          <ol id="network-history"></ol>
+        </details>
+      </div>
+    </section>
+    <section class="section guide-section" aria-labelledby="node-heading">
+      <div class="wrap">
+        <h2 id="node-heading">DX 集群节点</h2>
+        <p class="section-intro">路由缺失表示其他观测节点、直接对等链路或直接检测仍能看到该节点。端点无法连接表示采集器的直接连接尝试失败。其他情况下，如果所有有响应的观测节点都未报告该节点，则其可达性未知。</p>
+        <div class="activity-filters">
+          <label for="node-search">查找节点
+            <input id="node-search" type="search" placeholder="输入呼号" autocomplete="off">
+          </label>
+          <label for="node-status">按状态筛选
+            <select id="node-status">
+              <option value="">所有状态</option>
+              <option value="visible">可见</option>
+              <option value="missing_route">路由缺失</option>
+              <option value="not_seen">未观测到</option>
+              <option value="endpoint_unreachable">端点无法连接</option>
+            </select>
+          </label>
+          <label for="page-size">每页节点数
+            <select id="page-size">
+              <option value="10">10</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+              <option value="500">500</option>
+            </select>
+          </label>
+        </div>
+        <p id="results-count" role="status"></p>
+        <div class="activity-table" role="region" aria-label="DX 集群节点" tabindex="0">
+          <table>
+            <caption class="visually-hidden">最新节点观测。时间均为 UTC。</caption>
+            <thead>
+              <tr>
+                <th scope="col">节点</th>
+                <th scope="col">状态</th>
+                <th scope="col">软件和版本</th>
+                <th scope="col">观测到的来源</th>
+                <th scope="col">未观测到的来源</th>
+                <th scope="col">报告的用户数</th>
+                <th scope="col">首次观测 (UTC)</th>
+                <th scope="col">最近观测 (UTC)</th>
+                <th scope="col">直接观测</th>
+              </tr>
+            </thead>
+            <tbody id="node-rows"></tbody>
+          </table>
+        </div>
+        <nav class="activity-pagination" aria-label="节点分页">
+          <button id="previous-page" type="button">上一页</button>
+          <span id="current-page"></span>
+          <button id="next-page" type="button">下一页</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="主导航"><a href="cookies-zh-hans.html">Cookie</a> <a href="privacy-zh-hans.html">隐私</a> <a href="terms-of-use-zh-hans.html">使用条款</a></nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">语言: </span><img src="flags/cn.png" alt="" width="20" height="14"> <span lang="zh-Hans" dir="auto">简体中文</span></summary>
+        <ul>
+          <li><a href="network-activity.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-activity-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans" aria-current="page"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-activity-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-activity-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-activity-ar.html" data-language-page hreflang="ar" lang="ar"><img src="flags/sa.png" alt="" width="20" height="14"> <bdi>العربية</bdi></a></li>
+          <li><a href="network-activity-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-activity-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-activity-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-activity-id.html" data-language-page hreflang="id" lang="id"><img src="flags/id.png" alt="" width="20" height="14"> <bdi>Bahasa Indonesia</bdi></a></li>
+          <li><a href="network-activity-ur.html" data-language-page hreflang="ur" lang="ur"><img src="flags/pk.png" alt="" width="20" height="14"> <bdi>اردو</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</footer>
+</body>
+</html>

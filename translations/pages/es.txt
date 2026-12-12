@@ -1,0 +1,71 @@
+Saltar al contenido
+Menú principal
+Inicio
+Actividad de la red
+Consulta qué nodos de clúster DX ven nuestros observadores de DXSpider y en qué difieren sus vistas.
+Cargando la última captura…
+Activa JavaScript para ver la última captura de la red.
+Cobertura de los observadores
+Nodos visibles durante las últimas 24 horas
+Cada fila muestra la última captura correcta de esa hora UTC.
+Nodos de clúster DX
+Cuando falta una ruta, otro observador, un enlace directo o una comprobación directa sigue viendo el nodo. Un punto inaccesible indica que el colector no pudo conectarse directamente. En los demás casos, se desconoce si un nodo ausente de todos los observadores que respondieron es accesible.
+Buscar un nodo
+Introduce un indicativo
+Filtrar por estado
+Todos los estados
+Visible
+Ruta ausente
+No visto
+Punto inaccesible
+Nodos por página
+Últimas observaciones de nodos. Horas en UTC.
+Nodo
+Estado
+Visto por
+Ausente en
+Usuarios reportados
+Primera detección
+Última detección
+Observaciones directas
+Páginas de nodos
+Anterior
+Siguiente
+Captura desactualizada.
+Última captura correcta: {date} UTC.
+Algunos observadores no respondieron.
+{nodes} nodos distintos en las tablas de rutas de {responding} de {total} observadores configurados.
+{nodes} nodos visibles
+No disponible · última consulta correcta: {date}
+Aún ninguna
+{date} UTC · {nodes} nodos · {responding}/{total} observadores
+Página {page} de {total}
+Nodos {start}–{end} de {total}.
+Ningún nodo coincide con estos filtros.
+Punto de conexión
+Accesible
+Inaccesible
+Desconocido
+Enlace activo {uptime}
+RTT {rtt} s
+Las observaciones de la red no están disponibles temporalmente.
+Cookies
+Preferencia de idioma
+DXSpider usa una cookie propia, dxspider_lang, para recordar el idioma elegido. Guarda el código del idioma y caduca un año después de tu última selección. Los sitios que visites mediante nuestros enlaces pueden usar sus propias cookies.
+Tus opciones
+Puedes cambiar el idioma en el selector o borrar la cookie en el navegador. Si el navegador la bloquea, puedes abrir directamente la página de cada idioma. Para consultas sobre privacidad o cookies, contacta con la persona responsable del sitio.
+Privacidad
+Información que usamos
+DXSpider es un sitio de información pública. Usamos la cookie de idioma para recordar tu elección. El alojamiento puede procesar datos de las solicitudes, como direcciones IP, páginas solicitadas y errores, para prestar el servicio, prevenir abusos e investigar fallos. Si nos escribes, usamos tu mensaje y datos de contacto para responder.
+Observaciones públicas de la red
+La página de actividad publica indicativos de nodos, observaciones de rutas y estadísticas agregadas. El colector conserva hasta 30 días de historial por defecto. La captura pública excluye los indicativos individuales de acceso y las direcciones de los nodos. Los servicios externos tienen sus propios avisos de privacidad.
+Tus derechos y consultas
+Contacta con la persona responsable del sitio para preguntar por tus datos o ejercer un derecho de protección de datos aplicable. En el Reino Unido también puedes acudir a la Information Commissioner’s Office.
+Condiciones de uso
+Uso de este sitio
+DXSpider.net ofrece información sobre el proyecto, enlaces a documentación y observaciones de la red de clústeres DX de radioafición. Usa el sitio de forma lícita y respeta las condiciones de los nodos y servicios a los que accedas. DXSpider se distribuye bajo la licencia incluida con su código fuente.
+Contenido y disponibilidad
+Las estadísticas reflejan los observadores que respondieron durante la recogida y pueden cambiar o quedar desactualizadas. La información es de carácter general. Los sitios enlazados responden de su contenido y condiciones. Las funciones pueden cambiar o quedar temporalmente fuera de servicio por mantenimiento.
+Tus derechos y contacto
+Estas condiciones respetan tus derechos legales y las responsabilidades que la ley no permite limitar. Contacta con la persona responsable del sitio si tienes dudas.
+Software y versión

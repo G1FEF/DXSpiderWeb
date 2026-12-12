@@ -1,0 +1,71 @@
+Skip to content
+Main
+Home
+Network activity
+See which DX cluster nodes are visible to our DXSpider observers and where their views differ.
+Loading the latest snapshot…
+Enable JavaScript to view the latest network snapshot.
+Observer coverage
+Visible node count over the last 24 hours
+Each row shows the most recent successful snapshot for that UTC hour.
+DX cluster nodes
+A missing route means another observer, a direct peer link or a direct check still saw the node. An unreachable endpoint is a failed direct connection from this collector. Otherwise a node omitted by all responding observers has unknown reachability.
+Find a node
+Enter a callsign
+Filter by status
+All statuses
+Visible
+Missing route
+Not seen
+Endpoint unreachable
+Nodes per page
+Latest node observations. Times are in UTC.
+Node
+Status
+Seen by
+Missing from
+Reported users
+First seen
+Last seen
+Direct observations
+Node pages
+Previous
+Next
+Stale snapshot.
+Last successful capture: {date} UTC.
+Some observers did not respond.
+{nodes} distinct nodes seen in routing tables by {responding} of {total} configured observers.
+{nodes} visible nodes
+Unavailable · last successful poll: {date}
+None yet
+{date} UTC · {nodes} nodes · {responding}/{total} observers
+Page {page} of {total}
+Showing nodes {start}–{end} of {total}.
+No nodes match these filters.
+Endpoint
+Reachable
+Unreachable
+Unknown
+Link up {uptime}
+RTT {rtt} s
+Network observations are temporarily unavailable.
+Cookies
+Language preference
+DXSpider sets one first-party preference cookie, dxspider_lang, to remember the language you choose. It stores the language code and expires one year after your most recent selection. Other websites you visit from our links may set their own cookies.
+Your choices
+You can change the language in the site’s language picker or clear the cookie in your browser. If the browser blocks the cookie, you can still open each language page directly. For privacy or cookie questions, contact the website maintainer.
+Privacy
+Information we use
+DXSpider is a public information website. We use the language cookie to remember your choice. The web host may process request details such as IP addresses, requested pages and errors to serve the site, prevent misuse and investigate faults. If you email us, we use your message and contact details to respond.
+Public network observations
+The Network Activity page publishes node callsigns, routing observations and aggregate statistics. The collector keeps up to 30 days of history by default. The public snapshot excludes operators’ individual login callsigns and node endpoint addresses. External services have their own privacy notices.
+Your rights and questions
+Contact the website maintainer to ask about your data or exercise an applicable data protection right. In the UK, you can also raise concerns with the Information Commissioner’s Office.
+Terms of use
+Using this website
+DXSpider.net provides project information, documentation links and observations about the amateur radio DX cluster network. Use the site lawfully and respect the terms of individual nodes and other services you access through it. DXSpider software is available under the licence provided with its source code.
+Content and availability
+Published statistics reflect the observers that responded during collection and may change or become out of date. Site information is provided for general use. Linked sites are responsible for their own content and terms. Features and content may change or be unavailable during maintenance.
+Your rights and contact
+These terms apply subject to your statutory rights and any liability that cannot lawfully be limited. Contact the website maintainer with questions about these terms.
+Software and version
