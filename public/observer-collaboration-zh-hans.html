@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成为 DXSpider 观测节点 | DXSpider</title>
+<meta name="description" content="提供只读登录并安装 show/webnodes 命令，帮助扩大 DX Cluster 网络观测范围。">
+<link rel="canonical" href="https://www.dxspider.net/observer-collaboration-zh-hans.html">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/observer-collaboration.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/observer-collaboration-zh-hans.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/observer-collaboration-hi.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/observer-collaboration-es.html">
+<link rel="alternate" hreflang="ar" href="https://www.dxspider.net/observer-collaboration-ar.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/observer-collaboration-fr.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/observer-collaboration-bn.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/observer-collaboration-pt.html">
+<link rel="alternate" hreflang="id" href="https://www.dxspider.net/observer-collaboration-id.html">
+<link rel="alternate" hreflang="ur" href="https://www.dxspider.net/observer-collaboration-ur.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/observer-collaboration.html">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="zh-hans.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="主导航">
+      <a href="zh-hans.html">首页</a>
+      <a href="zh-hans.html#release">版本</a>
+      <a href="zh-hans.html#operators">操作员</a>
+      <a href="zh-hans.html#sysops">管理员</a>
+      <a href="zh-hans.html#support">支持</a>
+      <a href="network-activity-zh-hans.html">网络动态</a>
+      <a href="network-software-zh-hans.html">DX 集群软件</a>
+      <a href="live-spots-zh-hans.html">实时 DX 报点</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">语言: </span><img src="flags/cn.png" alt="" width="20" height="14"> <span lang="zh-Hans" dir="auto">简体中文</span></summary>
+        <ul>
+          <li><a href="observer-collaboration.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="observer-collaboration-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans" aria-current="page"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="observer-collaboration-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="observer-collaboration-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="observer-collaboration-ar.html" data-language-page hreflang="ar" lang="ar"><img src="flags/sa.png" alt="" width="20" height="14"> <bdi>العربية</bdi></a></li>
+          <li><a href="observer-collaboration-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="observer-collaboration-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="observer-collaboration-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="observer-collaboration-id.html" data-language-page hreflang="id" lang="id"><img src="flags/id.png" alt="" width="20" height="14"> <bdi>Bahasa Indonesia</bdi></a></li>
+          <li><a href="observer-collaboration-ur.html" data-language-page hreflang="ur" lang="ur"><img src="flags/pk.png" alt="" width="20" height="14"> <bdi>اردو</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main" class="section">
+  <article class="wrap policy observer-guide">
+    <h1>成为 DXSpider 观测节点</h1>
+    <p class="section-intro">您运营 DXSpider 节点吗？欢迎为采集器提供专用的只读登录，帮助我们对比 DX Cluster 网络的路由并完善网络活动地图。我们通常每五分钟轮询一次观测节点。</p>
+    <section>
+      <h2>设置只读登录</h2>
+      <p>请先与我们确定专用的呼号和 SSID，并使用新的普通用户账户。在本地系统管理员控制台确认节点已要求用户注册才能发布信息（reqreg 为 1），然后创建账户。将示例中的 G1FEF-89 替换为约定的登录呼号。</p>
+      <pre dir="ltr"><code>show/var $main::reqreg
+create/user G1FEF-89</code></pre>
+      <p>请保持账户未注册，不授予系统管理员权限，也不设置密码。如果节点强制使用密码，或您希望只允许我们的源 IP 访问，请先与我们联系。</p>
+    </section>
+    <section>
+      <h2>下载并安装 show/webnodes</h2>
+      <p><a href="https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl" target="_blank" rel="noopener">从 GitHub 下载最新版 webnodes.pl <span aria-hidden="true">↗</span></a></p>
+      <p>在 DXSpider 主机上使用负责管理安装的账户执行以下命令。如果安装路径不是 /spider，请相应替换。此命令显示节点呼号、已知软件版本，以及可获取的已通告用户总数。</p>
+      <pre dir="ltr"><code>curl -fsSL "https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl" \
+  -o webnodes.pl &amp;&amp;
+install -d /spider/local_cmd/show &amp;&amp;
+install -m 0644 webnodes.pl /spider/local_cmd/show/webnodes.pl</code></pre>
+    </section>
+    <section>
+      <h2>授权观测账户运行命令</h2>
+      <p>要在重启后保留授权，请更新 /spider/local/DXVars.pm 中的 webnodes_collectors 列表，或在 main 包末尾的真值之前添加以下一行。请保留已有的授权呼号。</p>
+      <pre dir="ltr"><code>our @webnodes_collectors = qw(G1FEF-89);</code></pre>
+      <p>要立即生效，请在本地系统管理员控制台运行以下命令。第一条命令会替换整个列表，请包含已有的授权呼号。最后一条命令会重新加载命令缓存。</p>
+      <pre dir="ltr"><code>set/var @main::webnodes_collectors qw(G1FEF-89)
+show/var @main::webnodes_collectors
+load/cmd_cache</code></pre>
+    </section>
+    <section>
+      <h2>测试观测账户登录</h2>
+      <p>使用新的登录呼号连接节点的普通用户 Telnet 端口，然后执行以下命令。登录应直接出现标准 DXSpider 提示符，无需密码。show/webnodes 的响应应以 DXSPIDER-NODE-SOFTWARE 1 开头。</p>
+      <pre dir="ltr"><code>set/language en
+unset/prompt
+set/page 0
+show/configuration all
+show/version
+links
+show/webnodes
+bye</code></pre>
+    </section>
+    <section>
+      <h2>发送连接信息</h2>
+      <p>请通过电子邮件发送节点呼号、主机名或 IP 地址、Telnet 端口和专用登录呼号。请说明是否已安装 show/webnodes，以及是否需要 IP 允许列表。邮件中请勿包含密码。</p>
+      <p><bdi dir="ltr">dxc@g1fef.co.uk</bdi></p>
+    </section>
+  </article>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="主导航"><a href="cookies-zh-hans.html">Cookie</a> <a href="privacy-zh-hans.html">隐私</a> <a href="terms-of-use-zh-hans.html">使用条款</a></nav>
+  </div>
+</footer>
+</body>
+</html>

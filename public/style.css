@@ -171,6 +171,7 @@ code { direction: ltr; unicode-bidi: isolate; }
 
 .activity-hero h1 { max-width: none; }
 .activity-message { margin-top: 1rem; color: var(--lime); }
+.activity-message a { color: inherit; }
 .activity-observers { padding-inline-start: 1.2rem; margin-block: 1rem; }
 .activity-history summary { cursor: pointer; font-weight: 700; }
 .activity-history ol { padding-inline-start: 1.2rem; }
@@ -349,3 +350,13 @@ code { direction: ltr; unicode-bidi: isolate; }
 .policy h1 { margin-top: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); }
 .policy section + section, .policy > p { margin-top: 1.5rem; }
 .policy h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+.observer-guide section p + p { margin-block-start: .5rem; }
+.observer-guide pre {
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--white);
+  font-size: .9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -88,3 +88,20 @@ Lines show direct links reported by the configured observers. Select a node to s
 Choose a node
 Direct links
 No direct links were reported for this node.
+Become a DXSpider observer
+Help improve DX Cluster coverage by offering a read-only observer login and installing the show/webnodes command.
+Do you run a DXSpider node? Help us compare routes across the DX Cluster network and improve the Network Activity map by providing a dedicated read-only login for our collector. We normally poll observers every five minutes.
+Set up a read-only login
+Agree a dedicated callsign and SSID with us first. Use a new ordinary user account. On the local DXSpider sysop console, check that registration is already required for posting (reqreg is 1), then create the account. Replace G1FEF-89 in the examples with the agreed login.
+Leave the account unregistered and without sysop privileges or a password. If your node requires passwords, or you need to restrict access to our source IP, contact us first so we can discuss your access policy.
+Download and install show/webnodes
+Download the latest webnodes.pl from GitHub
+Run these commands on the DXSpider host as the account that manages the installation. Replace /spider with your installation path if it differs. The command reports node callsigns, known software versions, and advertised aggregate user counts when available.
+Allow the observer to run the command
+For access to persist across restarts, update the existing webnodes_collectors list in /spider/local/DXVars.pm or add this line in the main package before the final true value. Keep any existing authorized callsigns.
+To apply the change immediately, run the following on the local DXSpider sysop console. Include your existing authorized callsigns in the first command, because it replaces the list. The last command reloads the command cache.
+Test the observer login
+Connect to the node’s normal Telnet user port with the new login and run these commands. Login should reach the standard DXSpider prompt without asking for a password. The show/webnodes response should start with DXSPIDER-NODE-SOFTWARE 1.
+Send us your connection details
+Email us your node callsign, hostname or IP address, Telnet port, and the dedicated login callsign. Tell us whether show/webnodes is installed and whether you need an IP allowlist. Please leave passwords out of the message.
+DXSpider website repository on GitHub

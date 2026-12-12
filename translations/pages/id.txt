@@ -88,3 +88,20 @@ Garis menunjukkan tautan langsung yang dilaporkan oleh pengamat yang dikonfigura
 Pilih simpul
 Tautan langsung
 Tidak ada tautan langsung yang dilaporkan untuk simpul ini.
+Jadilah pengamat DXSpider
+Bantu memperluas cakupan DX Cluster dengan menyediakan login baca saja dan memasang perintah show/webnodes.
+Apakah Anda mengelola simpul DXSpider? Login baca saja khusus membantu pengumpul kami membandingkan rute DX Cluster dan memperbaiki peta aktivitas. Kami biasanya memeriksa pengamat setiap lima menit.
+Siapkan login baca saja
+Sepakati tanda panggil dan SSID khusus dengan kami terlebih dahulu. Gunakan akun pengguna biasa yang baru. Di konsol sysop lokal, pastikan registrasi sudah diwajibkan untuk mengirim spot (reqreg bernilai 1), lalu buat akun. Ganti G1FEF-89 pada contoh dengan login yang disepakati.
+Biarkan akun tidak terdaftar, tanpa hak sysop dan tanpa kata sandi. Jika simpul Anda mewajibkan kata sandi atau akses harus dibatasi ke IP sumber kami, hubungi kami terlebih dahulu.
+Unduh dan pasang show/webnodes
+Unduh webnodes.pl terbaru dari GitHub
+Jalankan perintah ini pada host DXSpider sebagai pengguna yang mengelola instalasi. Sesuaikan /spider jika jalurnya berbeda. Perintah ini menampilkan tanda panggil simpul, versi yang diketahui, dan jumlah agregat pengguna yang dilaporkan jika tersedia.
+Izinkan pengamat menjalankan perintah
+Agar akses tetap berlaku setelah mulai ulang, perbarui daftar webnodes_collectors di /spider/local/DXVars.pm atau tambahkan baris berikut ke paket main sebelum nilai benar terakhir. Pertahankan tanda panggil yang sudah diizinkan.
+Jalankan perintah berikut di konsol sysop lokal untuk langsung menerapkan perubahan. Perintah pertama mengganti daftar, jadi sertakan tanda panggil yang sudah diizinkan. Perintah terakhir memuat ulang cache perintah.
+Uji login pengamat
+Sambungkan ke port Telnet pengguna biasa dengan login baru, kemudian jalankan perintah ini. Prompt standar DXSpider seharusnya muncul tanpa meminta kata sandi. Respons show/webnodes seharusnya diawali DXSPIDER-NODE-SOFTWARE 1.
+Kirim detail sambungan kepada kami
+Kirim melalui email tanda panggil simpul, nama host atau alamat IP, port Telnet, dan tanda panggil login khusus. Beri tahu kami apakah show/webnodes sudah dipasang dan apakah Anda memerlukan daftar IP yang diizinkan. Jangan sertakan kata sandi.
+Repositori situs DXSpider di GitHub

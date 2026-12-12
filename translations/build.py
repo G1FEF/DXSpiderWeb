@@ -65,6 +65,11 @@ software_chart software_lead software_type software_nodes software_share softwar
 spots_title spots_lead spots_count spots_dx spots_frequency spots_time spots_spotter spots_comment spots_from
 spots_empty spots_stale spots_unavailable
 map_title map_note map_focus map_links map_empty
+observer_title observer_description observer_intro observer_account_heading observer_account
+observer_account_note observer_install_heading observer_download observer_install_note
+observer_allow_heading observer_allow_file observer_allow_console
+observer_test_heading observer_test_note observer_contact_heading observer_contact
+website_repo_label
 """.split()
 
 dynamic_keys = """
@@ -82,7 +87,8 @@ def page_file(kind, code):
     if kind == 'home':
         return languages[code][2]
     stem = {'cookies': 'cookies', 'privacy': 'privacy', 'terms': 'terms-of-use',
-            'software': 'network-software', 'spots': 'live-spots'}.get(kind, 'network-activity')
+            'software': 'network-software', 'spots': 'live-spots',
+            'observer': 'observer-collaboration'}.get(kind, 'network-activity')
     return stem + ('' if code == 'en' else '-' + code.lower()) + '.html'
 
 def alternate_links(kind):
@@ -145,6 +151,9 @@ activity_template = (translations_dir / 'network-activity-base.html').read_text(
 software_template = (translations_dir / 'network-software-base.html').read_text()
 spots_template = (translations_dir / 'live-spots-base.html').read_text()
 policy_template = (translations_dir / 'policy-base.html').read_text()
+observer_template = (translations_dir / 'observer-collaboration-base.html').read_text()
+website_repo = 'https://github.com/G1FEF/DXSpiderWeb'
+webnodes_download = 'https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl'
 
 def render_additional_page(kind, code, direction, text, home_text):
     values = {key: escape(value) for key, value in text.items()}
@@ -156,7 +165,11 @@ def render_additional_page(kind, code, direction, text, home_text):
     )
     if kind == 'activity':
         values['messages'] = json.dumps({key: text[key] for key in dynamic_keys}, ensure_ascii=False).replace('<', r'\u003c')
+        values['observer_url'] = page_file('observer', code)
         template = activity_template
+    elif kind == 'observer':
+        values['webnodes_download'] = webnodes_download
+        template = observer_template
     elif kind in ('software', 'spots'):
         if kind == 'software':
             keys = ('captured', 'stale', 'partial', 'unavailable', 'software_other', 'software_empty')
@@ -189,7 +202,7 @@ for code, (_, _, file) in languages.items():
     records = (translations_dir / 'pages' / f'{code}.txt').read_text().strip().splitlines()
     assert len(records) == len(page_keys), (code, len(records), len(page_keys))
     page_text = dict(zip(page_keys, records))
-    for kind in ('activity', 'software', 'spots', *policy_sections):
+    for kind in ('activity', 'software', 'spots', 'observer', *policy_sections):
         render_additional_page(kind, code, direction, page_text, translations)
 
     page = source
@@ -214,6 +227,8 @@ for code, (_, _, file) in languages.items():
         escaped = escape(value, quote=True).replace('&lt;code&gt;', '<code>').replace('&lt;/code&gt;', '</code>')
         page = page.replace(f'@@{i}@@', escaped)
     page = page.replace('{{header}}', site_header(code, 'home', page_text, translations), 1)
+    page = page.replace('{{website_repo}}', website_repo)
+    page = page.replace('{{website_repo_label}}', escape(page_text['website_repo_label']))
     page = page.replace('<pre><code>', '<pre dir="ltr"><code>', 1)
     page = page.replace('Mojo · v1.57 build 940</p>', build_format.format(
         release='<bdi id="mojo-release">v1.57</bdi>',

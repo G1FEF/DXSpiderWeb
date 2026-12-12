@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devenez observateur DXSpider | DXSpider</title>
+<meta name="description" content="Aidez à améliorer la couverture du réseau DX Cluster en proposant un compte en lecture seule et en installant show/webnodes.">
+<link rel="canonical" href="https://www.dxspider.net/observer-collaboration-fr.html">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/observer-collaboration.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/observer-collaboration-zh-hans.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/observer-collaboration-hi.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/observer-collaboration-es.html">
+<link rel="alternate" hreflang="ar" href="https://www.dxspider.net/observer-collaboration-ar.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/observer-collaboration-fr.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/observer-collaboration-bn.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/observer-collaboration-pt.html">
+<link rel="alternate" hreflang="id" href="https://www.dxspider.net/observer-collaboration-id.html">
+<link rel="alternate" hreflang="ur" href="https://www.dxspider.net/observer-collaboration-ur.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/observer-collaboration.html">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="fr.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Menu principal">
+      <a href="fr.html">Accueil</a>
+      <a href="fr.html#release">Version</a>
+      <a href="fr.html#operators">Opérateurs</a>
+      <a href="fr.html#sysops">Administrateurs</a>
+      <a href="fr.html#support">Assistance</a>
+      <a href="network-activity-fr.html">Activité du réseau</a>
+      <a href="network-software-fr.html">Logiciels de cluster DX</a>
+      <a href="live-spots-fr.html">Spots DX en direct</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Langue: </span><img src="flags/fr.png" alt="" width="20" height="14"> <span lang="fr" dir="auto">Français</span></summary>
+        <ul>
+          <li><a href="observer-collaboration.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="observer-collaboration-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="observer-collaboration-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="observer-collaboration-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="observer-collaboration-ar.html" data-language-page hreflang="ar" lang="ar"><img src="flags/sa.png" alt="" width="20" height="14"> <bdi>العربية</bdi></a></li>
+          <li><a href="observer-collaboration-fr.html" data-language-page hreflang="fr" lang="fr" aria-current="page"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="observer-collaboration-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="observer-collaboration-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="observer-collaboration-id.html" data-language-page hreflang="id" lang="id"><img src="flags/id.png" alt="" width="20" height="14"> <bdi>Bahasa Indonesia</bdi></a></li>
+          <li><a href="observer-collaboration-ur.html" data-language-page hreflang="ur" lang="ur"><img src="flags/pk.png" alt="" width="20" height="14"> <bdi>اردو</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main" class="section">
+  <article class="wrap policy observer-guide">
+    <h1>Devenez observateur DXSpider</h1>
+    <p class="section-intro">Vous administrez un nœud DXSpider ? Un compte dédié en lecture seule nous aidera à comparer les routes du réseau DX Cluster et à améliorer la carte d’activité. Notre collecteur interroge habituellement les observateurs toutes les cinq minutes.</p>
+    <section>
+      <h2>Créer un accès en lecture seule</h2>
+      <p>Convenez d’abord avec nous d’un indicatif et d’un SSID dédiés. Créez un compte utilisateur ordinaire. Sur la console locale du sysop, vérifiez que l’inscription est déjà obligatoire pour publier (reqreg vaut 1), puis créez le compte. Remplacez G1FEF-89 par l’indicatif convenu dans les exemples.</p>
+      <pre dir="ltr"><code>show/var $main::reqreg
+create/user G1FEF-89</code></pre>
+      <p>Laissez ce compte non inscrit, sans privilèges de sysop et sans mot de passe. Si votre nœud impose un mot de passe ou si vous souhaitez limiter l’accès à notre adresse IP source, contactez-nous d’abord.</p>
+    </section>
+    <section>
+      <h2>Télécharger et installer show/webnodes</h2>
+      <p><a href="https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl" target="_blank" rel="noopener">Télécharger la dernière version de webnodes.pl depuis GitHub <span aria-hidden="true">↗</span></a></p>
+      <p>Exécutez ces commandes sur l’hôte DXSpider avec le compte qui gère l’installation. Adaptez /spider si nécessaire. La commande indique les indicatifs des nœuds, les versions connues et les totaux d’utilisateurs annoncés quand ils sont disponibles.</p>
+      <pre dir="ltr"><code>curl -fsSL "https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl" \
+  -o webnodes.pl &amp;&amp;
+install -d /spider/local_cmd/show &amp;&amp;
+install -m 0644 webnodes.pl /spider/local_cmd/show/webnodes.pl</code></pre>
+    </section>
+    <section>
+      <h2>Autoriser la commande pour l’observateur</h2>
+      <p>Pour conserver l’accès après un redémarrage, modifiez la liste webnodes_collectors dans /spider/local/DXVars.pm ou ajoutez cette ligne au paquet main avant la valeur vraie finale. Gardez les indicatifs déjà autorisés.</p>
+      <pre dir="ltr"><code>our @webnodes_collectors = qw(G1FEF-89);</code></pre>
+      <p>Pour appliquer le changement immédiatement, exécutez les commandes suivantes dans la console locale du sysop. La première remplace la liste, donc incluez les indicatifs déjà autorisés. La dernière recharge le cache des commandes.</p>
+      <pre dir="ltr"><code>set/var @main::webnodes_collectors qw(G1FEF-89)
+show/var @main::webnodes_collectors
+load/cmd_cache</code></pre>
+    </section>
+    <section>
+      <h2>Tester la connexion de l’observateur</h2>
+      <p>Connectez-vous au port Telnet utilisateur habituel avec le nouvel indicatif et exécutez ces commandes. L’invite standard de DXSpider doit apparaître sans demander de mot de passe. La réponse de show/webnodes doit commencer par DXSPIDER-NODE-SOFTWARE 1.</p>
+      <pre dir="ltr"><code>set/language en
+unset/prompt
+set/page 0
+show/configuration all
+show/version
+links
+show/webnodes
+bye</code></pre>
+    </section>
+    <section>
+      <h2>Nous envoyer les informations de connexion</h2>
+      <p>Envoyez-nous par courriel l’indicatif du nœud, son nom d’hôte ou son adresse IP, son port Telnet et l’indicatif dédié. Précisez si show/webnodes est installé et si vous devez autoriser des adresses IP précises. N’incluez aucun mot de passe.</p>
+      <p><bdi dir="ltr">dxc@g1fef.co.uk</bdi></p>
+    </section>
+  </article>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="Menu principal"><a href="cookies-fr.html">Cookies</a> <a href="privacy-fr.html">Confidentialité</a> <a href="terms-of-use-fr.html">Conditions d’utilisation</a></nav>
+  </div>
+</footer>
+</body>
+</html>

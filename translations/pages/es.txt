@@ -88,3 +88,20 @@ Las líneas muestran los enlaces directos que notifican los observadores configu
 Seleccionar un nodo
 Enlaces directos
 No se ha notificado ningún enlace directo para este nodo.
+Conviértete en observador de DXSpider
+Ayuda a ampliar la cobertura de DX Cluster con un acceso de solo lectura y el comando show/webnodes.
+¿Administras un nodo DXSpider? Ayúdanos a comparar rutas de la red DX Cluster y a mejorar el mapa de actividad proporcionando un acceso exclusivo de solo lectura para nuestro recolector. Normalmente consultamos los observadores cada cinco minutos.
+Configurar un acceso de solo lectura
+Acuerda primero con nosotros un indicativo y un SSID exclusivos. Usa una cuenta nueva de usuario normal. En la consola local de DXSpider, comprueba que tu nodo ya exige registro para publicar avisos (reqreg vale 1) y crea la cuenta. Sustituye G1FEF-89 en los ejemplos por el indicativo acordado.
+Deja la cuenta sin registrar, sin privilegios de sysop y sin contraseña. Si tu nodo exige contraseñas o necesitas restringir el acceso a nuestra IP de origen, ponte en contacto con nosotros para acordar cómo proceder.
+Descargar e instalar show/webnodes
+Descargar la última versión de webnodes.pl desde GitHub
+Ejecuta estos comandos en el servidor DXSpider con la cuenta que administra la instalación. Sustituye /spider si usas otra ruta. El comando muestra indicativos de nodos, versiones conocidas y recuentos agregados de usuarios anunciados cuando están disponibles.
+Autorizar al observador a ejecutar el comando
+Para conservar el acceso tras reiniciar, actualiza la lista webnodes_collectors de /spider/local/DXVars.pm o añade esta línea al paquete main antes del valor verdadero final. Conserva los indicativos que ya estén autorizados.
+Para aplicar el cambio de inmediato, ejecuta lo siguiente en la consola local de DXSpider. Incluye en el primer comando los indicativos ya autorizados, porque sustituye la lista. El último comando recarga la caché de comandos.
+Probar el acceso del observador
+Conéctate al puerto Telnet habitual con el nuevo indicativo y ejecuta estos comandos. Debe aparecer el indicador estándar de DXSpider sin pedir contraseña. La respuesta de show/webnodes debe empezar con DXSPIDER-NODE-SOFTWARE 1.
+Envíanos los datos de conexión
+Envíanos por correo el indicativo del nodo, el nombre de host o la dirección IP, el puerto Telnet y el indicativo de acceso exclusivo. Indica si has instalado show/webnodes y si necesitas una lista de IP permitidas. Omite las contraseñas.
+Repositorio del sitio web de DXSpider en GitHub

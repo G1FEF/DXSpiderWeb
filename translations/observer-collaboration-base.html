@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{direction}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{observer_title}} | DXSpider</title>
+<meta name="description" content="{{observer_description}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+{{header}}
+<main id="main" class="section">
+  <article class="wrap policy observer-guide">
+    <h1>{{observer_title}}</h1>
+    <p class="section-intro">{{observer_intro}}</p>
+    <section>
+      <h2>{{observer_account_heading}}</h2>
+      <p>{{observer_account}}</p>
+      <pre dir="ltr"><code>show/var $main::reqreg
+create/user G1FEF-89</code></pre>
+      <p>{{observer_account_note}}</p>
+    </section>
+    <section>
+      <h2>{{observer_install_heading}}</h2>
+      <p><a href="{{webnodes_download}}" target="_blank" rel="noopener">{{observer_download}} <span aria-hidden="true">↗</span></a></p>
+      <p>{{observer_install_note}}</p>
+      <pre dir="ltr"><code>curl -fsSL "{{webnodes_download}}" \
+  -o webnodes.pl &amp;&amp;
+install -d /spider/local_cmd/show &amp;&amp;
+install -m 0644 webnodes.pl /spider/local_cmd/show/webnodes.pl</code></pre>
+    </section>
+    <section>
+      <h2>{{observer_allow_heading}}</h2>
+      <p>{{observer_allow_file}}</p>
+      <pre dir="ltr"><code>our @webnodes_collectors = qw(G1FEF-89);</code></pre>
+      <p>{{observer_allow_console}}</p>
+      <pre dir="ltr"><code>set/var @main::webnodes_collectors qw(G1FEF-89)
+show/var @main::webnodes_collectors
+load/cmd_cache</code></pre>
+    </section>
+    <section>
+      <h2>{{observer_test_heading}}</h2>
+      <p>{{observer_test_note}}</p>
+      <pre dir="ltr"><code>set/language en
+unset/prompt
+set/page 0
+show/configuration all
+show/version
+links
+show/webnodes
+bye</code></pre>
+    </section>
+    <section>
+      <h2>{{observer_contact_heading}}</h2>
+      <p>{{observer_contact}}</p>
+      <p><bdi dir="ltr">dxc@g1fef.co.uk</bdi></p>
+    </section>
+  </article>
+</main>
+<footer>
+{{footer}}
+</footer>
+</body>
+</html>

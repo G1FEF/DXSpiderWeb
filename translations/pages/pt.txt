@@ -88,3 +88,20 @@ As linhas mostram os enlaces diretos informados pelos observadores configurados.
 Selecionar um nó
 Enlaces diretos
 Nenhum enlace direto foi informado para este nó.
+Seja um observador DXSpider
+Ajude a ampliar a cobertura do DX Cluster oferecendo um acesso somente leitura e instalando o comando show/webnodes.
+Você administra um nó DXSpider? Ofereça um acesso exclusivo somente leitura para nosso coletor comparar rotas na rede DX Cluster e melhorar o mapa de atividade. Normalmente consultamos os observadores a cada cinco minutos.
+Configurar um acesso somente leitura
+Combine conosco um indicativo e um SSID exclusivos. Use uma nova conta de usuário comum. No console local do sysop, confirme que o registro já é exigido para publicar (reqreg vale 1) e crie a conta. Substitua G1FEF-89 nos exemplos pelo indicativo combinado.
+Mantenha a conta sem registro, sem privilégios de sysop e sem senha. Se o seu nó exigir senha ou se for necessário restringir o acesso ao nosso IP de origem, fale conosco primeiro.
+Baixar e instalar show/webnodes
+Baixar a versão mais recente de webnodes.pl no GitHub
+Execute estes comandos no servidor DXSpider com a conta que administra a instalação. Substitua /spider se o caminho for diferente. O comando mostra indicativos, versões conhecidas e totais de usuários anunciados quando disponíveis.
+Permitir que o observador execute o comando
+Para manter o acesso após reiniciar, atualize a lista webnodes_collectors em /spider/local/DXVars.pm ou acrescente a linha ao pacote main antes do valor verdadeiro no final. Preserve os indicativos já autorizados.
+Para aplicar a mudança imediatamente, use os comandos abaixo no console local do sysop. Como o primeiro substitui a lista, inclua os indicativos já autorizados. O último recarrega o cache de comandos.
+Testar o acesso do observador
+Conecte-se à porta Telnet de usuário com o novo indicativo e execute estes comandos. O prompt padrão do DXSpider deve aparecer sem pedir senha. A resposta de show/webnodes deve começar com DXSPIDER-NODE-SOFTWARE 1.
+Envie os dados de conexão
+Envie por e-mail o indicativo do nó, o nome de host ou endereço IP, a porta Telnet e o indicativo exclusivo de acesso. Informe se instalou show/webnodes e se precisa de uma lista de IPs permitidos. Omita senhas.
+Repositório do site DXSpider no GitHub
