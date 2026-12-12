@@ -2,11 +2,8 @@
 
 const statusNote = document.querySelector('#snapshot-status');
 const nodesTable = document.querySelector('#node-rows');
-const columnLabels = Array.from(document.querySelectorAll('.activity-table th[scope="col"]'), cell => {
-  const label = cell.textContent;
-  cell.replaceChildren(spaceWrappedText(label));
-  return label;
-}).slice(1);
+const headings = [...document.querySelectorAll('.activity-table th[scope="col"]')];
+const columnLabels = headings.map(heading => heading.textContent);
 const search = document.querySelector('#node-search');
 const filter = document.querySelector('#node-status');
 const pageSize = document.querySelector('#page-size');
@@ -18,12 +15,21 @@ const prettyTime = new Intl.DateTimeFormat(locale, {
   timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short',
 });
 const prettyNumber = new Intl.NumberFormat(locale);
+const collator = new Intl.Collator(locale, {numeric: true});
 const linkSoftware = {
   DXSP: 'DXSpider', CLX: 'CLX', DXNT: 'DXNet', 'AR-C': 'AR-Cluster', AK1A: 'AK1A', CCCL: 'CC Cluster',
 };
+const sortValues = [
+  node => node.callsign, statusLabel, softwareLabel,
+  node => node.seen_by.join(', ') || null,
+  node => node.missing_from.join(', ') || null,
+  node => node.users, node => node.first_seen, node => node.last_seen,
+];
 
 let nodes = [];
 let page = 1;
+let sortColumn = 0;
+let sortDirection = 'ascending';
 
 function translate(key, values = {}) {
   return messages[key].replace(/\{(\w+)\}/g, (_, name) => {
@@ -34,6 +40,16 @@ function translate(key, values = {}) {
 
 function time(timestamp) {
   return timestamp == null ? '—' : prettyTime.format(new Date(timestamp * 1000));
+}
+
+function statusLabel(node) {
+  return messages[node.status] ?? messages.unknown;
+}
+
+function softwareLabel(node) {
+  const software = node.software
+    ?? (node.version ? 'DXSpider' : linkSoftware[node.links[0]?.software]);
+  return [software, node.version].filter(Boolean).join(' ') || null;
 }
 
 function spaceWrappedText(text) {
@@ -62,10 +78,22 @@ function reportedUsers(node) {
   return value;
 }
 
+function compareNodes(a, b) {
+  const value = sortValues[sortColumn];
+  const first = value(a);
+  const second = value(b);
+  const callsigns = collator.compare(a.callsign, b.callsign);
+  if (first == null) return second == null ? callsigns : 1;
+  if (second == null) return -1;
+  const order = typeof first === 'number' ? first - second : collator.compare(first, second);
+  return (sortDirection === 'ascending' ? order : -order) || callsigns;
+}
+
 function renderRows() {
   const needle = search.value.trim().toUpperCase();
   const matches = nodes.filter(node => node.callsign.includes(needle)
     && (!filter.value || node.status === filter.value));
+  matches.sort(compareNodes);
   const size = Number(pageSize.value);
   const pages = Math.max(1, Math.ceil(matches.length / size));
   page = Math.min(page, pages);
@@ -82,11 +110,9 @@ function renderRows() {
     heading.textContent = node.callsign;
     row.append(heading);
 
-    const software = node.software
-      ?? (node.version ? 'DXSpider' : linkSoftware[node.links[0]?.software]);
     const values = [
-      messages[node.status] ?? messages.unknown,
-      [software, node.version].filter(Boolean).join(' ') || messages.unknown,
+      statusLabel(node),
+      softwareLabel(node) ?? messages.unknown,
       node.seen_by.join(', ') || '—',
       node.missing_from.join(', ') || '—', reportedUsers(node),
       time(node.first_seen), time(node.last_seen),
@@ -97,7 +123,7 @@ function renderRows() {
       const label = document.createElement('span');
       label.className = 'activity-cell-label';
       label.setAttribute('aria-hidden', 'true');
-      label.append(spaceWrappedText(columnLabels[index]));
+      label.append(spaceWrappedText(columnLabels[index + 1]));
       cell.append(label, typeof value === 'string' ? spaceWrappedText(value) : value);
       row.append(cell);
     }
@@ -153,6 +179,32 @@ function renderSnapshot(snapshot) {
   nodes = snapshot.nodes;
   renderRows();
   document.querySelector('#network-data').hidden = false;
+}
+
+const sortHeader = headings[0].closest('thead');
+sortHeader.classList.add('activity-sort-header');
+sortHeader.setAttribute('role', 'rowgroup');
+headings[0].parentElement.setAttribute('role', 'row');
+headings[0].setAttribute('aria-sort', sortDirection);
+for (const [index, heading] of headings.entries()) {
+  heading.setAttribute('role', 'columnheader');
+  const button = document.createElement('button');
+  button.type = 'button';
+  const label = document.createElement('span');
+  label.append(spaceWrappedText(columnLabels[index]));
+  const arrow = document.createElement('span');
+  arrow.className = 'activity-sort-arrow';
+  arrow.setAttribute('aria-hidden', 'true');
+  button.append(label, arrow);
+  button.addEventListener('click', () => {
+    headings[sortColumn].removeAttribute('aria-sort');
+    sortDirection = sortColumn === index && sortDirection === 'ascending' ? 'descending' : 'ascending';
+    sortColumn = index;
+    heading.setAttribute('aria-sort', sortDirection);
+    page = 1;
+    renderRows();
+  });
+  heading.replaceChildren(button);
 }
 
 search.addEventListener('input', () => { page = 1; renderRows(); });

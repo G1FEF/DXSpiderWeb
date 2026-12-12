@@ -48,7 +48,19 @@ final class DxSpiderSession
         try {
             $this->readUntil('/(?:^|\n)login:[ \t]*/i', 'the login prompt');
             $this->send($login . "\r\n");
-            $this->readUntil($this->prompt, 'the first DXSpider prompt after sending the callsign');
+            $this->readUntil(
+                $this->prompt,
+                "the first DXSpider prompt after sending $login",
+                static function (string $response) use ($login, $node): void {
+                    if (preg_match('/^[ \t]*password:[ \t]*$/mi', $response)) {
+                        throw new RuntimeException("DXSpider requested a Telnet password for $login.");
+                    }
+                    $callsign = DX_CALL_PATTERN;
+                    if (preg_match("/^($callsign) de ($callsign) [^\n]* dxspider >[ \t]*$/mi", $response, $prompt)) {
+                        throw new RuntimeException("DXSpider returned the prompt for {$prompt[1]} on {$prompt[2]}, expected $login on $node.");
+                    }
+                }
+            );
         } catch (Throwable $problem) {
             fclose($socket);
             throw $problem;
@@ -76,7 +88,7 @@ final class DxSpiderSession
         }
     }
 
-    private function readUntil(string $pattern, string $expected): string
+    private function readUntil(string $pattern, string $expected, ?callable $checkResponse = null): string
     {
         $deadline = hrtime(true) + 6_000_000_000;
         while (true) {
@@ -85,6 +97,9 @@ final class DxSpiderSession
                 $body = substr($this->buffer, 0, $offset);
                 $this->buffer = substr($this->buffer, $offset + strlen($marker));
                 return $body;
+            }
+            if ($checkResponse !== null) {
+                $checkResponse($this->buffer);
             }
             if (strlen($this->buffer) > 2_000_000 || hrtime(true) >= $deadline) {
                 throw new RuntimeException("Cluster response exceeded the size or time limit while waiting for $expected.");

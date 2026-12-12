@@ -241,3 +241,32 @@ command -v node
 ```
 
 From the vhost directory, run `npm --prefix DXSpiderWeb ci --omit=dev` and start the relay as shown above. Use the path printed by `command -v node` in the cron command, since cron typically does not load your interactive shell configuration.
+
+#### Check the public spot stream
+
+Test the stream independently of the page:
+
+```sh
+curl -iN --max-time 5 https://www.dxspider.net/live-spots-stream.php
+```
+
+A working request returns HTTP 200 with `Content-Type: text/event-stream` and a `snapshot` event. The test can time out after five seconds because the stream stays open. If Apache returns HTTP 403, start with that request's entry in the vhost error log. Confirm the stream file is deployed in the HTTPS document root, that the Apache and PHP-FPM accounts have the required file access, and that this exact endpoint is permitted to execute through the vhost's existing PHP-FPM handler.
+
+If the error log says `client denied by server configuration` and the document-root `<Directory>` denies PHP files, add the following inside that `<Directory>`, immediately after the denying `<FilesMatch>` block. Use the PHP-FPM socket for that vhost:
+
+```apache
+<Files "live-spots-stream.php">
+    Require method GET
+    SetHandler "proxy:unix:/run/php/YOUR-VHOST-FPM.sock|fcgi://localhost/"
+</Files>
+```
+
+Run `apachectl configtest` before reloading Apache and retest the stream URL.
+
+From the vhost directory, check whether the relay has a snapshot by printing only the node, count, and freshness:
+
+```sh
+php -r '$p = json_decode(file_get_contents($argv[1]), true, 512, JSON_THROW_ON_ERROR)["payload"]; printf("%s: %d spots, %s\n", $p["node"], count($p["spots"]), $p["stale"] ? "stale" : "live");' .dxspider-state/live-spots-history.json
+```
+
+The relay may stay quiet while it is running. A second launch with `flock -n` can also exit silently if the lock is already held. If the snapshot has spots while the public endpoint returns 403, focus on the vhost's access rule for the stream. If the stream returns 200 with an `unavailable` event, check that PHP-FPM runs as the vhost account and can reach the relay's socket in the same private state directory.
