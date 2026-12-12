@@ -27,11 +27,6 @@ function deploymentCommand(array $command, array $allowedStatuses = [0]): void
     }
 }
 
-function insideDirectory(string $path, string $directory): bool
-{
-    return $path === $directory || str_starts_with($path, rtrim($directory, '/') . '/');
-}
-
 function removeDeploymentStage(string $stage): void
 {
     $files = new RecursiveIteratorIterator(
@@ -54,8 +49,8 @@ function deployWebsite(array $args): int
     if ($dryRun) {
         array_shift($args);
     }
-    if (count($args) !== 2) {
-        fwrite(STDERR, "Usage: php deploy-dxspider.php [--dry-run] /path/to/web-root /path/to/private-state\n");
+    if (!in_array(count($args), [0, 2], true) || str_starts_with($args[0] ?? '', '--')) {
+        fwrite(STDERR, "Usage: php deploy-dxspider.php [--dry-run] [path/to/web-root path/to/private-state]\n");
         return 2;
     }
     requireUpdaterRuntime();
@@ -63,7 +58,7 @@ function deployWebsite(array $args): int
         throw new RuntimeException('Run the deployment in a terminal to review and confirm it, or use --dry-run.');
     }
 
-    [$webArgument, $stateArgument] = $args;
+    [$webArgument, $stateArgument] = $args === [] ? vhostPaths() : $args;
     $web = realpath($webArgument);
     $checkout = __DIR__;
     if ($web === false || !is_dir($web) || (!$dryRun && !is_writable($web))) {

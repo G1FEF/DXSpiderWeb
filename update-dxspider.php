@@ -291,6 +291,44 @@ function requireUpdaterRuntime(): void
     }
 }
 
+function insideDirectory(string $path, string $directory): bool
+{
+    return $path === $directory || str_starts_with($path, rtrim($directory, '/') . '/');
+}
+
+function vhostPaths(): array
+{
+    $parent = getcwd();
+    if ($parent === false || insideDirectory($parent, __DIR__)) {
+        throw new RuntimeException('Run from the vhost directory above the web root, outside the Git checkout.');
+    }
+
+    $roots = [];
+    foreach (['public_html', 'public', 'htdocs', 'www', 'html'] as $name) {
+        $path = realpath($parent . '/' . $name);
+        if ($path !== false && is_dir($path) && dirname($path) === $parent) {
+            $roots[$path] = true;
+        }
+    }
+    if (count($roots) !== 1) {
+        throw new RuntimeException(
+            'Expected one web root directly below the current directory (public_html, public, htdocs, www, or html).'
+            . ' If it has another name or several directories match, pass the site and state paths explicitly.',
+        );
+    }
+
+    $web = array_key_first($roots);
+    if (insideDirectory($web, __DIR__) || insideDirectory(__DIR__, $web)) {
+        throw new RuntimeException('Keep the checkout and the live web root in separate directories.');
+    }
+
+    $state = $parent . '/.dxspider-state';
+    if (is_link($state)) {
+        throw new RuntimeException('The default .dxspider-state must be a directory inside the vhost.');
+    }
+    return [$web, $state];
+}
+
 function updaterStateDirectory(string $path): string
 {
     if (!is_dir($path) && !mkdir($path, 0700, true) && !is_dir($path)) {
@@ -327,13 +365,18 @@ function runUpdater(array $args): int
     if ($dryRun) {
         array_shift($args);
     }
-    if (count($args) !== 2) {
-        fwrite(STDERR, "Usage: php update-dxspider.php [--dry-run] /path/to/index.html /path/to/private-state\n");
+    if (!in_array(count($args), [0, 2], true) || str_starts_with($args[0] ?? '', '--')) {
+        fwrite(STDERR, "Usage: php update-dxspider.php [--dry-run] [path/to/index.html path/to/private-state]\n");
         return 2;
     }
 
     requireUpdaterRuntime();
-    [$pageArgument, $stateArgument] = $args;
+    if ($args === []) {
+        [$web, $stateArgument] = vhostPaths();
+        $pageArgument = $web . '/index.html';
+    } else {
+        [$pageArgument, $stateArgument] = $args;
+    }
     $page = realpath($pageArgument);
     if ($page === false || !is_file($page) || is_link($pageArgument)) {
         throw new RuntimeException('The homepage must be an existing regular file.');
