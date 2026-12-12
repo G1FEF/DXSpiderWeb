@@ -167,11 +167,34 @@ The [Live DX spots page](https://www.dxspider.net/live-spots.html) offers the la
 ### On the DXSpider node
 
 1. Run the **DXWeb** service from the Mojo tree. On a systemd installation that needs setup, run `cd /spider && sudo perl dxweb/dxweb-menu.pl`, choose **DXWeb**, and review the **Plan / install / update** options. Use the [DXWeb installation guide](https://github.com/EA3CV/dxspider/blob/83bb14958536748a81ba22bb205536ab761250d1/INSTALL_DXWEB.en) for the service and proxy configuration.
-2. Keep the DXSpider internal IntMsg listener on loopback, normally `127.0.0.1:27754`. Configure DXWeb to use that listener. Expose the DXWeb `/ws` endpoint to the website relay over HTTPS with WebSocket upgrades forwarded. The proxy must preserve the public `Host` and communicate HTTPS to DXWeb so its origin check succeeds. A loopback URL is also supported when both run on the same host or the relay reaches DXWeb through a private tunnel.
+2. Keep the DXSpider internal IntMsg listener on loopback, normally `127.0.0.1:27754`. Configure DXWeb to use that listener. Make the DXWeb `/ws` endpoint reachable from the website relay. For HTTPS, forward WebSocket upgrades and preserve the public `Host` and HTTPS scheme at the reverse proxy. For an HTTP service on a private LAN, use its private IP address directly.
 3. Use a dedicated ordinary DXSpider user for the relay, separate from your operator and network collector logins. If needed, create it from the local sysop console with `create/user G1FEF-98`, then set a password with `set/password G1FEF-98 <password>`. Use a callsign and SSID allowed by your node's connection policy. Sysop privilege and spot-posting registration are unnecessary.
 4. A headless relay cannot complete the public site's Turnstile challenge. If your public DXWeb requires Turnstile, use a separate private DXWeb listener reachable only by the relay, for example behind a VPN or an IP allowlist. Keep the public site's existing settings.
 
 No custom DXSpider command file is required for the spots feed. You can check DXWeb connectivity to the node using the service's `/healthz` endpoint.
+
+The Mojo installer normally exposes DXWeb on port **7380**, including its HTTPS modes. Port **443** is used only if your own HTTPS listener serves DXWeb there. If the relay reports `ECONNREFUSED`, check the listeners on the DXSpider host:
+
+```sh
+systemctl status dxweb.service --no-pager
+sudo ss -ltnp '( sport = :443 or sport = :7380 or sport = :7480 )'
+```
+
+From the website vhost, test the listener before starting the relay. For HTTPS:
+
+```sh
+curl --fail --show-error --connect-timeout 5 https://YOUR-DXWEB-HOST:7380/healthz
+```
+
+Use the same hostname and port with `wss://` and `/ws` in the relay configuration. For DXWeb listening on plain HTTP at a private IP, test the HTTP health endpoint and use the same IP and port with `ws://`, for example `ws://10.0.0.10:7380/ws`. The relay accepts plain WebSockets on loopback, RFC 1918 IPv4 addresses, and unique-local IPv6 addresses. Use `wss://` for other endpoints.
+
+If the HTTPS check returns `wrong version number`, test `http://YOUR-DXWEB-HOST:7380/healthz`. A successful HTTP response confirms that the listener uses plain HTTP. A loopback tunnel is also supported when direct LAN access is unavailable:
+
+```sh
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:17380:YOUR-DXWEB-HOST:7380 SSH_USER@YOUR-DXWEB-HOST
+```
+
+Keep the tunnel running and check `curl -fsS --connect-timeout 5 http://127.0.0.1:17380/healthz` from a second shell. Then set `websocket_url` to `ws://127.0.0.1:17380/ws` and restart the relay. Keep the SSH tunnel running alongside the relay for this configuration.
 
 ### On the website vhost
 
@@ -180,7 +203,7 @@ Install Node.js 22 or later and npm for the relay. Deploy the website and instal
 ```php
 'live_spots' => [
     'callsign' => 'G1FEF-2',
-    'websocket_url' => 'wss://YOUR-DXWEB-HOST/ws',
+    'websocket_url' => 'wss://YOUR-DXWEB-HOST:7380/ws',
     'login' => 'G1FEF-98',
     'password' => 'YOUR-DXSPIDER-USER-PASSWORD',
 ],
@@ -199,3 +222,20 @@ The relay is a long-running process. Use your host's process supervisor to keep 
 ```
 
 For a checkout in the vhost directory, omit the `DXSpiderWeb/` prefix. If Node is installed under your home directory, put its absolute path in the cron entry. Restart the running relay after changes to its code or configuration. The PHP web process must run as the vhost account to read the relay's private Unix socket. For a custom state path, set `DXSPIDER_STATE_DIRECTORY` in both the relay and PHP web environments. Configure any proxy in front of PHP to stream `live-spots-stream.php` without response buffering.
+
+#### Install Node.js as the vhost user
+
+If `flock` reports `failed to execute node`, check `command -v node`. If the host provides Node.js 22 or later, use its executable path. Otherwise, install it in your home directory with [nvm](https://github.com/nvm-sh/nvm#git-install):
+
+```sh
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+    git clone --depth 1 --branch v0.42.0 https://github.com/nvm-sh/nvm.git "$NVM_DIR"
+fi
+. "$NVM_DIR/nvm.sh"
+nvm install 22
+node --version
+command -v node
+```
+
+From the vhost directory, run `npm --prefix DXSpiderWeb ci --omit=dev` and start the relay as shown above. Use the path printed by `command -v node` in the cron command, since cron typically does not load your interactive shell configuration.
