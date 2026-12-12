@@ -102,6 +102,33 @@ def language_menu(code, kind):
         '        <ul>', *choices, '        </ul>', '      </details>',
     ])
 
+home_sections = ('Release', 'Operators', 'Sysops', 'Support')
+header_phrases = {'Main', 'Network activity', *home_sections}
+
+def site_header(code, kind, text, home_text):
+    home = page_file('home', code)
+    section_base = '' if kind == 'home' else home
+    destinations = [
+        ('home', home, text['home']),
+        *((None, f'{section_base}#{label.lower()}', home_text[label]) for label in home_sections),
+        ('activity', page_file('activity', code), text['activity']),
+        ('software', page_file('software', code), text['software_chart']),
+        ('spots', page_file('spots', code), text['spots_title']),
+    ]
+    links = []
+    for target, href, label in destinations:
+        current = ' aria-current="page"' if target == kind else ''
+        links.append(f'      <a href="{href}"{current}>{escape(label)}</a>')
+    return '\n'.join([
+        '<header class="site-header">',
+        '  <div class="wrap header-row">',
+        f'    <a class="brand" href="{home}"><span class="mark" aria-hidden="true"></span>DXSpider</a>',
+        f'    <nav aria-label="{escape(text["main"])}">', *links, '    </nav>',
+        language_menu(code, kind),
+        '  </div>',
+        '</header>',
+    ])
+
 def site_footer(code, kind, text):
     links = []
     for policy in policy_sections:
@@ -111,7 +138,6 @@ def site_footer(code, kind, text):
         '  <div class="wrap footer-row">',
         '    <p>DXSpider</p>',
         f'    <nav class="footer-links" aria-label="{escape(text["main"])}">{" ".join(links)}</nav>',
-        *([language_menu(code, kind)] if kind not in ('software', 'spots') else []),
         '  </div>',
     ])
 
@@ -120,14 +146,12 @@ software_template = (translations_dir / 'network-software-base.html').read_text(
 spots_template = (translations_dir / 'live-spots-base.html').read_text()
 policy_template = (translations_dir / 'policy-base.html').read_text()
 
-def render_additional_page(kind, code, direction, text):
+def render_additional_page(kind, code, direction, text, home_text):
     values = {key: escape(value) for key, value in text.items()}
     values.update(
         lang=code, direction=direction, canonical=base_url + page_file(kind, code),
-        alternates=alternate_links(kind), home_url=page_file('home', code),
-        self=page_file(kind, code), activity_url=page_file('activity', code),
-        software_url=page_file('software', code),
-        spots_url=page_file('spots', code),
+        alternates=alternate_links(kind),
+        header=site_header(code, kind, text, home_text),
         footer=site_footer(code, kind, text),
     )
     if kind == 'activity':
@@ -141,7 +165,6 @@ def render_additional_page(kind, code, direction, text):
             keys = ('spots_from', 'spots_empty', 'spots_stale', 'spots_unavailable')
             template = spots_template
         values['messages'] = json.dumps({key: text[key] for key in keys}, ensure_ascii=False).replace('<', r'\u003c')
-        values['language_menu'] = language_menu(code, kind)
     else:
         sections = policy_sections[kind]
         values['title'] = values[kind]
@@ -167,7 +190,7 @@ for code, (_, _, file) in languages.items():
     assert len(records) == len(page_keys), (code, len(records), len(page_keys))
     page_text = dict(zip(page_keys, records))
     for kind in ('activity', 'software', 'spots', *policy_sections):
-        render_additional_page(kind, code, direction, page_text)
+        render_additional_page(kind, code, direction, page_text, translations)
 
     page = source
     start = page.index('<script type="application/ld+json">\n') + len('<script type="application/ld+json">\n')
@@ -179,12 +202,10 @@ for code, (_, _, file) in languages.items():
     page = page[:start] + json.dumps(schema, indent=2, ensure_ascii=False) + page[end:]
     page = page.replace('<html lang="en">', f'<html lang="{code}" dir="{direction}">', 1)
     for old in sorted(phrases[:-1], key=len, reverse=True):
+        if old in header_phrases:
+            continue
         marker = f'@@{phrases.index(old)}@@'
-        # Short labels are also substrings in other labels and prose.
-        if old in ('Main', 'Release', 'Operators', 'Sysops', 'Support'):
-            for left, right in [('>', '<'), ('aria-label="', '"')]:
-                page = page.replace(left + old + right, left + marker + right)
-        elif old == 'DXSpider wiki':
+        if old == 'DXSpider wiki':
             page = page.replace('>DXSpider wiki <span', '>' + marker + ' <span')
         else:
             assert old in page, (code, old)
@@ -192,15 +213,13 @@ for code, (_, _, file) in languages.items():
     for i, value in enumerate(texts[:-1]):
         escaped = escape(value, quote=True).replace('&lt;code&gt;', '<code>').replace('&lt;/code&gt;', '</code>')
         page = page.replace(f'@@{i}@@', escaped)
-    page = page.replace('    </nav>\n', '    </nav>\n' + language_menu(code, 'home') + '\n', 1)
+    page = page.replace('{{header}}', site_header(code, 'home', page_text, translations), 1)
     page = page.replace('<pre><code>', '<pre dir="ltr"><code>', 1)
     page = page.replace('Mojo · v1.57 build 940</p>', build_format.format(
         release='<bdi id="mojo-release">v1.57</bdi>',
         build='<bdi id="mojo-build">940</bdi>') + '</p>', 1)
     page = page.replace(f'rel="canonical" href="{base_url}"', f'rel="canonical" href="{url(code)}"', 1)
     page = page.replace(f'property="og:url" content="{base_url}"', f'property="og:url" content="{url(code)}"', 1)
-    page = page.replace('href="network-activity.html" hreflang="en"', f'href="{page_file("activity", code)}" hreflang="{code}"')
-    page = page.replace('{{spots_link}}', f'<a href="{page_file("spots", code)}">{escape(page_text["spots_title"])}</a>')
     links = ' '.join(f'<a href="{page_file(kind, code)}">{escape(page_text[kind])}</a>' for kind in policy_sections)
     page = page.replace('  </div>\n</footer>', f'    <nav class="footer-links" aria-label="{escape(page_text["main"])}">{links}</nav>\n  </div>\n</footer>', 1)
     page = page.replace('</head>', '<script src="language.js" defer></script>\n</head>', 1)
