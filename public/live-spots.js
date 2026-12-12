@@ -19,9 +19,15 @@ let spotSnapshot = null;
 function renderSpots() {
   if (spotSnapshot === null) return;
   const rows = document.createDocumentFragment();
+  const now = Date.now();
   for (const spot of spotSnapshot.spots.slice(0, Number(spotLimit.value))) {
     const row = document.createElement('tr');
     row.setAttribute('role', 'row');
+    const age = Math.max(0, now - (spot.received_at ?? spot.spotted_at) * 1000);
+    if (age < 60_000) {
+      row.classList.add('recent-spot');
+      row.style.setProperty('--spot-fade-delay', `${-age}ms`);
+    }
     const dx = document.createElement('th');
     dx.scope = 'row';
     dx.setAttribute('role', 'rowheader');

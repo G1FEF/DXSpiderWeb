@@ -220,6 +220,12 @@ code { direction: ltr; unicode-bidi: isolate; }
 .activity-table tbody th, .activity-word { white-space: nowrap; }
 .activity-cell-label { display: none; }
 .activity-count-time { display: block; font-size: .8em; }
+.spots-table tbody tr { background-color: var(--white); }
+.spots-table .recent-spot { animation: spot-fade 60s linear var(--spot-fade-delay) both; }
+@keyframes spot-fade {
+  from { background-color: #d9edff; }
+  to { background-color: var(--white); }
+}
 .spots-table tbody :is(td:nth-child(2), td:nth-child(4)) { white-space: nowrap; }
 .spots-table tbody td:last-child { overflow-wrap: anywhere; }
 
@@ -243,6 +249,7 @@ code { direction: ltr; unicode-bidi: isolate; }
   }
   .activity-table tbody :is(th, td) { border-bottom: 0; }
   .activity-table tbody th { grid-column: 1 / -1; background: var(--paper); }
+  .spots-table tbody th { background: transparent; }
   .spots-table tbody td:last-child { grid-column: 1 / -1; }
   .activity-cell-label { display: block; font-weight: 700; }
 }

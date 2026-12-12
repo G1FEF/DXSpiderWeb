@@ -264,9 +264,13 @@ function connectDxWeb() {
 
     if (message.type === 'feed' && message.feed === 'human') {
       const spot = feedSpot(message.payload);
-      if (spot && !spots.some(previous => spotKey(previous) === spotKey(spot)) && mergeSpots([spot])) {
-        capturedAt = Math.floor(Date.now() / 1000);
-        publish();
+      if (spot && !spots.some(previous => spotKey(previous) === spotKey(spot))) {
+        // DXWeb spot times have minute precision. Keep the arrival time for the live highlight.
+        spot.received_at = Date.now() / 1000;
+        if (mergeSpots([spot])) {
+          capturedAt = Math.floor(spot.received_at);
+          publish();
+        }
       }
     }
     if (message.type === 'command_result' && history !== null) {
