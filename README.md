@@ -47,4 +47,35 @@ PATH=/usr/local/bin:/usr/bin:/bin
 
 Check cron's output for updates and link errors. If your server has cron mail configured, cron can deliver that output by email. The script exits with status `1` for version or link-check issues and `2` for usage or fatal errors. A run with no changes or issues is quiet.
 
-After redeploying the static files from Git or the ZIP, run the updater once without `--dry-run` to refresh the version and links immediately.
+## Stage and deploy future updates
+
+Keep the Git checkout separate from the live web root. Run the following steps as the updater account during a window when the live cron job is idle and is scheduled to stay idle until deployment finishes.
+
+1. Pull into the checkout, copy the public files into a temporary staging directory, and run the updater against the staged English homepage. The updater refreshes the version and checks links for all ten staged pages before anything goes live.
+
+   ```sh
+   cd /srv/dxspider/DXSpiderWeb &&
+     git pull --ff-only &&
+     stage=$(mktemp -d) &&
+     rsync -r public/ "$stage/" &&
+     /usr/bin/php8.4 update-dxspider.php "$stage/index.html" /srv/dxspider/state
+   ```
+
+   For a deployment ZIP, extract its contents into the staging directory in place of the `rsync` copy, then run the same updater command. Resolve any updater errors before publishing.
+
+2. Compare staging with the live site. Review the version badge and any link changes alongside the expected changes from Git. A diff exit status of `1` means the files differ.
+
+   ```sh
+   diff -ru /var/www/dxspider/public "$stage"
+   ```
+
+   If an old URL can no longer redirect to a working URL already present on the live site, carry that working URL into the affected staged pages and rerun the updater to verify it. Commit the corrected link to `translations/english-base.html` and the generated pages so the next checkout starts with the working URL.
+
+3. Once the staged changes are verified, deploy the staged files. The first command previews the transfer. The second publishes it, putting updated files into place at the end of the transfer.
+
+   ```sh
+   rsync -rcni --delay-updates "$stage/" /var/www/dxspider/public/
+   rsync -rci --delay-updates "$stage/" /var/www/dxspider/public/
+   ```
+
+   Check the English homepage and a translated page in your browser, then remove the temporary staging directory.
