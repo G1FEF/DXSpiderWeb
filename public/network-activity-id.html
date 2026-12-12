@@ -21,7 +21,7 @@
 <script src="language.js" defer></script>
 <script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "Terlihat", "missing_route": "Rute hilang", "not_seen": "Tidak terlihat", "endpoint_unreachable": "Titik akhir tidak terjangkau", "stale": "Cuplikan sudah usang.", "captured": "Cuplikan terakhir yang berhasil: {date} UTC.", "partial": "Beberapa pengamat tidak merespons.", "overview": "{nodes} simpul unik terlihat di tabel perutean oleh {responding} dari {total} pengamat terkonfigurasi.", "observer_count": "{nodes} simpul terlihat", "observer_down": "Tidak tersedia · pemeriksaan terakhir yang berhasil: {date}", "never": "Belum ada", "history_sample": "{date} UTC · {nodes} simpul · {responding}/{total} pengamat", "page": "Halaman {page} dari {total}", "results": "Menampilkan simpul {start}–{end} dari {total}.", "no_results": "Tidak ada simpul yang cocok dengan filter ini.", "unknown": "Tidak diketahui", "unavailable": "Pengamatan jaringan untuk sementara tidak tersedia."}</script>
+<script type="application/json" id="activity-text">{"visible": "Terlihat", "missing_route": "Rute hilang", "not_seen": "Tidak terlihat", "endpoint_unreachable": "Titik akhir tidak terjangkau", "stale": "Cuplikan sudah usang.", "captured": "Cuplikan terakhir yang berhasil: {date} UTC.", "partial": "Beberapa pengamat tidak merespons.", "overview": "{nodes} simpul unik terlihat di tabel perutean oleh {responding} dari {total} pengamat terkonfigurasi.", "observer_count": "{nodes} simpul terlihat", "observer_down": "Tidak tersedia · pemeriksaan terakhir yang berhasil: {date}", "never": "Belum ada", "history_sample": "{date} UTC · {nodes} simpul · {responding}/{total} pengamat", "page": "Halaman {page} dari {total}", "results": "Menampilkan simpul {start}–{end} dari {total}.", "no_results": "Tidak ada simpul yang cocok dengan filter ini.", "unknown": "Tidak diketahui", "unavailable": "Pengamatan jaringan untuk sementara tidak tersedia.", "published_snapshot": "Ringkasan yang diterbitkan"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
@@ -65,6 +65,7 @@
       <noscript><p>Aktifkan JavaScript untuk melihat cuplikan jaringan terbaru.</p></noscript>
     </div>
   </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <div id="network-data" hidden>
     <section class="section" aria-labelledby="observer-heading">
       <div class="wrap">

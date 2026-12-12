@@ -21,7 +21,7 @@
 <script src="language.js" defer></script>
 <script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "दिखाई देता है", "missing_route": "मार्ग गायब", "not_seen": "नहीं देखा गया", "endpoint_unreachable": "एंडपॉइंट पहुँच से बाहर", "stale": "स्नैपशॉट पुराना है।", "captured": "आखिरी सफल जाँच: {date} UTC।", "partial": "कुछ पर्यवेक्षकों ने जवाब नहीं दिया।", "overview": "{total} कॉन्फ़िगर किए गए पर्यवेक्षकों में से {responding} की रूटिंग तालिकाओं में {nodes} अलग-अलग नोड दिखे।", "observer_count": "{nodes} नोड दिखाई दिए", "observer_down": "अनुपलब्ध · आखिरी सफल जाँच: {date}", "never": "अभी तक कोई नहीं", "history_sample": "{date} UTC · {nodes} नोड · {responding}/{total} पर्यवेक्षक", "page": "पृष्ठ {page} / {total}", "results": "{total} में से {start}–{end} नोड दिखाए जा रहे हैं।", "no_results": "इन फ़िल्टरों से कोई नोड नहीं मिला।", "unknown": "अज्ञात", "unavailable": "नेटवर्क के नतीजे कुछ समय के लिए अनुपलब्ध हैं।"}</script>
+<script type="application/json" id="activity-text">{"visible": "दिखाई देता है", "missing_route": "मार्ग गायब", "not_seen": "नहीं देखा गया", "endpoint_unreachable": "एंडपॉइंट पहुँच से बाहर", "stale": "स्नैपशॉट पुराना है।", "captured": "आखिरी सफल जाँच: {date} UTC।", "partial": "कुछ पर्यवेक्षकों ने जवाब नहीं दिया।", "overview": "{total} कॉन्फ़िगर किए गए पर्यवेक्षकों में से {responding} की रूटिंग तालिकाओं में {nodes} अलग-अलग नोड दिखे।", "observer_count": "{nodes} नोड दिखाई दिए", "observer_down": "अनुपलब्ध · आखिरी सफल जाँच: {date}", "never": "अभी तक कोई नहीं", "history_sample": "{date} UTC · {nodes} नोड · {responding}/{total} पर्यवेक्षक", "page": "पृष्ठ {page} / {total}", "results": "{total} में से {start}–{end} नोड दिखाए जा रहे हैं।", "no_results": "इन फ़िल्टरों से कोई नोड नहीं मिला।", "unknown": "अज्ञात", "unavailable": "नेटवर्क के नतीजे कुछ समय के लिए अनुपलब्ध हैं।", "published_snapshot": "प्रकाशित स्नैपशॉट"}</script>
 </head>
 <body>
 <a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
@@ -65,6 +65,7 @@
       <noscript><p>नवीनतम नेटवर्क स्नैपशॉट देखने के लिए JavaScript चालू करें।</p></noscript>
     </div>
   </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <div id="network-data" hidden>
     <section class="section" aria-labelledby="observer-heading">
       <div class="wrap">

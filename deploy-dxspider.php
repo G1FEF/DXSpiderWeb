@@ -97,7 +97,7 @@ function deployWebsite(array $args): int
         $archive = $stage . '/website.tar';
         deploymentCommand([
             'git', '-C', $checkout, 'archive', '--format=tar', '-o', $archive, $revision,
-            'public/', 'update-dxspider.php', 'website-cli.php',
+            'public/', 'update-dxspider.php', 'website-cli.php', 'website-summaries.php',
         ]);
         deploymentCommand(['tar', '-xf', $archive, '-C', $stage]);
 
@@ -108,14 +108,25 @@ function deployWebsite(array $args): int
             try {
                 require $argv[1];
                 requireUpdaterRuntime();
-                exit(updateHomepages($argv[2], $argv[3], false));
+                $public = $argv[2];
+                $state = $argv[3];
+                $status = updateHomepages($public . '/index.html', $state, false);
+                if ($status === 0) {
+                    require dirname($argv[1]) . '/website-summaries.php';
+                    publishWebsiteSummaries(
+                        $public,
+                        readWebsiteSnapshot($argv[4] . '/network-activity.json'),
+                        readWebsiteSpots($state),
+                    );
+                }
+                exit($status);
             } catch (Throwable $error) {
                 fwrite(STDERR, 'DXSpider updater: ' . $error->getMessage() . "\n");
                 exit(1);
             }
             PHP;
         if (deploymentCommand([
-            PHP_BINARY, '-r', $check, $stage . '/update-dxspider.php', $public . '/index.html', $state,
+            PHP_BINARY, '-r', $check, $stage . '/update-dxspider.php', $public, $state, $web,
         ], [0, 1]) !== 0) {
             throw new RuntimeException('The staged updater reported errors. Resolve them before publishing.');
         }

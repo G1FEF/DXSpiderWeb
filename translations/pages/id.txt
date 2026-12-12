@@ -105,3 +105,4 @@ Sambungkan ke port Telnet pengguna biasa dengan login baru, kemudian jalankan pe
 Kirim detail sambungan kepada kami
 Kirim melalui email tanda panggil simpul, nama host atau alamat IP, port Telnet, dan tanda panggil login khusus. Beri tahu kami apakah show/webnodes sudah dipasang dan apakah Anda memerlukan daftar IP yang diizinkan. Jangan sertakan kata sandi.
 Repositori situs DXSpider di GitHub
+Ringkasan yang diterbitkan

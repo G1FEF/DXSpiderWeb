@@ -105,3 +105,4 @@ Connectez-vous au port Telnet utilisateur habituel avec le nouvel indicatif et e
 Nous envoyer les informations de connexion
 Envoyez-nous par courriel l’indicatif du nœud, son nom d’hôte ou son adresse IP, son port Telnet et l’indicatif dédié. Précisez si show/webnodes est installé et si vous devez autoriser des adresses IP précises. N’incluez aucun mot de passe.
 Dépôt du site DXSpider sur GitHub
+Dernier relevé publié

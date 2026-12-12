@@ -2,6 +2,7 @@ from html import escape
 import json
 import re
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 translations_dir = Path(__file__).resolve().parent
 out = translations_dir.parent / 'public'
@@ -70,6 +71,7 @@ observer_account_note observer_install_heading observer_download observer_instal
 observer_allow_heading observer_allow_file observer_allow_console
 observer_test_heading observer_test_note observer_contact_heading observer_contact
 website_repo_label
+published_snapshot
 """.split()
 
 dynamic_keys = """
@@ -154,6 +156,7 @@ policy_template = (translations_dir / 'policy-base.html').read_text()
 observer_template = (translations_dir / 'observer-collaboration-base.html').read_text()
 website_repo = 'https://github.com/G1FEF/DXSpiderWeb'
 webnodes_download = 'https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl'
+additional_pages = ('activity', 'software', 'spots', 'observer', *policy_sections)
 
 def render_additional_page(kind, code, direction, text, home_text):
     values = {key: escape(value) for key, value in text.items()}
@@ -164,7 +167,7 @@ def render_additional_page(kind, code, direction, text, home_text):
         footer=site_footer(code, kind, text),
     )
     if kind == 'activity':
-        values['messages'] = json.dumps({key: text[key] for key in dynamic_keys}, ensure_ascii=False).replace('<', r'\u003c')
+        keys = (*dynamic_keys, 'published_snapshot')
         values['observer_url'] = page_file('observer', code)
         template = activity_template
     elif kind == 'observer':
@@ -172,12 +175,12 @@ def render_additional_page(kind, code, direction, text, home_text):
         template = observer_template
     elif kind in ('software', 'spots'):
         if kind == 'software':
-            keys = ('captured', 'stale', 'partial', 'unavailable', 'software_other', 'software_empty')
+            keys = ('captured', 'stale', 'partial', 'unavailable', 'software_other', 'software_empty',
+                    'software_total', 'published_snapshot')
             template = software_template
         else:
-            keys = ('spots_from', 'spots_empty', 'spots_stale', 'spots_unavailable')
+            keys = ('spots_from', 'spots_empty', 'spots_stale', 'spots_unavailable', 'published_snapshot')
             template = spots_template
-        values['messages'] = json.dumps({key: text[key] for key in keys}, ensure_ascii=False).replace('<', r'\u003c')
     else:
         sections = policy_sections[kind]
         values['title'] = values[kind]
@@ -187,6 +190,8 @@ def render_additional_page(kind, code, direction, text, home_text):
             for heading, body in sections
         )
         template = policy_template
+    if kind in ('activity', 'software', 'spots'):
+        values['messages'] = json.dumps({key: text[key] for key in keys}, ensure_ascii=False).replace('<', r'\u003c')
     (out / page_file(kind, code)).write_text(re.sub(r'\{\{(\w+)\}\}', lambda match: values[match[1]], template))
 
 
@@ -202,7 +207,7 @@ for code, (_, _, file) in languages.items():
     records = (translations_dir / 'pages' / f'{code}.txt').read_text().strip().splitlines()
     assert len(records) == len(page_keys), (code, len(records), len(page_keys))
     page_text = dict(zip(page_keys, records))
-    for kind in ('activity', 'software', 'spots', 'observer', *policy_sections):
+    for kind in additional_pages:
         render_additional_page(kind, code, direction, page_text, translations)
 
     page = source
@@ -242,3 +247,11 @@ for code, (_, _, file) in languages.items():
     alternate.append(f'<link rel="alternate" hreflang="x-default" href="{base_url}">')
     page = page.replace('<meta name="theme-color"', '\n'.join(alternate) + '\n<meta name="theme-color"', 1)
     (out / ('index.html' if code == 'en' else file)).write_text(page)
+
+sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+for kind in ('home', *additional_pages):
+    for code in languages:
+        ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = base_url + page_file(kind, code).removeprefix('./')
+ET.indent(sitemap)
+(out / 'sitemap.xml').write_bytes(ET.tostring(sitemap, encoding='utf-8', xml_declaration=True) + b'\n')
+(out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base_url}sitemap.xml\n')

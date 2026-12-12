@@ -21,7 +21,7 @@
 <script src="language.js" defer></script>
 <script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "نظر آ رہا ہے", "missing_route": "روٹ غائب", "not_seen": "نظر نہیں آیا", "endpoint_unreachable": "اینڈ پوائنٹ تک رسائی نہیں", "stale": "جائزہ پرانا ہے۔", "captured": "آخری کامیاب جائزہ: {date} UTC۔", "partial": "بعض مبصرین نے جواب نہیں دیا۔", "overview": "{total} مقررہ مبصرین میں سے {responding} کی روٹنگ جدولوں میں {nodes} الگ نوڈ دکھائی دیے۔", "observer_count": "{nodes} نظر آنے والے نوڈز", "observer_down": "دستیاب نہیں · آخری کامیاب جانچ: {date}", "never": "ابھی تک کوئی نہیں", "history_sample": "{date} UTC · {nodes} نوڈز · {responding}/{total} مبصرین", "page": "صفحہ {page} از {total}", "results": "{total} میں سے {start}–{end} نوڈ دکھائے جا رہے ہیں۔", "no_results": "ان فلٹرز کے مطابق کوئی نوڈ نہیں ملا۔", "unknown": "نامعلوم", "unavailable": "نیٹ ورک کے مشاہدات عارضی طور پر دستیاب نہیں۔"}</script>
+<script type="application/json" id="activity-text">{"visible": "نظر آ رہا ہے", "missing_route": "روٹ غائب", "not_seen": "نظر نہیں آیا", "endpoint_unreachable": "اینڈ پوائنٹ تک رسائی نہیں", "stale": "جائزہ پرانا ہے۔", "captured": "آخری کامیاب جائزہ: {date} UTC۔", "partial": "بعض مبصرین نے جواب نہیں دیا۔", "overview": "{total} مقررہ مبصرین میں سے {responding} کی روٹنگ جدولوں میں {nodes} الگ نوڈ دکھائی دیے۔", "observer_count": "{nodes} نظر آنے والے نوڈز", "observer_down": "دستیاب نہیں · آخری کامیاب جانچ: {date}", "never": "ابھی تک کوئی نہیں", "history_sample": "{date} UTC · {nodes} نوڈز · {responding}/{total} مبصرین", "page": "صفحہ {page} از {total}", "results": "{total} میں سے {start}–{end} نوڈ دکھائے جا رہے ہیں۔", "no_results": "ان فلٹرز کے مطابق کوئی نوڈ نہیں ملا۔", "unknown": "نامعلوم", "unavailable": "نیٹ ورک کے مشاہدات عارضی طور پر دستیاب نہیں۔", "published_snapshot": "شائع شدہ خلاصہ"}</script>
 </head>
 <body>
 <a class="skip" href="#main">مواد پر جائیں</a>
@@ -65,6 +65,7 @@
       <noscript><p>نیٹ ورک کا تازہ ترین جائزہ دیکھنے کے لیے JavaScript فعال کریں۔</p></noscript>
     </div>
   </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <div id="network-data" hidden>
     <section class="section" aria-labelledby="observer-heading">
       <div class="wrap">

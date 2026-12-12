@@ -21,7 +21,7 @@
 <script src="language.js" defer></script>
 <script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Ruta ausente", "not_seen": "No visto", "endpoint_unreachable": "Punto inaccesible", "stale": "Captura desactualizada.", "captured": "Última captura correcta: {date} UTC.", "partial": "Algunos observadores no respondieron.", "overview": "{nodes} nodos distintos en las tablas de rutas de {responding} de {total} observadores configurados.", "observer_count": "{nodes} nodos visibles", "observer_down": "No disponible · última consulta correcta: {date}", "never": "Aún ninguna", "history_sample": "{date} UTC · {nodes} nodos · {responding}/{total} observadores", "page": "Página {page} de {total}", "results": "Nodos {start}–{end} de {total}.", "no_results": "Ningún nodo coincide con estos filtros.", "unknown": "Desconocido", "unavailable": "Las observaciones de la red no están disponibles temporalmente."}</script>
+<script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Ruta ausente", "not_seen": "No visto", "endpoint_unreachable": "Punto inaccesible", "stale": "Captura desactualizada.", "captured": "Última captura correcta: {date} UTC.", "partial": "Algunos observadores no respondieron.", "overview": "{nodes} nodos distintos en las tablas de rutas de {responding} de {total} observadores configurados.", "observer_count": "{nodes} nodos visibles", "observer_down": "No disponible · última consulta correcta: {date}", "never": "Aún ninguna", "history_sample": "{date} UTC · {nodes} nodos · {responding}/{total} observadores", "page": "Página {page} de {total}", "results": "Nodos {start}–{end} de {total}.", "no_results": "Ningún nodo coincide con estos filtros.", "unknown": "Desconocido", "unavailable": "Las observaciones de la red no están disponibles temporalmente.", "published_snapshot": "Resumen publicado"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -65,6 +65,7 @@
       <noscript><p>Activa JavaScript para ver la última captura de la red.</p></noscript>
     </div>
   </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <div id="network-data" hidden>
     <section class="section" aria-labelledby="observer-heading">
       <div class="wrap">

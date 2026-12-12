@@ -95,36 +95,6 @@ function checkLink(string $original): ?string
     throw new RuntimeException('Too many redirects.');
 }
 
-function replacePage(string $page, string $original, string $updated): void
-{
-    $permissions = fileperms($page);
-    if ($permissions === false) {
-        throw new RuntimeException('Could not read the homepage permissions.');
-    }
-    $temporary = tempnam(dirname($page), '.dxspider-');
-    if ($temporary === false) {
-        throw new RuntimeException('Could not prepare the homepage replacement.');
-    }
-
-    try {
-        if (dirname($temporary) !== dirname($page)
-            || file_put_contents($temporary, $updated) !== strlen($updated)
-            || !chmod($temporary, $permissions & 0777)) {
-            throw new RuntimeException('Could not write a complete homepage replacement.');
-        }
-        if (file_get_contents($page) !== $original) {
-            throw new RuntimeException('The homepage changed during the check. Run again.');
-        }
-        if (!rename($temporary, $page)) {
-            throw new RuntimeException('Could not replace the homepage.');
-        }
-    } finally {
-        if (is_file($temporary)) {
-            unlink($temporary);
-        }
-    }
-}
-
 function readHomepage(string $page): array
 {
     $original = file_get_contents($page);

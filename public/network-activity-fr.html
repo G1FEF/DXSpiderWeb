@@ -21,7 +21,7 @@
 <script src="language.js" defer></script>
 <script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Route manquante", "not_seen": "Non observé", "endpoint_unreachable": "Point d’accès inaccessible", "stale": "Relevé ancien.", "captured": "Dernier relevé réussi : {date} UTC.", "partial": "Certains observateurs n’ont pas répondu.", "overview": "{nodes} nœuds distincts dans les tables de routage de {responding} observateurs sur {total} configurés.", "observer_count": "{nodes} nœuds visibles", "observer_down": "Indisponible · dernière interrogation réussie : {date}", "never": "Aucune pour le moment", "history_sample": "{date} UTC · {nodes} nœuds · {responding}/{total} observateurs", "page": "Page {page} sur {total}", "results": "Nœuds {start} à {end} sur {total}.", "no_results": "Aucun nœud ne correspond à ces filtres.", "unknown": "Inconnu", "unavailable": "Les observations du réseau sont temporairement indisponibles."}</script>
+<script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Route manquante", "not_seen": "Non observé", "endpoint_unreachable": "Point d’accès inaccessible", "stale": "Relevé ancien.", "captured": "Dernier relevé réussi : {date} UTC.", "partial": "Certains observateurs n’ont pas répondu.", "overview": "{nodes} nœuds distincts dans les tables de routage de {responding} observateurs sur {total} configurés.", "observer_count": "{nodes} nœuds visibles", "observer_down": "Indisponible · dernière interrogation réussie : {date}", "never": "Aucune pour le moment", "history_sample": "{date} UTC · {nodes} nœuds · {responding}/{total} observateurs", "page": "Page {page} sur {total}", "results": "Nœuds {start} à {end} sur {total}.", "no_results": "Aucun nœud ne correspond à ces filtres.", "unknown": "Inconnu", "unavailable": "Les observations du réseau sont temporairement indisponibles.", "published_snapshot": "Dernier relevé publié"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -65,6 +65,7 @@
       <noscript><p>Activez JavaScript pour afficher le dernier relevé du réseau.</p></noscript>
     </div>
   </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <div id="network-data" hidden>
     <section class="section" aria-labelledby="observer-heading">
       <div class="wrap">

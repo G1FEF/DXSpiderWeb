@@ -105,3 +105,4 @@ Conecte-se à porta Telnet de usuário com o novo indicativo e execute estes com
 Envie os dados de conexão
 Envie por e-mail o indicativo do nó, o nome de host ou endereço IP, a porta Telnet e o indicativo exclusivo de acesso. Informe se instalou show/webnodes e se precisa de uma lista de IPs permitidos. Omita senhas.
 Repositório do site DXSpider no GitHub
+Resumo publicado

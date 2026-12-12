@@ -124,6 +124,10 @@ Adjust the directory and PHP CLI as in the updater example. The collector shares
 
 Network Activity and the footer policy pages use the same ten languages as the homepage. The language picker saves the selected language in the first-party `dxspider_lang` cookie. To regenerate localized pages after editing the templates or translation strings, run `python3 translations/build.py`.
 
+The build generates `sitemap.xml` with all canonical HTML URLs and `robots.txt` pointing to it. Submit the live sitemap URL in Google Search Console after deploying. Language links open the selected URL directly.
+
+Deployment uses the existing network and Live Spots snapshots to populate timestamped HTML summaries. After a successful network poll, the collector refreshes the summaries in all ten languages, including up to five spots from the relay's saved history when available. The Live Spots page still streams new spots as they arrive.
+
 ### Collect versions and advertised user counts from a DXSpider observer
 
 Install or replace the optional read-only [`show/webnodes` command](dxspider/local_cmd/show/webnodes.pl) on an observer you administer. It returns node callsigns, software and build details, and the latest advertised user counts with their receipt times when the observer has them.

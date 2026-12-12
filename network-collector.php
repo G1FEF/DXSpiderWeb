@@ -9,6 +9,7 @@ if (PHP_SAPI !== 'cli') {
 
 require_once __DIR__ . '/website-cli.php';
 require_once __DIR__ . '/network-snapshot.php';
+require_once __DIR__ . '/website-summaries.php';
 
 function collectNetwork(array $args): int
 {
@@ -45,6 +46,7 @@ function collectNetwork(array $args): int
             echo json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT) . "\n";
         } else {
             publishNetworkSnapshot($web, $snapshot);
+            publishWebsiteSummaries($web, $snapshot, readWebsiteSpots($state));
         }
         return 0;
     } finally {

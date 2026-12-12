@@ -21,7 +21,7 @@
 <script src="language.js" defer></script>
 <script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "مرئية", "missing_route": "المسار غائب", "not_seen": "لم تُرصد", "endpoint_unreachable": "تعذّر الوصول إلى الطرف", "stale": "اللقطة قديمة.", "captured": "آخر جمع ناجح: {date} UTC.", "partial": "لم يستجب بعض الراصدين.", "overview": "ظهر {nodes} من العُقد المختلفة في جداول التوجيه لدى {responding} من أصل {total} راصدًا مُعدًّا.", "observer_count": "{nodes} من العُقد المرئية", "observer_down": "غير متاح · آخر استطلاع ناجح: {date}", "never": "لا يوجد بعد", "history_sample": "{date} UTC · {nodes} عقدة · {responding}/{total} راصد", "page": "الصفحة {page} من {total}", "results": "عرض العُقد {start}–{end} من أصل {total}.", "no_results": "لا توجد عُقد تطابق هذه المرشحات.", "unknown": "غير معروف", "unavailable": "مشاهدات الشبكة غير متاحة مؤقتًا."}</script>
+<script type="application/json" id="activity-text">{"visible": "مرئية", "missing_route": "المسار غائب", "not_seen": "لم تُرصد", "endpoint_unreachable": "تعذّر الوصول إلى الطرف", "stale": "اللقطة قديمة.", "captured": "آخر جمع ناجح: {date} UTC.", "partial": "لم يستجب بعض الراصدين.", "overview": "ظهر {nodes} من العُقد المختلفة في جداول التوجيه لدى {responding} من أصل {total} راصدًا مُعدًّا.", "observer_count": "{nodes} من العُقد المرئية", "observer_down": "غير متاح · آخر استطلاع ناجح: {date}", "never": "لا يوجد بعد", "history_sample": "{date} UTC · {nodes} عقدة · {responding}/{total} راصد", "page": "الصفحة {page} من {total}", "results": "عرض العُقد {start}–{end} من أصل {total}.", "no_results": "لا توجد عُقد تطابق هذه المرشحات.", "unknown": "غير معروف", "unavailable": "مشاهدات الشبكة غير متاحة مؤقتًا.", "published_snapshot": "آخر لقطة منشورة"}</script>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -65,6 +65,7 @@
       <noscript><p>فعّل JavaScript لعرض أحدث لقطة للشبكة.</p></noscript>
     </div>
   </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <div id="network-data" hidden>
     <section class="section" aria-labelledby="observer-heading">
       <div class="wrap">

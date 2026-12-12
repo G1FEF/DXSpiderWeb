@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-software.html">
 <script src="language.js" defer></script>
 <script src="network-software.js" defer></script>
-<script type="application/json" id="software-text">{"captured": "最近一次成功采集：{date} UTC。", "stale": "快照已过期。", "partial": "部分观测节点未响应。", "unavailable": "暂时无法获取网络观测数据。", "software_other": "其他", "software_empty": "此快照中没有节点。"}</script>
+<script type="application/json" id="software-text">{"captured": "最近一次成功采集：{date} UTC。", "stale": "快照已过期。", "partial": "部分观测节点未响应。", "unavailable": "暂时无法获取网络观测数据。", "software_other": "其他", "software_empty": "此快照中没有节点。", "software_total": "总计", "published_snapshot": "已发布的快照"}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -63,6 +63,7 @@
       <noscript><p>请启用 JavaScript 以查看最新网络快照。</p></noscript>
     </div>
   </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <section id="software-breakdown" class="section software-breakdown" aria-label="DX 集群软件" hidden>
     <div class="wrap software-layout">
       <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>

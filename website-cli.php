@@ -162,3 +162,33 @@ function acquireUpdaterLock(string $state)
     }
     throw new RuntimeException('Could not acquire the updater lock.');
 }
+
+function replacePage(string $page, string $original, string $updated): void
+{
+    $permissions = fileperms($page);
+    if ($permissions === false) {
+        throw new RuntimeException('Could not read the page permissions.');
+    }
+    $temporary = tempnam(dirname($page), '.dxspider-');
+    if ($temporary === false) {
+        throw new RuntimeException('Could not prepare the page replacement.');
+    }
+
+    try {
+        if (dirname($temporary) !== dirname($page)
+            || file_put_contents($temporary, $updated) !== strlen($updated)
+            || !chmod($temporary, $permissions & 0777)) {
+            throw new RuntimeException('Could not write a complete page replacement.');
+        }
+        if (file_get_contents($page) !== $original) {
+            throw new RuntimeException('The page changed during the check. Run again.');
+        }
+        if (!rename($temporary, $page)) {
+            throw new RuntimeException('Could not replace the page.');
+        }
+    } finally {
+        if (is_file($temporary)) {
+            unlink($temporary);
+        }
+    }
+}

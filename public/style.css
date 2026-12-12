@@ -170,6 +170,22 @@ code { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] :is(h1, h2, h3, h1 span) { letter-spacing: normal; }
 
 .activity-hero h1 { max-width: none; }
+.snapshot-summary {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--white);
+}
+.snapshot-summary h2 { margin-block-end: .4rem; font-size: 1.15rem; }
+.snapshot-summary p + p { margin-block-start: .25rem; }
+.snapshot-summary ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.75rem;
+  margin-block: .35rem 0;
+  padding-inline-start: 1rem;
+}
 .activity-message { margin-top: 1rem; color: var(--lime); }
 .activity-message a { color: inherit; }
 .activity-observers { padding-inline-start: 1.2rem; margin-block: 1rem; }
