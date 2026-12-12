@@ -112,6 +112,8 @@ For a remote node, the collector uses the newest PC92K user count received by a 
 
 The software column uses direct peer types, verified DXSpider versions from observer and direct sessions, and reported software from observers configured with `'collect_node_versions' => true`. Use the read-only node-side command below, or an existing observer login already permitted to run `show/node`. Remote software details can be missing or based on the observer’s last report. Direct link uptime and RTT measure an observer's own link. The public snapshot includes node callsigns and aggregate counts. User callsigns, endpoint addresses, login callsigns, and the SQLite database stay private. If all observers fail, the collector retains the previous public snapshot, which the page marks stale after 15 minutes.
 
+For peers that advertise a DXSpider compatibility identity or omit their software type, the collector also checks a small [reference list](network-software-reference.php) keyed by exact callsign. To identify additional nodes or correct an entry, set `'software_overrides' => ['N2WQ-2' => 'GOCL']` in the private network configuration. Use `null` to ignore a bundled entry and fall back to live observations for that callsign. Supported codes are `DXSP`, `AR-C`, `CCCL`, `GOCL`, `PYCL`, `CLX`, `DXNT`, and `AK1A`. The snapshot's `software_source` field records whether the classification came from a verified session, private configuration, a direct peer type, an observer report, a reference entry, or a compatibility hint. Reference entries only classify nodes already in the collector's observations.
+
 Add this entry to the vhost account's crontab. For a custom web root like `https/`, append `--web-root https`.
 
 ```cron

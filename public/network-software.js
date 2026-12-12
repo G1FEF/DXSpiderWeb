@@ -25,7 +25,7 @@ function countSoftware(nodes) {
 
   const groups = [...counts].sort(([left, leftCount], [right, rightCount]) =>
     rightCount - leftCount || left.localeCompare(right, softwareLocale)
-  ).map(([name, count], index) => ({name, count, swatch: index % 6}));
+  ).map(([name, count], index) => ({name, count, swatch: index % 8}));
   if (other > 0) groups.push({name: softwareMessages.software_other, count: other, swatch: 'other'});
   return groups;
 }
@@ -34,7 +34,9 @@ function drawSoftwarePie(canvas, groups, swatches, total) {
   const context = canvas.getContext('2d');
   if (!context) return;
   const center = canvas.width / 2;
+  const radius = center - 130;
   const start = -Math.PI / 2;
+  const labels = [];
   let counted = 0;
   for (const [index, {count}] of groups.entries()) {
     const from = start + 2 * Math.PI * counted / total;
@@ -42,12 +44,57 @@ function drawSoftwarePie(canvas, groups, swatches, total) {
     const to = start + 2 * Math.PI * counted / total;
     context.beginPath();
     context.moveTo(center, center);
-    context.arc(center, center, center - 2, from, to);
+    context.arc(center, center, radius, from, to);
     context.closePath();
     context.fillStyle = getComputedStyle(swatches[index]).backgroundColor;
     context.fill();
+    labels.push({share: count / total, angle: (from + to) / 2});
   }
+  drawSoftwareLabels(context, center, radius, labels);
   canvas.hidden = false;
+}
+
+function drawSoftwareLabels(context, center, radius, labels) {
+  const outside = [[], []];
+  context.font = '600 30px system-ui, sans-serif';
+  context.textBaseline = 'middle';
+  for (const {share, angle} of labels) {
+    const x = Math.cos(angle);
+    const y = Math.sin(angle);
+    const text = softwareShare.format(share);
+    if (share >= .12) {
+      const distance = share === 1 ? 0 : radius * .64;
+      context.fillStyle = '#fff';
+      context.textAlign = 'center';
+      context.fillText(text, center + distance * x, center + distance * y);
+    } else {
+      outside[x < 0 ? 0 : 1].push({x, y, text});
+    }
+  }
+
+  // Narrow slices use leader lines, with labels spaced vertically on each side.
+  for (const [index, side] of outside.entries()) {
+    const direction = index === 0 ? -1 : 1;
+    const elbow = center + direction * (radius + 15);
+    const edge = elbow + direction * 12;
+    let previous = 0;
+    context.fillStyle = '#24362d';
+    context.strokeStyle = '#4d6156';
+    context.lineWidth = 2;
+    context.textAlign = direction < 0 ? 'right' : 'left';
+    side.sort((a, b) => a.y - b.y);
+    for (const [position, {x, y, text}] of side.entries()) {
+      const bottom = center * 2 - 30 - (side.length - position - 1) * 36;
+      const height = Math.min(bottom, Math.max(previous + 36, center + (radius + 24) * y));
+      context.beginPath();
+      context.moveTo(center + radius * x, center + radius * y);
+      context.lineTo(elbow, height);
+      context.lineTo(edge, height);
+      context.stroke();
+      context.fillText(text, edge + direction * 7, height, 90);
+      previous = height;
+    }
+  }
 }
 
 function renderSoftware(snapshot) {

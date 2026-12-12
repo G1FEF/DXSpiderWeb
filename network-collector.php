@@ -18,9 +18,16 @@ function checkNetworkConfig(array $config): void
     if (!is_string($config['login'] ?? null) || !dxCallsign($config['login'])
         || !is_array($config['observers'] ?? null) || $config['observers'] === []
         || !is_array($config['direct_checks'] ?? null)
+        || !is_array($config['software_overrides'] ?? [])
         || !is_int($config['retention_days'] ?? null)
         || $config['retention_days'] < 1 || $config['retention_days'] > 365) {
-        throw new RuntimeException('Check the login, observers, direct_checks and retention_days in network-config.php.');
+        throw new RuntimeException('Check the login, observers, direct_checks, software_overrides and retention_days in network-config.php.');
+    }
+
+    foreach ($config['software_overrides'] ?? [] as $call => $code) {
+        if (!is_string($call) || !dxCallsign($call) || ($code !== null && (!is_string($code) || !isset(DX_SOFTWARE_NAMES[$code])))) {
+            throw new RuntimeException('Each software override must use an exact node callsign and a supported software code or null.');
+        }
     }
 
     foreach ([$config['observers'], $config['direct_checks']] as $endpoints) {
@@ -141,6 +148,9 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
     $observers = [];
     $version = [];
     $software = [];
+    $softwareSource = [];
+    $softwareOverrides = $config['software_overrides'] ?? [];
+    $reference = $softwareOverrides + require __DIR__ . '/network-software-reference.php';
     $softwareReports = [];
     $nonSpiderPeers = [];
     $untypedBuilds = [];
@@ -165,6 +175,7 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
         if ($result['version'] !== null) {
             $version[$name] = $result['version'];
             $software[$name] = 'DXSpider';
+            $softwareSource[$name] = 'verified';
         }
         foreach ($result['software'] as $call => $reported) {
             if ($reported['software'] === null) {
@@ -196,14 +207,33 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
         }
     }
 
-    foreach (array_unique([...array_keys($softwareReports), ...array_keys($links)]) as $call) {
+    foreach (array_unique([...array_keys($routes), ...array_keys($softwareReports), ...array_keys($links)]) as $call) {
         if (isset($software[$call])) {
             continue;
         }
         $reports = $softwareReports[$call] ?? [];
-        // A configured DXSP link can carry PC9X traffic from other software.
-        $family = $nonSpiderPeers[$call] ?? array_key_first(array_diff_key($reports, ['DXSpider' => true])) ?? 'DXSpider';
+        $namedReport = array_key_first(array_diff_key($reports, ['DXSpider' => true]));
+        // Exact identities outrank a generic DXSpider route or link hint.
+        if (isset($softwareOverrides[$call])) {
+            $family = DX_SOFTWARE_NAMES[$softwareOverrides[$call]];
+            $source = 'configured';
+        } elseif (isset($nonSpiderPeers[$call])) {
+            $family = $nonSpiderPeers[$call];
+            $source = 'peer';
+        } elseif ($namedReport !== null) {
+            $family = $namedReport;
+            $source = 'observer';
+        } elseif (isset($reference[$call])) {
+            $family = DX_SOFTWARE_NAMES[$reference[$call]];
+            $source = 'reference';
+        } elseif (array_key_exists('DXSpider', $reports) || isset($links[$call])) {
+            $family = 'DXSpider';
+            $source = 'compatibility';
+        } else {
+            continue;
+        }
         $software[$call] = $family;
+        $softwareSource[$call] = $source;
         $version[$call] = $reports[$family] ?? ($family === 'DXSpider' ? ($untypedBuilds[$call] ?? null) : null);
     }
 
@@ -226,6 +256,7 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
             if ($direct[$call]['version'] !== null) {
                 $version[$call] = $direct[$call]['version'];
                 $software[$call] = 'DXSpider';
+                $softwareSource[$call] = 'verified';
             }
         }
     }
@@ -280,6 +311,7 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
             'users' => $users[$call] ?? null,
             'users_observed_at' => $usersObservedAt[$call] ?? null,
             'software' => $software[$call] ?? null,
+            'software_source' => $softwareSource[$call] ?? null,
             'version' => $version[$call] ?? null,
             'direct_check' => $probe,
             'links' => $links[$call] ?? [],
@@ -293,7 +325,7 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
                 'callsign' => $call, 'first_seen' => null, 'last_seen' => null,
                 'status' => $probe['status'] === 'unreachable' ? 'endpoint_unreachable' : 'not_seen',
                 'seen_by' => [], 'missing_from' => $healthy, 'users' => null, 'users_observed_at' => null,
-                'software' => null, 'version' => null, 'direct_check' => $probe['status'], 'links' => [],
+                'software' => null, 'software_source' => null, 'version' => null, 'direct_check' => $probe['status'], 'links' => [],
             ];
         }
     }

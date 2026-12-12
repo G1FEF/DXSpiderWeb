@@ -17,5 +17,9 @@ return [
     'direct_checks' => [
         // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300, 'collect_version' => true, 'collect_users' => true],
     ],
+    // Operator-confirmed software by exact callsign. Null ignores a bundled reference for that callsign.
+    'software_overrides' => [
+        // 'OTHER-NODE-CALL' => 'GOCL',
+    ],
     'retention_days' => 30,
 ];

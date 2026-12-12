@@ -3,7 +3,8 @@
 declare(strict_types=1);
 
 const DX_SOFTWARE_NAMES = ['DXSP' => 'DXSpider', 'CLX' => 'CLX', 'DXNT' => 'DXNet',
-    'AR-C' => 'AR-Cluster', 'AK1A' => 'AK1A', 'CCCL' => 'CC Cluster'];
+    'AR-C' => 'AR-Cluster', 'AK1A' => 'AK1A', 'CCCL' => 'CC Cluster',
+    'GOCL' => 'GoCluster', 'PYCL' => 'pyCluster'];
 const DX_CALL_PATTERN = '[A-Z0-9]{2,10}(?:-[0-9]{1,2})?';
 
 function dxCallsign(string $value): bool
@@ -295,7 +296,7 @@ function parseDxNodeSoftware(string $response): array
 {
     $nodes = [];
     foreach (explode("\n", $response) as $line) {
-        if (preg_match('/^(' . DX_CALL_PATTERN . ')\s+(Spider|Clx|DXNet|ARClus|CCClus|AK1A)(?:\s+(\d[0-9.\-]*)(?:\s+build:\s*(\d+))?)?\s*$/i', $line, $match)
+        if (preg_match('/^(' . DX_CALL_PATTERN . ')\s+(Spider|Clx|DXNet|ARClus|CCClus|AK1A|GoCluster|pyCluster)(?:\s+(\d[0-9.\-]*)(?:\s+build:\s*(\d+))?)?\s*$/i', $line, $match)
             && dxCallsign(strtoupper($match[1]))) {
             $code = match (strtolower($match[2])) {
                 'spider' => 'DXSP',
@@ -303,6 +304,8 @@ function parseDxNodeSoftware(string $response): array
                 'ccclus' => 'CCCL',
                 'clx' => 'CLX',
                 'dxnet' => 'DXNT',
+                'gocluster' => 'GOCL',
+                'pycluster' => 'PYCL',
                 default => 'AK1A',
             };
             $reported = reportedDxSoftware($code, ($match[3] ?? '') ?: null, $match[4] ?? null);

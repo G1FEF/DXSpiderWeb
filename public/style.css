@@ -222,7 +222,7 @@ code { direction: ltr; unicode-bidi: isolate; }
   background: var(--white);
 }
 .software-layout canvas {
-  width: min(100%, 22rem);
+  width: min(100%, 30rem);
   height: auto;
   margin-inline: auto;
 }
@@ -252,6 +252,8 @@ code { direction: ltr; unicode-bidi: isolate; }
 .software-swatch[data-color="3"] { background: #75529e; }
 .software-swatch[data-color="4"] { background: #087982; }
 .software-swatch[data-color="5"] { background: #91650f; }
+.software-swatch[data-color="6"] { background: #a33364; }
+.software-swatch[data-color="7"] { background: #48561a; }
 .footer-links { gap: .5rem 1rem; }
 footer .language-picker ul { inset-block-end: 100%; margin: 0 0 .35rem; }
 footer .language-picker summary::after { transform: rotate(225deg) translate(-.1rem, -.05rem); }
