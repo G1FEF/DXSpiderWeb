@@ -1,0 +1,50 @@
+Mojo · {release} compilação {build}
+Software de cluster DX para radioamadorismo
+DXSpider é um software de código aberto para clusters DX de radioamadorismo. Conecte-se a um nó para receber spots DX ao vivo ou encontre o Mojo, guias de instalação no Linux e instruções de atualização.
+Ir para o conteúdo
+Principal
+Versão
+Operadores
+Administradores
+Suporte
+Software de cluster DX para radioamadorismo
+DXSpider é um software de código aberto que interliga nós de radioamadores para compartilhar spots DX em tempo real. Um spot informa o indicativo da estação ouvida e sua frequência para que você possa sintonizá-la. Conecte-se a um cluster existente ou opere seu próprio nó.
+Baixar DXSpider
+Conectar-se a um nó
+Console do DXSpider
+Exemplo da compilação 940
+seu indicativo
+Destaques da compilação 940
+Mojo é o ramo recomendado para novas instalações. Este resumo da compilação 940 cobre o DXWeb, o DXWeb Admin e mudanças no gerenciamento de sessões, na recuperação da base de usuários e nas listas de filtragem de spots.
+DXWeb e DXWeb Admin
+O DXWeb é um cliente web para operadores. O DXWeb Admin oferece aos administradores uma interface separada para monitorar nós vizinhos, consultar métricas e gerenciar cadastros. Cada aplicativo é configurado separadamente.
+Guia de instalação do DXWeb
+Recuperação do banco de dados e das listas
+O Mojo pode recriar um banco de usuários SQLite ausente a partir da exportação semanal. Na inicialização, ele também pode reparar listas de filtragem danificadas, manter os registros recuperáveis e guardar cópias dos originais.
+Histórico de alterações da compilação 940
+Sessões duplicadas
+A compilação 940 restringe a retomada de sessões ao console local e ao DXWeb Admin. Os administradores podem registrar rejeições de logins duplicados pela categoria de depuração <code>duplogin</code>.
+Commit Git da compilação 940
+Execute <code>show/version</code> no nó para ver a compilação instalada.
+Primeiros passos
+Conectar-se a um cluster DX
+Use um cliente Telnet ou informe o servidor e a porta abaixo nas configurações de cluster DX do seu programa de log. Experimente o nó de G1FEF e informe seu indicativo quando solicitado. Consulte o administrador do nó sobre o cadastro antes de publicar spots.
+Após se conectar, execute <code>show/dx on 20m</code> para ver spots recentes na faixa de 20 metros. Use filtros de spots para escolher o que aparece no fluxo ao vivo.
+Como se conectar a um nó DXSpider
+Manual do usuário do DXSpider
+Guia de filtragem de spots DX
+Comandos de usuário do DXSpider
+Operar um nó DXSpider
+Instale o DXSpider Mojo no Linux a partir do Git e use o guia de configuração para preparar seu nó. Se você usa a versão 1.55, faça uma cópia de segurança antes de atualizar. Administradores também podem conectar um fluxo opcional da Reverse Beacon Network (RBN) para receber spots automáticos.
+Baixar DXSpider Mojo do GitHub
+espelho de EA3CV
+Manual de instalação do DXSpider
+Atualizar do DXSpider v1.55 para o Mojo
+Configuração e conexão à RBN
+Documentação e suporte do DXSpider
+A wiki do DXSpider reúne referências de comandos, configuração de nós e guias para resolver problemas. Operadores e administradores podem usar a lista de discussão para tirar dúvidas sobre instalação, atualização e operação de nós.
+Wiki do DXSpider
+Lista de discussão de suporte do DXSpider
+Dirk Koopman, G1TLH, criou o DXSpider em 1998.
+Licença Artistic 2.0
+Software de código aberto para clusters DX de radioamadorismo.

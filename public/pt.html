@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DXSpider | Software de cluster DX para radioamadorismo</title>
+<meta name="description" content="DXSpider é um software de código aberto para clusters DX de radioamadorismo. Conecte-se a um nó para receber spots DX ao vivo ou encontre o Mojo, guias de instalação no Linux e instruções de atualização.">
+<link rel="canonical" href="https://www.dxspider.net/pt.html">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/zh-hans.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/hi.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/es.html">
+<link rel="alternate" hreflang="ar" href="https://www.dxspider.net/ar.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/fr.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/bn.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/pt.html">
+<link rel="alternate" hreflang="id" href="https://www.dxspider.net/id.html">
+<link rel="alternate" hreflang="ur" href="https://www.dxspider.net/ur.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/">
+<meta name="theme-color" content="#111d19">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DXSpider">
+<meta property="og:title" content="DXSpider | Software de cluster DX para radioamadorismo">
+<meta property="og:description" content="DXSpider é um software de código aberto para clusters DX de radioamadorismo. Conecte-se a um nó para receber spots DX ao vivo ou encontre o Mojo, guias de instalação no Linux e instruções de atualização.">
+<meta property="og:url" content="https://www.dxspider.net/pt.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.dxspider.net/#website",
+      "url": "https://www.dxspider.net/",
+      "name": "DXSpider",
+      "about": {
+        "@id": "https://www.dxspider.net/#software"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://www.dxspider.net/#software",
+      "url": "https://www.dxspider.net/",
+      "name": "DXSpider",
+      "description": "Software de código aberto para clusters DX de radioamadorismo.",
+      "codeRepository": "https://github.com/EA3CV/dxspider",
+      "programmingLanguage": "Perl",
+      "license": "https://github.com/EA3CV/dxspider/blob/83bb14958536748a81ba22bb205536ab761250d1/LICENSE",
+      "author": {
+        "@type": "Person",
+        "name": "Dirk Koopman",
+        "alternateName": "G1TLH"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Principal">
+      <a href="#release">Versão</a>
+      <a href="#operators">Operadores</a>
+      <a href="#sysops">Administradores</a>
+      <a href="#support">Suporte</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Idioma: </span><img src="flags/br.png" alt="" width="20" height="14"> <span lang="pt" dir="auto">Português</span></summary>
+        <ul>
+          <li><a href="./" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="ar.html" data-language-page hreflang="ar" lang="ar"><img src="flags/sa.png" alt="" width="20" height="14"> <bdi>العربية</bdi></a></li>
+          <li><a href="fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="pt.html" data-language-page hreflang="pt" lang="pt" aria-current="page"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="id.html" data-language-page hreflang="id" lang="id"><img src="flags/id.png" alt="" width="20" height="14"> <bdi>Bahasa Indonesia</bdi></a></li>
+          <li><a href="ur.html" data-language-page hreflang="ur" lang="ur"><img src="flags/pk.png" alt="" width="20" height="14"> <bdi>اردو</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="wrap hero-layout">
+      <div>
+        <p class="version" id="mojo-version">Mojo · <bdi id="mojo-release">v1.57</bdi> compilação <bdi id="mojo-build">940</bdi></p>
+        <h1 id="headline">DXSpider <span>Software de cluster DX para radioamadorismo</span></h1>
+        <p class="lede">DXSpider é um software de código aberto que interliga nós de radioamadores para compartilhar spots DX em tempo real. Um spot informa o indicativo da estação ouvida e sua frequência para que você possa sintonizá-la. Conecte-se a um cluster existente ou opere seu próprio nó.</p>
+        <div class="actions">
+          <a class="button primary" href="#sysops">Baixar DXSpider <span aria-hidden="true">&nbsp;↘</span></a>
+          <a class="button" href="#operators">Conectar-se a um nó</a>
+        </div>
+      </div>
+      <figure class="terminal">
+        <figcaption><span>Console do DXSpider</span><span>Exemplo da compilação 940</span></figcaption>
+        <pre dir="ltr"><code><span class="prompt">$</span> telnet dxc.hamserve.uk 7300
+login: &lt;seu indicativo&gt;
+
+<span class="prompt">dxspider &gt;</span> show/version
+<strong>DXSpider v1.57 (build 940)</strong>
+
+<span class="prompt">dxspider &gt;</span> show/dx 3
+28450.0  PY2ABC  SSB         1204Z
+21074.0  JA1ABC  FT8         1203Z
+14025.0  ZL1ABC  CW          1202Z</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section id="release" class="section" aria-labelledby="release-heading">
+    <div class="wrap">
+      <h2 id="release-heading">Destaques da compilação 940</h2>
+      <p class="section-intro">Mojo é o ramo recomendado para novas instalações. Este resumo da compilação 940 cobre o DXWeb, o DXWeb Admin e mudanças no gerenciamento de sessões, na recuperação da base de usuários e nas listas de filtragem de spots.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>DXWeb e DXWeb Admin</h3>
+          <p>O DXWeb é um cliente web para operadores. O DXWeb Admin oferece aos administradores uma interface separada para monitorar nós vizinhos, consultar métricas e gerenciar cadastros. Cada aplicativo é configurado separadamente.</p>
+          <a class="text-link" href="https://github.com/EA3CV/dxspider/blob/83bb14958536748a81ba22bb205536ab761250d1/INSTALL_DXWEB.en" target="_blank" rel="noopener">Guia de instalação do DXWeb <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card">
+          <h3>Recuperação do banco de dados e das listas</h3>
+          <p>O Mojo pode recriar um banco de usuários SQLite ausente a partir da exportação semanal. Na inicialização, ele também pode reparar listas de filtragem danificadas, manter os registros recuperáveis e guardar cópias dos originais.</p>
+          <a class="text-link" href="https://github.com/EA3CV/dxspider/blob/83bb14958536748a81ba22bb205536ab761250d1/Changes" target="_blank" rel="noopener">Histórico de alterações da compilação 940 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="card">
+          <h3>Sessões duplicadas</h3>
+          <p>A compilação 940 restringe a retomada de sessões ao console local e ao DXWeb Admin. Os administradores podem registrar rejeições de logins duplicados pela categoria de depuração <code>duplogin</code>.</p>
+          <a class="text-link" href="https://github.com/EA3CV/dxspider/commit/83bb14958536748a81ba22bb205536ab761250d1" target="_blank" rel="noopener">Commit Git da compilação 940 <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="release-meta">Execute <code>show/version</code> no nó para ver a compilação instalada.</p>
+    </div>
+  </section>
+
+  <section class="section guide-section" aria-label="Primeiros passos">
+    <div class="wrap guides">
+      <article class="guide" id="operators">
+        <h2>Conectar-se a um cluster DX</h2>
+        <p>Use um cliente Telnet ou informe o servidor e a porta abaixo nas configurações de cluster DX do seu programa de log. Experimente o nó de G1FEF e informe seu indicativo quando solicitado. Consulte o administrador do nó sobre o cadastro antes de publicar spots.</p>
+        <code class="guide-command">telnet dxc.hamserve.uk 7300</code>
+        <p>Após se conectar, execute <code>show/dx on 20m</code> para ver spots recentes na faixa de 20 metros. Use filtros de spots para escolher o que aparece no fluxo ao vivo.</p>
+        <ul>
+          <li><a href="https://wiki.dxspider.net/wiki/How_to_connect" target="_blank" rel="noopener">Como se conectar a um nó DXSpider</a></li>
+          <li><a href="https://wiki.dxspider.net/wiki/DXSpider_User_Manual" target="_blank" rel="noopener">Manual do usuário do DXSpider</a></li>
+          <li><a href="https://wiki.dxspider.net/wiki/DXSpider_Filtering_Manual" target="_blank" rel="noopener">Guia de filtragem de spots DX</a></li>
+          <li><a href="https://wiki.dxspider.net/wiki/DXSpider_User_Command_Reference" target="_blank" rel="noopener">Comandos de usuário do DXSpider</a></li>
+        </ul>
+      </article>
+      <article class="guide" id="sysops">
+        <h2>Operar um nó DXSpider</h2>
+        <p>Instale o DXSpider Mojo no Linux a partir do Git e use o guia de configuração para preparar seu nó. Se você usa a versão 1.55, faça uma cópia de segurança antes de atualizar. Administradores também podem conectar um fluxo opcional da Reverse Beacon Network (RBN) para receber spots automáticos.</p>
+        <ul>
+          <li><a href="https://github.com/EA3CV/dxspider/tree/mojo" target="_blank" rel="noopener">Baixar DXSpider Mojo do GitHub</a> (espelho de EA3CV)</li>
+          <li><a href="https://wiki.dxspider.net/wiki/DXSpider_Installation_Manual_(New)" target="_blank" rel="noopener">Manual de instalação do DXSpider</a></li>
+          <li><a href="https://github.com/EA3CV/dxspider/blob/mojo/Guide_DXS_EN" lang="en" hreflang="en" target="_blank" rel="noopener">Mojo installation and upgrade guide (English)</a></li>
+          <li><a href="https://github.com/EA3CV/dxspider/blob/mojo/Guia_DXS_ES" lang="es" hreflang="es" target="_blank" rel="noopener">Guía de instalación y actualización de Mojo (español)</a></li>
+          <li><a href="https://wiki.dxspider.net/wiki/DXSpider_MOJO_Version_Update_Script" target="_blank" rel="noopener">Atualizar do DXSpider v1.55 para o Mojo</a></li>
+          <li><a href="https://wiki.dxspider.net/wiki/DXSpider_Configuration_Manual" target="_blank" rel="noopener">Configuração e conexão à RBN</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="support" class="section" aria-labelledby="support-heading">
+    <div class="wrap support">
+      <div>
+        <h2 id="support-heading">Documentação e suporte do DXSpider</h2>
+        <p class="section-intro">A wiki do DXSpider reúne referências de comandos, configuração de nós e guias para resolver problemas. Operadores e administradores podem usar a lista de discussão para tirar dúvidas sobre instalação, atualização e operação de nós.</p>
+      </div>
+      <div class="support-links">
+        <a class="text-link" href="https://wiki.dxspider.net/wiki/Main_Page" target="_blank" rel="noopener">Wiki do DXSpider <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://mailman.hamserve.uk/mailman3/lists/dxspider-support.dxcluster.org/" target="_blank" rel="noopener">Lista de discussão de suporte do DXSpider <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>Dirk Koopman, G1TLH, criou o DXSpider em 1998.</p>
+    <a href="https://github.com/EA3CV/dxspider/blob/83bb14958536748a81ba22bb205536ab761250d1/LICENSE" target="_blank" rel="noopener">Licença Artistic 2.0</a>
+  </div>
+</footer>
+</body>
+</html>

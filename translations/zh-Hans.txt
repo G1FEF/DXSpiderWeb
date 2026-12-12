@@ -1,0 +1,50 @@
+Mojo · {release} 构建 {build}
+业余无线电 DX 集群软件
+DXSpider 是开源的业余无线电 DX 集群软件。连接节点即可接收实时 DX 通报，也可下载 Mojo，查阅 Linux 安装和升级指南。
+跳至正文
+主导航
+版本
+操作员
+管理员
+支持
+业余无线电 DX 集群软件
+DXSpider 是开源软件，可连接业余无线电节点，实时共享 DX 通报。通报会列出收到的电台呼号和频率，方便你调谐收听。你可以连接现有集群，也可以运行自己的节点。
+下载 DXSpider
+连接节点
+DXSpider 控制台
+构建 940 示例
+你的呼号
+构建 940 的主要变化
+新安装建议使用 Mojo 分支。这里介绍构建 940 中的 DXWeb、DXWeb Admin，以及会话管理、用户数据库恢复和通报过滤列表的改动。
+DXWeb 和 DXWeb Admin
+DXWeb 是面向操作员的网页客户端。DXWeb Admin 为管理员提供独立界面，用于监控对等节点、查看指标和管理注册。两个应用分别配置。
+DXWeb 安装指南
+数据库和列表恢复
+如果 SQLite 用户数据库丢失，Mojo 可以用每周导出的数据重建数据库。启动时还可修复损坏的过滤列表，保留可恢复的条目并备份原文件。
+构建 940 的变更日志
+重复会话
+构建 940 仅允许通过本地控制台和 DXWeb Admin 接管会话。管理员可通过 <code>duplogin</code> 调试类别记录被拒绝的重复登录。
+构建 940 的 Git 提交
+在节点上运行 <code>show/version</code>，查看已安装的构建版本。
+入门
+连接 DX 集群
+使用 Telnet 客户端，或在日志软件的 DX 集群设置中填写下方的主机和端口。可以试用 G1FEF 的节点，并根据提示输入呼号。发布通报前，请向节点管理员确认注册要求。
+连接后，运行 <code>show/dx on 20m</code> 查看 20 米波段上近期的通报。你可以通过通报过滤器选择实时接收的内容。
+如何连接 DXSpider 节点
+DXSpider 用户手册
+DX 通报过滤指南
+DXSpider 用户命令
+运行 DXSpider 节点
+在 Linux 上从 Git 安装 DXSpider Mojo，并按配置指南设置节点。如果正在使用 v1.55，请在升级前备份现有安装。管理员还可按需接入反向信标网络（RBN），接收自动生成的通报。
+从 GitHub 下载 DXSpider Mojo
+EA3CV 镜像
+DXSpider 安装手册
+从 DXSpider v1.55 升级到 Mojo
+节点配置和 RBN 设置
+DXSpider 文档和支持
+DXSpider 维基提供命令参考、节点配置说明和故障排查指南。操作员和管理员可在支持邮件列表中咨询安装、升级和节点运行问题。
+DXSpider 维基
+DXSpider 支持邮件列表
+DXSpider 由 Dirk Koopman（G1TLH）于 1998 年创建。
+Artistic 2.0 许可证
+开源的业余无线电 DX 集群软件。
