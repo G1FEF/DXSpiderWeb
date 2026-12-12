@@ -69,3 +69,11 @@ Published statistics reflect the observers that responded during collection and 
 Your rights and contact
 These terms apply subject to your statutory rights and any liability that cannot lawfully be limited. Contact the website maintainer with questions about these terms.
 Software and version
+DX cluster software
+Explore the software used by nodes in the network snapshot. Nodes without a reported software type are grouped under Other.
+Software type
+Nodes
+Share
+Other
+Total
+The snapshot contains no nodes.

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{direction}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{software_chart}} | DXSpider</title>
+<meta name="description" content="{{software_lead}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="stylesheet" href="style.css">
+{{alternates}}
+<script src="language.js" defer></script>
+<script src="network-software.js" defer></script>
+<script type="application/json" id="software-text">{{messages}}</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{home_url}}"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="{{main}}"><a href="{{home_url}}">{{home}}</a><a href="{{activity_url}}">{{activity}}</a><a href="{{self}}" aria-current="page">{{software_chart}}</a></nav>
+{{language_menu}}
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">{{software_chart}}</h1>
+      <p class="lede">{{software_lead}}</p>
+      <p id="snapshot-status" class="activity-message" role="status">{{loading}}</p>
+      <noscript><p>{{javascript}}</p></noscript>
+    </div>
+  </section>
+  <section id="software-breakdown" class="section software-breakdown" aria-label="{{software_chart}}" hidden>
+    <div class="wrap software-layout">
+      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <table class="software-table">
+        <caption class="visually-hidden">{{software_chart}}</caption>
+        <thead>
+          <tr><th scope="col">{{software_type}}</th><th scope="col">{{software_nodes}}</th><th scope="col">{{software_share}}</th></tr>
+        </thead>
+        <tbody id="software-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">{{software_total}}</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+{{footer}}
+</footer>
+</body>
+</html>

@@ -61,6 +61,7 @@ partial overview observer_count observer_down never history_sample page results 
 unreachable unknown uptime rtt unavailable cookies cookie_heading cookie_body choices choice_body privacy
 privacy_info privacy_info_body privacy_network privacy_network_body rights rights_body terms terms_use
 terms_use_body terms_content terms_content_body terms_rights terms_rights_body software_version
+software_chart software_lead software_type software_nodes software_share software_other software_total software_empty
 """.split()
 
 dynamic_keys = """
@@ -77,7 +78,7 @@ policy_sections = {
 def page_file(kind, code):
     if kind == 'home':
         return languages[code][2]
-    stem = {'cookies': 'cookies', 'privacy': 'privacy', 'terms': 'terms-of-use'}.get(kind, 'network-activity')
+    stem = {'cookies': 'cookies', 'privacy': 'privacy', 'terms': 'terms-of-use', 'software': 'network-software'}.get(kind, 'network-activity')
     return stem + ('' if code == 'en' else '-' + code.lower()) + '.html'
 
 def alternate_links(kind):
@@ -107,11 +108,12 @@ def site_footer(code, kind, text):
         '  <div class="wrap footer-row">',
         '    <p>DXSpider</p>',
         f'    <nav class="footer-links" aria-label="{escape(text["main"])}">{" ".join(links)}</nav>',
-        language_menu(code, kind),
+        *([language_menu(code, kind)] if kind != 'software' else []),
         '  </div>',
     ])
 
 activity_template = (translations_dir / 'network-activity-base.html').read_text()
+software_template = (translations_dir / 'network-software-base.html').read_text()
 policy_template = (translations_dir / 'policy-base.html').read_text()
 
 def render_additional_page(kind, code, direction, text):
@@ -120,11 +122,17 @@ def render_additional_page(kind, code, direction, text):
         lang=code, direction=direction, canonical=base_url + page_file(kind, code),
         alternates=alternate_links(kind), home_url=page_file('home', code),
         self=page_file(kind, code), activity_url=page_file('activity', code),
+        software_url=page_file('software', code),
         footer=site_footer(code, kind, text),
     )
     if kind == 'activity':
         values['messages'] = json.dumps({key: text[key] for key in dynamic_keys}, ensure_ascii=False).replace('<', r'\u003c')
         template = activity_template
+    elif kind == 'software':
+        keys = ('captured', 'stale', 'partial', 'unavailable', 'software_other', 'software_empty')
+        values['messages'] = json.dumps({key: text[key] for key in keys}, ensure_ascii=False).replace('<', r'\u003c')
+        values['language_menu'] = language_menu(code, kind)
+        template = software_template
     else:
         sections = policy_sections[kind]
         values['title'] = values[kind]
@@ -149,7 +157,7 @@ for code, (_, _, file) in languages.items():
     records = (translations_dir / 'pages' / f'{code}.txt').read_text().strip().splitlines()
     assert len(records) == len(page_keys), (code, len(records), len(page_keys))
     page_text = dict(zip(page_keys, records))
-    for kind in ('activity', *policy_sections):
+    for kind in ('activity', 'software', *policy_sections):
         render_additional_page(kind, code, direction, page_text)
 
     page = source

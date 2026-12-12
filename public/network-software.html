@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DX cluster software | DXSpider</title>
+<meta name="description" content="Explore the software used by nodes in the network snapshot. Nodes without a reported software type are grouped under Other.">
+<link rel="canonical" href="https://www.dxspider.net/network-software.html">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/network-software.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/network-software-zh-hans.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/network-software-hi.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/network-software-es.html">
+<link rel="alternate" hreflang="ar" href="https://www.dxspider.net/network-software-ar.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/network-software-fr.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/network-software-bn.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/network-software-pt.html">
+<link rel="alternate" hreflang="id" href="https://www.dxspider.net/network-software-id.html">
+<link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-software-ur.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-software.html">
+<script src="language.js" defer></script>
+<script src="network-software.js" defer></script>
+<script type="application/json" id="software-text">{"captured": "Last successful capture: {date} UTC.", "stale": "Stale snapshot.", "partial": "Some observers did not respond.", "unavailable": "Network observations are temporarily unavailable.", "software_other": "Other", "software_empty": "The snapshot contains no nodes."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Main"><a href="./">Home</a><a href="network-activity.html">Network activity</a><a href="network-software.html" aria-current="page">DX cluster software</a></nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Language: </span><img src="flags/gb.png" alt="" width="20" height="14"> <span lang="en" dir="auto">English</span></summary>
+        <ul>
+          <li><a href="network-software.html" data-language-page hreflang="en" lang="en" aria-current="page"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-software-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-software-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-software-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-software-ar.html" data-language-page hreflang="ar" lang="ar"><img src="flags/sa.png" alt="" width="20" height="14"> <bdi>العربية</bdi></a></li>
+          <li><a href="network-software-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-software-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-software-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-software-id.html" data-language-page hreflang="id" lang="id"><img src="flags/id.png" alt="" width="20" height="14"> <bdi>Bahasa Indonesia</bdi></a></li>
+          <li><a href="network-software-ur.html" data-language-page hreflang="ur" lang="ur"><img src="flags/pk.png" alt="" width="20" height="14"> <bdi>اردو</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">DX cluster software</h1>
+      <p class="lede">Explore the software used by nodes in the network snapshot. Nodes without a reported software type are grouped under Other.</p>
+      <p id="snapshot-status" class="activity-message" role="status">Loading the latest snapshot…</p>
+      <noscript><p>Enable JavaScript to view the latest network snapshot.</p></noscript>
+    </div>
+  </section>
+  <section id="software-breakdown" class="section software-breakdown" aria-label="DX cluster software" hidden>
+    <div class="wrap software-layout">
+      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <table class="software-table">
+        <caption class="visually-hidden">DX cluster software</caption>
+        <thead>
+          <tr><th scope="col">Software type</th><th scope="col">Nodes</th><th scope="col">Share</th></tr>
+        </thead>
+        <tbody id="software-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="Main"><a href="cookies.html">Cookies</a> <a href="privacy.html">Privacy</a> <a href="terms-of-use.html">Terms of use</a></nav>
+  </div>
+</footer>
+</body>
+</html>

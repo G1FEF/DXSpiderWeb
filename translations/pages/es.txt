@@ -69,3 +69,11 @@ Las estadísticas reflejan los observadores que respondieron durante la recogida
 Tus derechos y contacto
 Estas condiciones respetan tus derechos legales y las responsabilidades que la ley no permite limitar. Contacta con la persona responsable del sitio si tienes dudas.
 Software y versión
+Software de clúster DX
+Consulta el software que usan los nodos de la captura de red. Los nodos que no indican su tipo de software se agrupan en «Otros».
+Tipo de software
+Nodos
+Porcentaje
+Otros
+Total
+La captura no contiene nodos.

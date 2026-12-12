@@ -69,3 +69,11 @@ Les statistiques reflètent les observateurs ayant répondu lors de la collecte 
 Vos droits et contact
 Ces conditions s’appliquent sous réserve de vos droits légaux et des responsabilités que la loi interdit de limiter. Contactez le responsable du site pour toute question.
 Logiciel et version
+Logiciels de cluster DX
+Découvrez les logiciels utilisés par les nœuds dans le relevé du réseau. Les nœuds dont le logiciel est inconnu sont regroupés sous « Autres ».
+Type de logiciel
+Nœuds
+Proportion
+Autres
+Total
+Le relevé ne contient aucun nœud.

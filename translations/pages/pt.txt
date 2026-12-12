@@ -69,3 +69,11 @@ As estatísticas refletem os observadores que responderam durante a coleta e pod
 Seus direitos e contato
 Estes termos respeitam seus direitos legais e as responsabilidades que a lei não permite limitar. Se tiver dúvidas, fale com o responsável pelo site.
 Software e versão
+Software de cluster DX
+Veja quais softwares os nós usam no registro da rede. Os nós sem um tipo de software informado são agrupados em “Outros”.
+Tipo de software
+Nós
+Percentual
+Outros
+Total
+O registro não contém nós.
