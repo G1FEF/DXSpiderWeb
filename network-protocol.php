@@ -204,6 +204,15 @@ function parseDxLinks(string $response): array
     return $links;
 }
 
+/** The first user count in show/cluster is local to the queried node. */
+function parseDxLocalUsers(string $response): ?int
+{
+    if (!preg_match('/^Nodes:\s*[0-9]+\s*\/\s*[0-9]+\s+Users\s+\[Loc\/Clr\]:\s*([0-9]+)\s*\/\s*[0-9]+\b/m', $response, $count)) {
+        return null;
+    }
+    return (int) $count[1];
+}
+
 function parseDxVersion(string $response): string
 {
     if (!preg_match('/^DXSpider v([0-9]+(?:\.[0-9]+)+) \(build ([0-9]+)\b/im', $response, $version)) {

@@ -33,6 +33,7 @@ function checkNetworkConfig(array $config): void
                 || !is_int($port) || $port < 1 || $port > 65535
                 || !is_bool($endpoint['collect_node_versions'] ?? false)
                 || !is_bool($endpoint['collect_version'] ?? false)
+                || !is_bool($endpoint['collect_users'] ?? false)
                 || !is_string($login) || !dxCallsign($login)) {
                 throw new RuntimeException("Invalid host, port or login for $call.");
             }
@@ -74,20 +75,29 @@ function pollObserver(string $call, array $endpoint, string $login): array
     }
 }
 
-function probeNode(string $call, array $endpoint, string $login): array
+function probeNode(string $call, array $endpoint, string $login, bool $needUsers): array
 {
     try {
         $session = new DxSpiderSession($call, $endpoint, $login);
         try {
-            return ['status' => 'reachable', 'version' => parseDxVersion($session->command('show/version'))];
+            $version = parseDxVersion($session->command('show/version'));
+            $users = null;
+            if ($needUsers) {
+                try {
+                    $users = parseDxLocalUsers($session->command('show/cluster'));
+                } catch (RuntimeException $problem) {
+                    fwrite(STDERR, "$call local user count: {$problem->getMessage()}\n");
+                }
+            }
+            return ['status' => 'reachable', 'version' => $version, 'users' => $users];
         } finally {
             $session->close();
         }
     } catch (DxEndpointUnreachable) {
-        return ['status' => 'unreachable', 'version' => null];
+        return ['status' => 'unreachable', 'version' => null, 'users' => null];
     } catch (RuntimeException $problem) {
         fwrite(STDERR, "$call direct check: {$problem->getMessage()}\n");
-        return ['status' => 'unknown', 'version' => null];
+        return ['status' => 'unknown', 'version' => null, 'users' => null];
     }
 }
 
@@ -157,9 +167,12 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
 
     $healthy = array_keys($observations);
     foreach ($config['direct_checks'] as $call => $endpoint) {
+        $needUsers = !isset($users[$call]);
         if (count($routes[$call] ?? []) < count($healthy)
-            || (($endpoint['collect_version'] ?? false) && !isset($version[$call]))) {
-            $direct[$call] = probeNode($call, $endpoint, $config['login']);
+            || (($endpoint['collect_version'] ?? false) && !isset($version[$call]))
+            || (($endpoint['collect_users'] ?? false) && $needUsers)) {
+            $direct[$call] = probeNode($call, $endpoint, $config['login'], $needUsers);
+            $users[$call] ??= $direct[$call]['users'];
             if ($direct[$call]['version'] !== null) {
                 $version[$call] = $direct[$call]['version'];
                 $software[$call] = 'DXSpider';

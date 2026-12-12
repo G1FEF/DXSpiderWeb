@@ -13,9 +13,9 @@ return [
         // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300, 'login' => 'YOUR-CALL-90', 'collect_node_versions' => true],
     ],
     // Optional direct DXSpider user endpoints, keyed by the node callsign.
-    // Probes run when an observer misses the route. Set collect_version to also check visible nodes with no reported version.
+    // Probes run when an observer misses the route. Enable collect_version or collect_users to fill gaps for visible nodes.
     'direct_checks' => [
-        // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300, 'collect_version' => true],
+        // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300, 'collect_version' => true, 'collect_users' => true],
     ],
     'retention_days' => 30,
 ];
