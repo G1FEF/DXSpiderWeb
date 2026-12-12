@@ -19,6 +19,7 @@
 <link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
 <script type="application/json" id="activity-text">{"visible": "দৃশ্যমান", "missing_route": "রুট অনুপস্থিত", "not_seen": "দেখা যায়নি", "endpoint_unreachable": "এন্ডপয়েন্টে পৌঁছানো যায়নি", "stale": "স্ন্যাপশট পুরোনো।", "captured": "সর্বশেষ সফল সংগ্রহ: {date} UTC।", "partial": "কিছু পর্যবেক্ষক সাড়া দেয়নি।", "overview": "কনফিগার করা {total} পর্যবেক্ষকের মধ্যে {responding} জনের রাউটিং টেবিলে {nodes}টি আলাদা নোড দেখা গেছে।", "observer_count": "{nodes}টি দৃশ্যমান নোড", "observer_down": "অনুপলব্ধ · সর্বশেষ সফল পরীক্ষা: {date}", "never": "এখনও হয়নি", "history_sample": "{date} UTC · {nodes}টি নোড · {responding}/{total} পর্যবেক্ষক", "page": "পৃষ্ঠা {page} / {total}", "results": "মোট {total}টির মধ্যে {start}–{end} নোড দেখানো হচ্ছে।", "no_results": "এই ফিল্টারে কোনো নোড পাওয়া যায়নি।", "unknown": "অজানা", "unavailable": "নেটওয়ার্ক পর্যবেক্ষণ সাময়িকভাবে অনুপলব্ধ।"}</script>
 </head>
@@ -74,6 +75,23 @@
           <p>প্রতিটি সারিতে সংশ্লিষ্ট UTC ঘণ্টার সর্বশেষ সফল স্ন্যাপশট রয়েছে।</p>
           <ol id="network-history"></ol>
         </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">নেটওয়ার্ক মানচিত্র</h2>
+        <p id="network-map-note" class="section-intro">রেখাগুলি কনফিগার করা পর্যবেক্ষক নোডের জানানো সরাসরি সংযোগ দেখায়। সরাসরি যুক্ত নোডগুলি দেখতে একটি নোড বেছে নিন।</p>
+        <div class="activity-filters">
+          <label for="network-map-node">একটি নোড বেছে নিন
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="সরাসরি সংযোগ"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>এই নোডের কোনো সরাসরি সংযোগের তথ্য পাওয়া যায়নি।</p>
       </div>
     </section>
     <section class="section guide-section" aria-labelledby="node-heading">

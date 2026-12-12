@@ -19,6 +19,7 @@
 <link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
 <script type="application/json" id="activity-text">{"visible": "نظر آ رہا ہے", "missing_route": "روٹ غائب", "not_seen": "نظر نہیں آیا", "endpoint_unreachable": "اینڈ پوائنٹ تک رسائی نہیں", "stale": "جائزہ پرانا ہے۔", "captured": "آخری کامیاب جائزہ: {date} UTC۔", "partial": "بعض مبصرین نے جواب نہیں دیا۔", "overview": "{total} مقررہ مبصرین میں سے {responding} کی روٹنگ جدولوں میں {nodes} الگ نوڈ دکھائی دیے۔", "observer_count": "{nodes} نظر آنے والے نوڈز", "observer_down": "دستیاب نہیں · آخری کامیاب جانچ: {date}", "never": "ابھی تک کوئی نہیں", "history_sample": "{date} UTC · {nodes} نوڈز · {responding}/{total} مبصرین", "page": "صفحہ {page} از {total}", "results": "{total} میں سے {start}–{end} نوڈ دکھائے جا رہے ہیں۔", "no_results": "ان فلٹرز کے مطابق کوئی نوڈ نہیں ملا۔", "unknown": "نامعلوم", "unavailable": "نیٹ ورک کے مشاہدات عارضی طور پر دستیاب نہیں۔"}</script>
 </head>
@@ -74,6 +75,23 @@
           <p>ہر قطار اس UTC گھنٹے کا تازہ ترین کامیاب جائزہ دکھاتی ہے۔</p>
           <ol id="network-history"></ol>
         </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">نیٹ ورک کا نقشہ</h2>
+        <p id="network-map-note" class="section-intro">لکیریں مقرر کردہ مبصر نوڈز کی بتائی ہوئی براہ راست کڑیوں کو دکھاتی ہیں۔ براہ راست جڑے نوڈز دیکھنے کے لیے ایک نوڈ منتخب کریں۔</p>
+        <div class="activity-filters">
+          <label for="network-map-node">نوڈ منتخب کریں
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="براہ راست کڑیاں"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>اس نوڈ کے لیے کوئی براہ راست کڑی رپورٹ نہیں ہوئی۔</p>
       </div>
     </section>
     <section class="section guide-section" aria-labelledby="node-heading">

@@ -83,3 +83,8 @@ Commentaire
 Aucun spot disponible pour le moment.
 Le flux est temporairement indisponible. La dernière mise à jour disponible est affichée.
 Les spots DX en direct sont temporairement indisponibles.
+Carte du réseau
+Les lignes représentent les liaisons directes signalées par les observateurs configurés. Sélectionnez un nœud pour voir ses voisins directs.
+Choisir un nœud
+Liaisons directes
+Aucune liaison directe n’a été signalée pour ce nœud.

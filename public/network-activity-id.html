@@ -19,6 +19,7 @@
 <link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
 <script type="application/json" id="activity-text">{"visible": "Terlihat", "missing_route": "Rute hilang", "not_seen": "Tidak terlihat", "endpoint_unreachable": "Titik akhir tidak terjangkau", "stale": "Cuplikan sudah usang.", "captured": "Cuplikan terakhir yang berhasil: {date} UTC.", "partial": "Beberapa pengamat tidak merespons.", "overview": "{nodes} simpul unik terlihat di tabel perutean oleh {responding} dari {total} pengamat terkonfigurasi.", "observer_count": "{nodes} simpul terlihat", "observer_down": "Tidak tersedia · pemeriksaan terakhir yang berhasil: {date}", "never": "Belum ada", "history_sample": "{date} UTC · {nodes} simpul · {responding}/{total} pengamat", "page": "Halaman {page} dari {total}", "results": "Menampilkan simpul {start}–{end} dari {total}.", "no_results": "Tidak ada simpul yang cocok dengan filter ini.", "unknown": "Tidak diketahui", "unavailable": "Pengamatan jaringan untuk sementara tidak tersedia."}</script>
 </head>
@@ -74,6 +75,23 @@
           <p>Setiap baris menampilkan cuplikan terakhir yang berhasil pada jam UTC tersebut.</p>
           <ol id="network-history"></ol>
         </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">Peta jaringan</h2>
+        <p id="network-map-note" class="section-intro">Garis menunjukkan tautan langsung yang dilaporkan oleh pengamat yang dikonfigurasi. Pilih simpul untuk melihat simpul yang terhubung langsung dengannya.</p>
+        <div class="activity-filters">
+          <label for="network-map-node">Pilih simpul
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="Tautan langsung"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>Tidak ada tautan langsung yang dilaporkan untuk simpul ini.</p>
       </div>
     </section>
     <section class="section guide-section" aria-labelledby="node-heading">

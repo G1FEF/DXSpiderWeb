@@ -178,6 +178,7 @@ function renderSnapshot(snapshot) {
 
   nodes = snapshot.nodes;
   renderRows();
+  renderNetworkMap(snapshot);
   document.querySelector('#network-data').hidden = false;
 }
 

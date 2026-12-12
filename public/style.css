@@ -187,6 +187,51 @@ code { direction: ltr; unicode-bidi: isolate; }
   color: var(--ink);
   font: inherit;
 }
+.network-map {
+  --network-map-link: #6b8877;
+  position: relative;
+  padding-block: 1.25rem;
+  padding-inline: 1.7rem 1rem;
+  border-radius: .55rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+}
+.network-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.network-map-focus,
+.network-map-peers button {
+  position: relative;
+  border: 1px solid var(--green);
+  border-radius: .35rem;
+  padding: .5rem;
+  font: 700 .8rem/1.4 var(--mono);
+  text-align: center;
+  white-space: nowrap;
+}
+.network-map-focus {
+  width: max-content;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  background: var(--green);
+  color: var(--white);
+}
+.network-map-peers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.3rem), 1fr));
+  gap: 1.15rem .7rem;
+  margin: 1.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.network-map-peers button {
+  width: 100%;
+  min-height: 2.5rem;
+  background: var(--white);
+  color: var(--green);
+  cursor: pointer;
+}
+.network-map-peers button:hover { background: #e4efde; }
 .activity-table { margin-block: .65rem; border: 1px solid var(--line); background: var(--white); }
 .activity-table table { border-collapse: separate; border-spacing: 0; width: 100%; }
 .activity-table :is(th, td) {

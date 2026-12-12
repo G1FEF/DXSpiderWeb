@@ -19,6 +19,7 @@
 <link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
 <script type="application/json" id="activity-text">{"visible": "可见", "missing_route": "路由缺失", "not_seen": "未观测到", "endpoint_unreachable": "端点无法连接", "stale": "快照已过期。", "captured": "最近一次成功采集：{date} UTC。", "partial": "部分观测节点未响应。", "overview": "在 {total} 个已配置观测节点中，{responding} 个有响应，其路由表共报告 {nodes} 个不同节点。", "observer_count": "{nodes} 个可见节点", "observer_down": "不可用 · 最近一次成功轮询：{date}", "never": "暂无", "history_sample": "{date} UTC · {nodes} 个节点 · {responding}/{total} 个观测节点", "page": "第 {page} 页，共 {total} 页", "results": "显示第 {start}–{end} 个节点，共 {total} 个。", "no_results": "没有节点符合这些筛选条件。", "unknown": "未知", "unavailable": "暂时无法获取网络观测数据。"}</script>
 </head>
@@ -74,6 +75,23 @@
           <p>每行显示该 UTC 小时内最后一次成功采集的快照。</p>
           <ol id="network-history"></ol>
         </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">网络拓扑图</h2>
+        <p id="network-map-note" class="section-intro">连线表示已配置的观测节点报告的直连链路。请选择一个节点，查看与它直连的节点。</p>
+        <div class="activity-filters">
+          <label for="network-map-node">选择节点
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="直连链路"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>未收到此节点的直连链路报告。</p>
       </div>
     </section>
     <section class="section guide-section" aria-labelledby="node-heading">

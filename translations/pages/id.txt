@@ -83,3 +83,8 @@ Komentar
 Belum ada spot.
 Umpan sementara tidak tersedia. Pembaruan terakhir yang berhasil tetap ditampilkan.
 Spot DX langsung sementara tidak tersedia.
+Peta jaringan
+Garis menunjukkan tautan langsung yang dilaporkan oleh pengamat yang dikonfigurasi. Pilih simpul untuk melihat simpul yang terhubung langsung dengannya.
+Pilih simpul
+Tautan langsung
+Tidak ada tautan langsung yang dilaporkan untuk simpul ini.

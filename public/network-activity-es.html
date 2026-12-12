@@ -19,6 +19,7 @@
 <link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
 <script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Ruta ausente", "not_seen": "No visto", "endpoint_unreachable": "Punto inaccesible", "stale": "Captura desactualizada.", "captured": "Última captura correcta: {date} UTC.", "partial": "Algunos observadores no respondieron.", "overview": "{nodes} nodos distintos en las tablas de rutas de {responding} de {total} observadores configurados.", "observer_count": "{nodes} nodos visibles", "observer_down": "No disponible · última consulta correcta: {date}", "never": "Aún ninguna", "history_sample": "{date} UTC · {nodes} nodos · {responding}/{total} observadores", "page": "Página {page} de {total}", "results": "Nodos {start}–{end} de {total}.", "no_results": "Ningún nodo coincide con estos filtros.", "unknown": "Desconocido", "unavailable": "Las observaciones de la red no están disponibles temporalmente."}</script>
 </head>
@@ -74,6 +75,23 @@
           <p>Cada fila muestra la última captura correcta de esa hora UTC.</p>
           <ol id="network-history"></ol>
         </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">Mapa de la red</h2>
+        <p id="network-map-note" class="section-intro">Las líneas muestran los enlaces directos que notifican los observadores configurados. Selecciona un nodo para ver con qué nodos tiene enlaces directos.</p>
+        <div class="activity-filters">
+          <label for="network-map-node">Seleccionar un nodo
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="Enlaces directos"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>No se ha notificado ningún enlace directo para este nodo.</p>
       </div>
     </section>
     <section class="section guide-section" aria-labelledby="node-heading">

@@ -50,7 +50,7 @@ From the same vhost directory, preview and review the staged changes:
 php DXSpiderWeb/deploy-dxspider.php --dry-run
 ```
 
-For an existing checkout, run `git -C DXSpiderWeb pull --ff-only` once to pick up the vhost-relative commands. The deployment script then fetches updates itself. If the checkout has local changes to tracked files, the script lists them and stages the fetched upstream commit while preserving your local changes. A clean checkout is fast-forwarded before staging. The script runs the updater on all ten staged pages and shows a diff and an rsync preview.
+For an existing checkout, run `git -C DXSpiderWeb pull --ff-only` once to pick up the latest deployment script. The deployment script then fetches updates itself. If the checkout has local changes to tracked files, the script lists them and stages the fetched upstream commit while preserving your local changes. A clean checkout is fast-forwarded before staging. The script runs the updater from the staged commit on all ten homepages and shows a diff and an rsync preview.
 
 To publish, run without `--dry-run` from an interactive terminal:
 

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 {{alternates}}
 <script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
 <script type="application/json" id="activity-text">{{messages}}</script>
 </head>
@@ -35,6 +36,23 @@
           <p>{{history_note}}</p>
           <ol id="network-history"></ol>
         </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">{{map_title}}</h2>
+        <p id="network-map-note" class="section-intro">{{map_note}}</p>
+        <div class="activity-filters">
+          <label for="network-map-node">{{map_focus}}
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="{{map_links}}"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>{{map_empty}}</p>
       </div>
     </section>
     <section class="section guide-section" aria-labelledby="node-heading">

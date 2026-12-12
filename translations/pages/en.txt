@@ -83,3 +83,8 @@ Comment
 No spots are available yet.
 The feed is temporarily unavailable. Showing the last successful update.
 Live spots are temporarily unavailable.
+Network map
+Lines show direct links reported by the configured observers. Select a node to see its reported peers.
+Choose a node
+Direct links
+No direct links were reported for this node.

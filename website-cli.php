@@ -7,6 +7,14 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 
+function requireUpdaterRuntime(): void
+{
+    if (PHP_VERSION_ID < 80400 || !class_exists(Dom\HTMLDocument::class)
+        || !extension_loaded('curl') || !function_exists('proc_open')) {
+        throw new RuntimeException('PHP 8.4 CLI with DOM, cURL and proc_open is required.');
+    }
+}
+
 function git(string ...$arguments): string
 {
     $command = [

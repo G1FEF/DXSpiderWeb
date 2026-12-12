@@ -19,6 +19,7 @@
 <link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
 <script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Route manquante", "not_seen": "Non observé", "endpoint_unreachable": "Point d’accès inaccessible", "stale": "Relevé ancien.", "captured": "Dernier relevé réussi : {date} UTC.", "partial": "Certains observateurs n’ont pas répondu.", "overview": "{nodes} nœuds distincts dans les tables de routage de {responding} observateurs sur {total} configurés.", "observer_count": "{nodes} nœuds visibles", "observer_down": "Indisponible · dernière interrogation réussie : {date}", "never": "Aucune pour le moment", "history_sample": "{date} UTC · {nodes} nœuds · {responding}/{total} observateurs", "page": "Page {page} sur {total}", "results": "Nœuds {start} à {end} sur {total}.", "no_results": "Aucun nœud ne correspond à ces filtres.", "unknown": "Inconnu", "unavailable": "Les observations du réseau sont temporairement indisponibles."}</script>
 </head>
@@ -74,6 +75,23 @@
           <p>Chaque ligne présente le dernier relevé réussi de cette heure UTC.</p>
           <ol id="network-history"></ol>
         </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">Carte du réseau</h2>
+        <p id="network-map-note" class="section-intro">Les lignes représentent les liaisons directes signalées par les observateurs configurés. Sélectionnez un nœud pour voir ses voisins directs.</p>
+        <div class="activity-filters">
+          <label for="network-map-node">Choisir un nœud
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="Liaisons directes"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>Aucune liaison directe n’a été signalée pour ce nœud.</p>
       </div>
     </section>
     <section class="section guide-section" aria-labelledby="node-heading">

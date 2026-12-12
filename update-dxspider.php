@@ -266,14 +266,6 @@ function updateHomepages(string $page, string $state, bool $dryRun): int
     return $issues === [] ? 0 : 1;
 }
 
-function requireUpdaterRuntime(): void
-{
-    if (PHP_VERSION_ID < 80400 || !class_exists(Dom\HTMLDocument::class)
-        || !extension_loaded('curl') || !function_exists('proc_open')) {
-        throw new RuntimeException('PHP 8.4 CLI with DOM, cURL and proc_open is required.');
-    }
-}
-
 function runUpdater(array $args): int
 {
     requireUpdaterRuntime();

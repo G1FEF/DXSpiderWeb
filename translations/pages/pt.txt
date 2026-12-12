@@ -83,3 +83,8 @@ Comentário
 Ainda não há spots disponíveis.
 O feed está temporariamente indisponível. A última atualização disponível está sendo exibida.
 Os spots DX ao vivo estão temporariamente indisponíveis.
+Mapa da rede
+As linhas mostram os enlaces diretos informados pelos observadores configurados. Selecione um nó para ver os nós ligados diretamente a ele.
+Selecionar um nó
+Enlaces diretos
+Nenhum enlace direto foi informado para este nó.

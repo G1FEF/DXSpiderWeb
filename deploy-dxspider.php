@@ -7,9 +7,9 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 
-require_once __DIR__ . '/update-dxspider.php';
+require_once __DIR__ . '/website-cli.php';
 
-function deploymentCommand(array $command, array $allowedStatuses = [0]): void
+function deploymentCommand(array $command, array $allowedStatuses = [0]): int
 {
     $process = proc_open(
         $command,
@@ -25,6 +25,7 @@ function deploymentCommand(array $command, array $allowedStatuses = [0]): void
     if (!in_array($status, $allowedStatuses, true)) {
         throw new RuntimeException("{$command[0]} exited with status $status.");
     }
+    return $status;
 }
 
 function removeDeploymentStage(string $stage): void
@@ -93,13 +94,29 @@ function deployWebsite(array $args): int
             throw new RuntimeException('Could not create the staging directory.');
         }
         $stage = $path;
-        $archive = $stage . '/public.tar';
-        deploymentCommand(['git', '-C', $checkout, 'archive', '--format=tar', '-o', $archive, $revision, 'public/']);
+        $archive = $stage . '/website.tar';
+        deploymentCommand([
+            'git', '-C', $checkout, 'archive', '--format=tar', '-o', $archive, $revision,
+            'public/', 'update-dxspider.php', 'website-cli.php',
+        ]);
         deploymentCommand(['tar', '-xf', $archive, '-C', $stage]);
 
         $public = $stage . '/public';
         echo "Checking staged website from Git commit $commit.\n";
-        if (updateHomepages($public . '/index.html', $state, false) !== 0) {
+        // Load the updater from the staged revision in a fresh process. This process owns the lock.
+        $check = <<<'PHP'
+            try {
+                require $argv[1];
+                requireUpdaterRuntime();
+                exit(updateHomepages($argv[2], $argv[3], false));
+            } catch (Throwable $error) {
+                fwrite(STDERR, 'DXSpider updater: ' . $error->getMessage() . "\n");
+                exit(1);
+            }
+            PHP;
+        if (deploymentCommand([
+            PHP_BINARY, '-r', $check, $stage . '/update-dxspider.php', $public . '/index.html', $state,
+        ], [0, 1]) !== 0) {
             throw new RuntimeException('The staged updater reported errors. Resolve them before publishing.');
         }
 

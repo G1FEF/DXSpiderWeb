@@ -83,3 +83,8 @@ Comentario
 Aún no hay avisos disponibles.
 El servicio está temporalmente inactivo. Se muestra la última actualización disponible.
 Los avisos DX en directo no están disponibles temporalmente.
+Mapa de la red
+Las líneas muestran los enlaces directos que notifican los observadores configurados. Selecciona un nodo para ver con qué nodos tiene enlaces directos.
+Seleccionar un nodo
+Enlaces directos
+No se ha notificado ningún enlace directo para este nodo.

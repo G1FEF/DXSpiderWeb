@@ -64,6 +64,7 @@ terms_use_body terms_content terms_content_body terms_rights terms_rights_body s
 software_chart software_lead software_type software_nodes software_share software_other software_total software_empty
 spots_title spots_lead spots_count spots_dx spots_frequency spots_time spots_spotter spots_comment spots_from
 spots_empty spots_stale spots_unavailable
+map_title map_note map_focus map_links map_empty
 """.split()
 
 dynamic_keys = """

@@ -19,6 +19,7 @@
 <link rel="alternate" hreflang="ur" href="https://www.dxspider.net/network-activity-ur.html">
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
 <script src="network-activity.js" defer></script>
 <script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Missing route", "not_seen": "Not seen", "endpoint_unreachable": "Endpoint unreachable", "stale": "Stale snapshot.", "captured": "Last successful capture: {date} UTC.", "partial": "Some observers did not respond.", "overview": "{nodes} distinct nodes seen in routing tables by {responding} of {total} configured observers.", "observer_count": "{nodes} visible nodes", "observer_down": "Unavailable · last successful poll: {date}", "never": "None yet", "history_sample": "{date} UTC · {nodes} nodes · {responding}/{total} observers", "page": "Page {page} of {total}", "results": "Showing nodes {start}–{end} of {total}.", "no_results": "No nodes match these filters.", "unknown": "Unknown", "unavailable": "Network observations are temporarily unavailable."}</script>
 </head>
@@ -74,6 +75,23 @@
           <p>Each row shows the most recent successful snapshot for that UTC hour.</p>
           <ol id="network-history"></ol>
         </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">Network map</h2>
+        <p id="network-map-note" class="section-intro">Lines show direct links reported by the configured observers. Select a node to see its reported peers.</p>
+        <div class="activity-filters">
+          <label for="network-map-node">Choose a node
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="Direct links"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>No direct links were reported for this node.</p>
       </div>
     </section>
     <section class="section guide-section" aria-labelledby="node-heading">
