@@ -90,7 +90,7 @@ Enlaces diretos
 Nenhum enlace direto foi informado para este nó.
 Seja um observador DXSpider
 Ajude a ampliar a cobertura do DX Cluster oferecendo um acesso somente leitura e instalando o comando show/webnodes.
-Você administra um nó DXSpider? Ofereça um acesso exclusivo somente leitura para nosso coletor comparar rotas na rede DX Cluster e melhorar o mapa de atividade. Normalmente consultamos os observadores a cada cinco minutos.
+Você administra um nó DXSpider? Ofereça um acesso exclusivo somente leitura para nosso coletor comparar rotas na rede DX Cluster e melhorar o mapa de atividade. Normalmente consultamos os observadores a cada 15 minutos, mas podemos ajustar o intervalo conforme sua preferência.
 Configurar um acesso somente leitura
 Combine conosco um indicativo e um SSID exclusivos. Use uma nova conta de usuário comum. No console local do sysop, confirme que o registro já é exigido para publicar (reqreg vale 1) e crie a conta. Substitua G1FEF-89 nos exemplos pelo indicativo combinado.
 Mantenha a conta sem registro, sem privilégios de sysop e sem senha. Se o seu nó exigir senha ou se for necessário restringir o acesso ao nosso IP de origem, fale conosco primeiro.

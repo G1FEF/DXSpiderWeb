@@ -90,7 +90,7 @@ Tautan langsung
 Tidak ada tautan langsung yang dilaporkan untuk simpul ini.
 Jadilah pengamat DXSpider
 Bantu memperluas cakupan DX Cluster dengan menyediakan login baca saja dan memasang perintah show/webnodes.
-Apakah Anda mengelola simpul DXSpider? Login baca saja khusus membantu pengumpul kami membandingkan rute DX Cluster dan memperbaiki peta aktivitas. Kami biasanya memeriksa pengamat setiap lima menit.
+Apakah Anda mengelola simpul DXSpider? Login baca saja khusus membantu pengumpul kami membandingkan rute DX Cluster dan memperbaiki peta aktivitas. Kami biasanya memeriksa pengamat setiap 15 menit, tetapi intervalnya dapat disesuaikan dengan preferensi Anda.
 Siapkan login baca saja
 Sepakati tanda panggil dan SSID khusus dengan kami terlebih dahulu. Gunakan akun pengguna biasa yang baru. Di konsol sysop lokal, pastikan registrasi sudah diwajibkan untuk mengirim spot (reqreg bernilai 1), lalu buat akun. Ganti G1FEF-89 pada contoh dengan login yang disepakati.
 Biarkan akun tidak terdaftar, tanpa hak sysop dan tanpa kata sandi. Jika simpul Anda mewajibkan kata sandi atau akses harus dibatasi ke IP sumber kami, hubungi kami terlebih dahulu.

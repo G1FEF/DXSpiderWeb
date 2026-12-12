@@ -90,7 +90,7 @@ Direct links
 No direct links were reported for this node.
 Become a DXSpider observer
 Help improve DX Cluster coverage by offering a read-only observer login and installing the show/webnodes command.
-Do you run a DXSpider node? Help us compare routes across the DX Cluster network and improve the Network Activity map by providing a dedicated read-only login for our collector. We normally poll observers every five minutes.
+Do you run a DXSpider node? Help us compare routes across the DX Cluster network and improve the Network Activity map by providing a dedicated read-only login for our collector. We normally poll observers every 15 minutes but this can be adjusted to your preference.
 Set up a read-only login
 Agree a dedicated callsign and SSID with us first. Use a new ordinary user account. On the local DXSpider sysop console, check that registration is already required for posting (reqreg is 1), then create the account. Replace G1FEF-89 in the examples with the agreed login.
 Leave the account unregistered and without sysop privileges or a password. If your node requires passwords, or you need to restrict access to our source IP, contact us first so we can discuss your access policy.

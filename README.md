@@ -81,7 +81,7 @@ PATH=/usr/local/bin:/usr/bin:/bin
 
 If the vhost directory is itself the checkout, use `php update-dxspider.php` after the `cd` in the cron entry. If you use explicit paths, pass the same private state directory to the deployment script and the cron updater so they share a lock. A run with no changes or issues is quiet. The updater exits with status `1` for version or link-check issues and `2` for usage or fatal errors.
 
-## Collect network activity every five minutes
+## Collect network activity every 15 minutes
 
 The [Network Activity page](https://www.dxspider.net/network-activity.html) reads a public JSON snapshot. The collector uses PHP **8.4 CLI** with PDO SQLite and needs an outbound TCP connection to the configured DXSpider user ports. Deploy the website files first, then run these commands from the vhost directory, one level above the web root.
 
@@ -117,7 +117,7 @@ For peers that advertise a DXSpider compatibility identity or omit their softwar
 Add this entry to the vhost account's crontab. For a custom web root like `https/`, append `--web-root https`.
 
 ```cron
-*/5 * * * * cd "$HOME/dxspider.net" && php DXSpiderWeb/network-collector.php
+*/15 * * * * cd "$HOME/dxspider.net" && php DXSpiderWeb/network-collector.php
 ```
 
 Adjust the directory and PHP CLI as in the updater example. The collector shares the deployer's lock and skips overlapping runs.
