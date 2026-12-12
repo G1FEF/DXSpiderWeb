@@ -73,16 +73,20 @@ function deployWebsite(array $args): int
 
     $stage = null;
     try {
-        if (git('-C', $checkout, 'status', '--porcelain', '--untracked-files=no') !== '') {
-            throw new RuntimeException('Commit or otherwise resolve tracked changes before deploying.');
-        }
         deploymentCommand(['git', '-C', $checkout, 'fetch']);
         $upstream = git('-C', $checkout, 'rev-parse', '@{upstream}');
         if (!isDeploymentWebRoot($web, $checkout, $upstream)) {
             throw new RuntimeException('The upstream branch tracks files in the live web root. Move the checkout before deploying.');
         }
-        deploymentCommand(['git', '-C', $checkout, 'merge', '--ff-only', $upstream]);
-        $commit = git('-C', $checkout, 'rev-parse', '--short', 'HEAD');
+        $revision = $upstream;
+        if (git('-C', $checkout, 'status', '--porcelain', '--untracked-files=no') === '') {
+            deploymentCommand(['git', '-C', $checkout, 'merge', '--ff-only', $upstream]);
+            $revision = git('-C', $checkout, 'rev-parse', 'HEAD');
+        } else {
+            echo "Local tracked changes kept in place. Staging from the fetched upstream branch.\n";
+            deploymentCommand(['git', '-C', $checkout, 'status', '--short', '--untracked-files=no']);
+        }
+        $commit = git('-C', $checkout, 'rev-parse', '--short', $revision);
 
         $path = $state . '/deploy-' . bin2hex(random_bytes(8));
         if (!mkdir($path, 0700)) {
@@ -90,7 +94,7 @@ function deployWebsite(array $args): int
         }
         $stage = $path;
         $archive = $stage . '/public.tar';
-        deploymentCommand(['git', '-C', $checkout, 'archive', '--format=tar', '-o', $archive, 'HEAD', 'public/']);
+        deploymentCommand(['git', '-C', $checkout, 'archive', '--format=tar', '-o', $archive, $revision, 'public/']);
         deploymentCommand(['tar', '-xf', $archive, '-C', $stage]);
 
         $public = $stage . '/public';
