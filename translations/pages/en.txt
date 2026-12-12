@@ -27,7 +27,6 @@ Missing from
 Reported users
 First seen
 Last seen
-Direct observations
 Node pages
 Previous
 Next
@@ -42,12 +41,7 @@ None yet
 Page {page} of {total}
 Showing nodes {start}–{end} of {total}.
 No nodes match these filters.
-Endpoint
-Reachable
-Unreachable
 Unknown
-Link up {uptime}
-RTT {rtt} s
 Network observations are temporarily unavailable.
 Cookies
 Language preference
@@ -77,3 +71,15 @@ Share
 Other
 Total
 The snapshot contains no nodes.
+Live DX spots
+Watch new DX spots arrive from the configured cluster node.
+Spots to display
+DX callsign
+Frequency
+Time
+Spotter
+Comment
+{node} · Updated {date} UTC
+No spots are available yet.
+The feed is temporarily unavailable. Showing the last successful update.
+Live spots are temporarily unavailable.

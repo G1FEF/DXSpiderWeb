@@ -2,7 +2,11 @@
 
 const statusNote = document.querySelector('#snapshot-status');
 const nodesTable = document.querySelector('#node-rows');
-const columnLabels = Array.from(document.querySelectorAll('.activity-table th[scope="col"]'), cell => cell.textContent).slice(1);
+const columnLabels = Array.from(document.querySelectorAll('.activity-table th[scope="col"]'), cell => {
+  const label = cell.textContent;
+  cell.replaceChildren(spaceWrappedText(label));
+  return label;
+}).slice(1);
 const search = document.querySelector('#node-search');
 const filter = document.querySelector('#node-status');
 const pageSize = document.querySelector('#page-size');
@@ -32,6 +36,18 @@ function time(timestamp) {
   return timestamp == null ? '—' : prettyTime.format(new Date(timestamp * 1000));
 }
 
+function spaceWrappedText(text) {
+  const value = document.createDocumentFragment();
+  for (const [index, word] of text.split(' ').entries()) {
+    if (index > 0) value.append(' ');
+    const token = document.createElement('span');
+    token.className = 'activity-word';
+    token.textContent = word;
+    value.append(token);
+  }
+  return value;
+}
+
 function reportedUsers(node) {
   if (node.users == null) return '—';
   const count = prettyNumber.format(node.users);
@@ -40,7 +56,7 @@ function reportedUsers(node) {
   const timestamp = document.createElement('time');
   timestamp.className = 'activity-count-time';
   timestamp.dateTime = new Date(node.users_observed_at * 1000).toISOString();
-  timestamp.textContent = `${time(node.users_observed_at)} UTC`;
+  timestamp.append(spaceWrappedText(`${time(node.users_observed_at)} UTC`));
   const value = document.createDocumentFragment();
   value.append(count, timestamp);
   return value;
@@ -66,14 +82,6 @@ function renderRows() {
     heading.textContent = node.callsign;
     row.append(heading);
 
-    const direct = [];
-    if (node.direct_check) direct.push(`${messages.endpoint}: ${messages[node.direct_check]}`);
-    for (const link of node.links) {
-      const details = [`${link.observer}: ${link.software}`];
-      if (link.uptime) details.push(translate('uptime', {uptime: link.uptime}));
-      if (link.rtt_seconds != null) details.push(translate('rtt', {rtt: link.rtt_seconds}));
-      direct.push(details.join(', '));
-    }
     const software = node.software
       ?? (node.version ? 'DXSpider' : linkSoftware[node.links[0]?.software]);
     const values = [
@@ -81,7 +89,7 @@ function renderRows() {
       [software, node.version].filter(Boolean).join(' ') || messages.unknown,
       node.seen_by.join(', ') || '—',
       node.missing_from.join(', ') || '—', reportedUsers(node),
-      time(node.first_seen), time(node.last_seen), direct.join(' · ') || '—',
+      time(node.first_seen), time(node.last_seen),
     ];
     for (const [index, value] of values.entries()) {
       const cell = document.createElement('td');
@@ -89,8 +97,8 @@ function renderRows() {
       const label = document.createElement('span');
       label.className = 'activity-cell-label';
       label.setAttribute('aria-hidden', 'true');
-      label.textContent = columnLabels[index];
-      cell.append(label, value);
+      label.append(spaceWrappedText(columnLabels[index]));
+      cell.append(label, typeof value === 'string' ? spaceWrappedText(value) : value);
       row.append(cell);
     }
     nodesTable.append(row);

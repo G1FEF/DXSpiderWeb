@@ -27,7 +27,6 @@ Absent chez
 Utilisateurs signalés
 Première observation
 Dernière observation
-Observations directes
 Pages des nœuds
 Précédente
 Suivante
@@ -42,12 +41,7 @@ Aucune pour le moment
 Page {page} sur {total}
 Nœuds {start} à {end} sur {total}.
 Aucun nœud ne correspond à ces filtres.
-Point d’accès
-Joignable
-Inaccessible
 Inconnu
-Lien actif depuis {uptime}
-RTT de {rtt} s
 Les observations du réseau sont temporairement indisponibles.
 Cookies
 Préférence linguistique
@@ -77,3 +71,15 @@ Proportion
 Autres
 Total
 Le relevé ne contient aucun nœud.
+Spots DX en direct
+Consultez les nouveaux spots DX dès leur arrivée depuis le nœud configuré.
+Nombre de spots affichés
+Indicatif DX
+Fréquence
+Heure
+Auteur du spot
+Commentaire
+{node} · Mise à jour le {date} UTC
+Aucun spot disponible pour le moment.
+Le flux est temporairement indisponible. La dernière mise à jour disponible est affichée.
+Les spots DX en direct sont temporairement indisponibles.

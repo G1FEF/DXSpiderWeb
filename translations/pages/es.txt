@@ -27,7 +27,6 @@ Ausente en
 Usuarios reportados
 Primera detección
 Última detección
-Observaciones directas
 Páginas de nodos
 Anterior
 Siguiente
@@ -42,12 +41,7 @@ Aún ninguna
 Página {page} de {total}
 Nodos {start}–{end} de {total}.
 Ningún nodo coincide con estos filtros.
-Punto de conexión
-Accesible
-Inaccesible
 Desconocido
-Enlace activo {uptime}
-RTT {rtt} s
 Las observaciones de la red no están disponibles temporalmente.
 Cookies
 Preferencia de idioma
@@ -77,3 +71,15 @@ Porcentaje
 Otros
 Total
 La captura no contiene nodos.
+Avisos DX en directo
+Consulta los avisos DX en cuanto llegan del nodo del clúster configurado.
+Avisos que se muestran
+Indicativo DX
+Frecuencia
+Hora
+Informante
+Comentario
+{node} · Actualización: {date} UTC
+Aún no hay avisos disponibles.
+El servicio está temporalmente inactivo. Se muestra la última actualización disponible.
+Los avisos DX en directo no están disponibles temporalmente.

@@ -20,14 +20,14 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Missing route", "not_seen": "Not seen", "endpoint_unreachable": "Endpoint unreachable", "stale": "Stale snapshot.", "captured": "Last successful capture: {date} UTC.", "partial": "Some observers did not respond.", "overview": "{nodes} distinct nodes seen in routing tables by {responding} of {total} configured observers.", "observer_count": "{nodes} visible nodes", "observer_down": "Unavailable · last successful poll: {date}", "never": "None yet", "history_sample": "{date} UTC · {nodes} nodes · {responding}/{total} observers", "page": "Page {page} of {total}", "results": "Showing nodes {start}–{end} of {total}.", "no_results": "No nodes match these filters.", "endpoint": "Endpoint", "reachable": "Reachable", "unreachable": "Unreachable", "unknown": "Unknown", "uptime": "Link up {uptime}", "rtt": "RTT {rtt} s", "unavailable": "Network observations are temporarily unavailable."}</script>
+<script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Missing route", "not_seen": "Not seen", "endpoint_unreachable": "Endpoint unreachable", "stale": "Stale snapshot.", "captured": "Last successful capture: {date} UTC.", "partial": "Some observers did not respond.", "overview": "{nodes} distinct nodes seen in routing tables by {responding} of {total} configured observers.", "observer_count": "{nodes} visible nodes", "observer_down": "Unavailable · last successful poll: {date}", "never": "None yet", "history_sample": "{date} UTC · {nodes} nodes · {responding}/{total} observers", "page": "Page {page} of {total}", "results": "Showing nodes {start}–{end} of {total}.", "no_results": "No nodes match these filters.", "unknown": "Unknown", "unavailable": "Network observations are temporarily unavailable."}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>DXSpider</a>
-    <nav aria-label="Main"><a href="./">Home</a><a href="network-activity.html" aria-current="page">Network activity</a><a href="network-software.html">DX cluster software</a></nav>
+    <nav aria-label="Main"><a href="./">Home</a><a href="network-activity.html" aria-current="page">Network activity</a><a href="network-software.html">DX cluster software</a><a href="live-spots.html">Live DX spots</a></nav>
   </div>
 </header>
 <main id="main">
@@ -92,7 +92,6 @@
                 <th scope="col">Reported users</th>
                 <th scope="col">First seen (UTC)</th>
                 <th scope="col">Last seen (UTC)</th>
-                <th scope="col">Direct observations</th>
               </tr>
             </thead>
             <tbody id="node-rows" role="rowgroup"></tbody>

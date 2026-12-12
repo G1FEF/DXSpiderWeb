@@ -56,17 +56,19 @@ def url(code):
 page_keys = """
 skip main home activity lead loading javascript coverage history history_note nodes explainer search placeholder
 status_filter all visible missing_route not_seen endpoint_unreachable page_size caption node status seen_by
-missing_from reported_users first_seen last_seen direct_observations pagination previous next stale captured
-partial overview observer_count observer_down never history_sample page results no_results endpoint reachable
-unreachable unknown uptime rtt unavailable cookies cookie_heading cookie_body choices choice_body privacy
+missing_from reported_users first_seen last_seen pagination previous next stale captured
+partial overview observer_count observer_down never history_sample page results no_results
+unknown unavailable cookies cookie_heading cookie_body choices choice_body privacy
 privacy_info privacy_info_body privacy_network privacy_network_body rights rights_body terms terms_use
 terms_use_body terms_content terms_content_body terms_rights terms_rights_body software_version
 software_chart software_lead software_type software_nodes software_share software_other software_total software_empty
+spots_title spots_lead spots_count spots_dx spots_frequency spots_time spots_spotter spots_comment spots_from
+spots_empty spots_stale spots_unavailable
 """.split()
 
 dynamic_keys = """
 visible missing_route not_seen endpoint_unreachable stale captured partial overview observer_count observer_down
-never history_sample page results no_results endpoint reachable unreachable unknown uptime rtt unavailable
+never history_sample page results no_results unknown unavailable
 """.split()
 
 policy_sections = {
@@ -78,7 +80,8 @@ policy_sections = {
 def page_file(kind, code):
     if kind == 'home':
         return languages[code][2]
-    stem = {'cookies': 'cookies', 'privacy': 'privacy', 'terms': 'terms-of-use', 'software': 'network-software'}.get(kind, 'network-activity')
+    stem = {'cookies': 'cookies', 'privacy': 'privacy', 'terms': 'terms-of-use',
+            'software': 'network-software', 'spots': 'live-spots'}.get(kind, 'network-activity')
     return stem + ('' if code == 'en' else '-' + code.lower()) + '.html'
 
 def alternate_links(kind):
@@ -108,12 +111,13 @@ def site_footer(code, kind, text):
         '  <div class="wrap footer-row">',
         '    <p>DXSpider</p>',
         f'    <nav class="footer-links" aria-label="{escape(text["main"])}">{" ".join(links)}</nav>',
-        *([language_menu(code, kind)] if kind != 'software' else []),
+        *([language_menu(code, kind)] if kind not in ('software', 'spots') else []),
         '  </div>',
     ])
 
 activity_template = (translations_dir / 'network-activity-base.html').read_text()
 software_template = (translations_dir / 'network-software-base.html').read_text()
+spots_template = (translations_dir / 'live-spots-base.html').read_text()
 policy_template = (translations_dir / 'policy-base.html').read_text()
 
 def render_additional_page(kind, code, direction, text):
@@ -123,16 +127,21 @@ def render_additional_page(kind, code, direction, text):
         alternates=alternate_links(kind), home_url=page_file('home', code),
         self=page_file(kind, code), activity_url=page_file('activity', code),
         software_url=page_file('software', code),
+        spots_url=page_file('spots', code),
         footer=site_footer(code, kind, text),
     )
     if kind == 'activity':
         values['messages'] = json.dumps({key: text[key] for key in dynamic_keys}, ensure_ascii=False).replace('<', r'\u003c')
         template = activity_template
-    elif kind == 'software':
-        keys = ('captured', 'stale', 'partial', 'unavailable', 'software_other', 'software_empty')
+    elif kind in ('software', 'spots'):
+        if kind == 'software':
+            keys = ('captured', 'stale', 'partial', 'unavailable', 'software_other', 'software_empty')
+            template = software_template
+        else:
+            keys = ('spots_from', 'spots_empty', 'spots_stale', 'spots_unavailable')
+            template = spots_template
         values['messages'] = json.dumps({key: text[key] for key in keys}, ensure_ascii=False).replace('<', r'\u003c')
         values['language_menu'] = language_menu(code, kind)
-        template = software_template
     else:
         sections = policy_sections[kind]
         values['title'] = values[kind]
@@ -157,7 +166,7 @@ for code, (_, _, file) in languages.items():
     records = (translations_dir / 'pages' / f'{code}.txt').read_text().strip().splitlines()
     assert len(records) == len(page_keys), (code, len(records), len(page_keys))
     page_text = dict(zip(page_keys, records))
-    for kind in ('activity', 'software', *policy_sections):
+    for kind in ('activity', 'software', 'spots', *policy_sections):
         render_additional_page(kind, code, direction, page_text)
 
     page = source
@@ -191,6 +200,7 @@ for code, (_, _, file) in languages.items():
     page = page.replace(f'rel="canonical" href="{base_url}"', f'rel="canonical" href="{url(code)}"', 1)
     page = page.replace(f'property="og:url" content="{base_url}"', f'property="og:url" content="{url(code)}"', 1)
     page = page.replace('href="network-activity.html" hreflang="en"', f'href="{page_file("activity", code)}" hreflang="{code}"')
+    page = page.replace('{{spots_link}}', f'<a href="{page_file("spots", code)}">{escape(page_text["spots_title"])}</a>')
     links = ' '.join(f'<a href="{page_file(kind, code)}">{escape(page_text[kind])}</a>' for kind in policy_sections)
     page = page.replace('  </div>\n</footer>', f'    <nav class="footer-links" aria-label="{escape(page_text["main"])}">{links}</nav>\n  </div>\n</footer>', 1)
     page = page.replace('</head>', '<script src="language.js" defer></script>\n</head>', 1)

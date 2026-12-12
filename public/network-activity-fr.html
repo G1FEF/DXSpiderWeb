@@ -20,14 +20,14 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Route manquante", "not_seen": "Non observé", "endpoint_unreachable": "Point d’accès inaccessible", "stale": "Relevé ancien.", "captured": "Dernier relevé réussi : {date} UTC.", "partial": "Certains observateurs n’ont pas répondu.", "overview": "{nodes} nœuds distincts dans les tables de routage de {responding} observateurs sur {total} configurés.", "observer_count": "{nodes} nœuds visibles", "observer_down": "Indisponible · dernière interrogation réussie : {date}", "never": "Aucune pour le moment", "history_sample": "{date} UTC · {nodes} nœuds · {responding}/{total} observateurs", "page": "Page {page} sur {total}", "results": "Nœuds {start} à {end} sur {total}.", "no_results": "Aucun nœud ne correspond à ces filtres.", "endpoint": "Point d’accès", "reachable": "Joignable", "unreachable": "Inaccessible", "unknown": "Inconnu", "uptime": "Lien actif depuis {uptime}", "rtt": "RTT de {rtt} s", "unavailable": "Les observations du réseau sont temporairement indisponibles."}</script>
+<script type="application/json" id="activity-text">{"visible": "Visible", "missing_route": "Route manquante", "not_seen": "Non observé", "endpoint_unreachable": "Point d’accès inaccessible", "stale": "Relevé ancien.", "captured": "Dernier relevé réussi : {date} UTC.", "partial": "Certains observateurs n’ont pas répondu.", "overview": "{nodes} nœuds distincts dans les tables de routage de {responding} observateurs sur {total} configurés.", "observer_count": "{nodes} nœuds visibles", "observer_down": "Indisponible · dernière interrogation réussie : {date}", "never": "Aucune pour le moment", "history_sample": "{date} UTC · {nodes} nœuds · {responding}/{total} observateurs", "page": "Page {page} sur {total}", "results": "Nœuds {start} à {end} sur {total}.", "no_results": "Aucun nœud ne correspond à ces filtres.", "unknown": "Inconnu", "unavailable": "Les observations du réseau sont temporairement indisponibles."}</script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="fr.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
-    <nav aria-label="Menu principal"><a href="fr.html">Accueil</a><a href="network-activity-fr.html" aria-current="page">Activité du réseau</a><a href="network-software-fr.html">Logiciels de cluster DX</a></nav>
+    <nav aria-label="Menu principal"><a href="fr.html">Accueil</a><a href="network-activity-fr.html" aria-current="page">Activité du réseau</a><a href="network-software-fr.html">Logiciels de cluster DX</a><a href="live-spots-fr.html">Spots DX en direct</a></nav>
   </div>
 </header>
 <main id="main">
@@ -92,7 +92,6 @@
                 <th scope="col">Utilisateurs signalés</th>
                 <th scope="col">Première observation (UTC)</th>
                 <th scope="col">Dernière observation (UTC)</th>
-                <th scope="col">Observations directes</th>
               </tr>
             </thead>
             <tbody id="node-rows" role="rowgroup"></tbody>

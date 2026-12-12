@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot DX langsung | DXSpider</title>
+<meta name="description" content="Lihat spot DX baru saat diterima dari simpul klaster yang dikonfigurasi.">
+<link rel="canonical" href="https://www.dxspider.net/live-spots-id.html">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/live-spots.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/live-spots-zh-hans.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/live-spots-hi.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/live-spots-es.html">
+<link rel="alternate" hreflang="ar" href="https://www.dxspider.net/live-spots-ar.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/live-spots-fr.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/live-spots-bn.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/live-spots-pt.html">
+<link rel="alternate" hreflang="id" href="https://www.dxspider.net/live-spots-id.html">
+<link rel="alternate" hreflang="ur" href="https://www.dxspider.net/live-spots-ur.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/live-spots.html">
+<script src="language.js" defer></script>
+<script src="live-spots.js" defer></script>
+<script type="application/json" id="spots-text">{"spots_from": "{node} · Diperbarui {date} UTC", "spots_empty": "Belum ada spot.", "spots_stale": "Umpan sementara tidak tersedia. Pembaruan terakhir yang berhasil tetap ditampilkan.", "spots_unavailable": "Spot DX langsung sementara tidak tersedia."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="id.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Menu utama"><a href="id.html">Beranda</a><a href="network-activity-id.html">Aktivitas jaringan</a><a href="network-software-id.html">Perangkat lunak klaster DX</a><a href="live-spots-id.html" aria-current="page">Spot DX langsung</a></nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Bahasa: </span><img src="flags/id.png" alt="" width="20" height="14"> <span lang="id" dir="auto">Bahasa Indonesia</span></summary>
+        <ul>
+          <li><a href="live-spots.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="live-spots-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="live-spots-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="live-spots-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="live-spots-ar.html" data-language-page hreflang="ar" lang="ar"><img src="flags/sa.png" alt="" width="20" height="14"> <bdi>العربية</bdi></a></li>
+          <li><a href="live-spots-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="live-spots-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="live-spots-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="live-spots-id.html" data-language-page hreflang="id" lang="id" aria-current="page"><img src="flags/id.png" alt="" width="20" height="14"> <bdi>Bahasa Indonesia</bdi></a></li>
+          <li><a href="live-spots-ur.html" data-language-page hreflang="ur" lang="ur"><img src="flags/pk.png" alt="" width="20" height="14"> <bdi>اردو</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">Spot DX langsung</h1>
+      <p class="lede">Lihat spot DX baru saat diterima dari simpul klaster yang dikonfigurasi.</p>
+      <p id="spots-status" class="activity-message" role="status">Memuat cuplikan terbaru…</p>
+      <noscript><p>Aktifkan JavaScript untuk melihat cuplikan jaringan terbaru.</p></noscript>
+    </div>
+  </section>
+  <section class="section" aria-label="Spot DX langsung">
+    <div class="wrap">
+      <div class="activity-filters">
+        <label for="spot-limit">Jumlah spot yang ditampilkan
+          <select id="spot-limit">
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+      </div>
+      <div class="activity-table spots-table" id="spots-table" hidden>
+        <table role="table">
+          <caption class="visually-hidden">Spot DX langsung</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tanda panggil DX</th>
+              <th scope="col">Frekuensi (kHz)</th>
+              <th scope="col">Waktu (UTC)</th>
+              <th scope="col">Pelapor</th>
+              <th scope="col">Komentar</th>
+            </tr>
+          </thead>
+          <tbody id="spot-rows" role="rowgroup"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="Menu utama"><a href="cookies-id.html">Kuki</a> <a href="privacy-id.html">Privasi</a> <a href="terms-of-use-id.html">Ketentuan penggunaan</a></nav>
+  </div>
+</footer>
+</body>
+</html>

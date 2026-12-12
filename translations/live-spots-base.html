@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{direction}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{spots_title}} | DXSpider</title>
+<meta name="description" content="{{spots_lead}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="stylesheet" href="style.css">
+{{alternates}}
+<script src="language.js" defer></script>
+<script src="live-spots.js" defer></script>
+<script type="application/json" id="spots-text">{{messages}}</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{home_url}}"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="{{main}}"><a href="{{home_url}}">{{home}}</a><a href="{{activity_url}}">{{activity}}</a><a href="{{software_url}}">{{software_chart}}</a><a href="{{self}}" aria-current="page">{{spots_title}}</a></nav>
+{{language_menu}}
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">{{spots_title}}</h1>
+      <p class="lede">{{spots_lead}}</p>
+      <p id="spots-status" class="activity-message" role="status">{{loading}}</p>
+      <noscript><p>{{javascript}}</p></noscript>
+    </div>
+  </section>
+  <section class="section" aria-label="{{spots_title}}">
+    <div class="wrap">
+      <div class="activity-filters">
+        <label for="spot-limit">{{spots_count}}
+          <select id="spot-limit">
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+      </div>
+      <div class="activity-table spots-table" id="spots-table" hidden>
+        <table role="table">
+          <caption class="visually-hidden">{{spots_title}}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{spots_dx}}</th>
+              <th scope="col">{{spots_frequency}} (kHz)</th>
+              <th scope="col">{{spots_time}} (UTC)</th>
+              <th scope="col">{{spots_spotter}}</th>
+              <th scope="col">{{spots_comment}}</th>
+            </tr>
+          </thead>
+          <tbody id="spot-rows" role="rowgroup"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+{{footer}}
+</footer>
+</body>
+</html>

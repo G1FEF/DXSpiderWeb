@@ -1,0 +1,10 @@
+{
+  "name": "dxspider-web",
+  "private": true,
+  "dependencies": {
+    "ws": "8.23.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

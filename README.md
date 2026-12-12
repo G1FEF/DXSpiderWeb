@@ -159,3 +159,43 @@ The user-count section reports one of four states:
 | `UNSUPPORTED` | The observer build lacks `DXHealth::pc92k_advertised_get`. |
 
 If the command only displays software rows, check the installed copy and clear the command cache as in step 1. Older observers and older copies of `show/webnodes` continue to supply versions through the existing protocol. The same `collect_node_versions` setting enables both sources when the updated command is present.
+
+## Show live DX spots
+
+The [Live DX spots page](https://www.dxspider.net/live-spots.html) offers the latest 10, 25, 50, or 100 spots. A single server-side relay connects to DXWeb over its authenticated `/ws` WebSocket. It asks for `show/dx 100` over that connection at sign-in to seed the list, then pushes incoming spots to visitors via Server-Sent Events. The list stays visible if the relay loses its upstream connection, with the last update marked stale.
+
+### On the DXSpider node
+
+1. Run the **DXWeb** service from the Mojo tree. On a systemd installation that needs setup, run `cd /spider && sudo perl dxweb/dxweb-menu.pl`, choose **DXWeb**, and review the **Plan / install / update** options. Use the [DXWeb installation guide](https://github.com/EA3CV/dxspider/blob/83bb14958536748a81ba22bb205536ab761250d1/INSTALL_DXWEB.en) for the service and proxy configuration.
+2. Keep the DXSpider internal IntMsg listener on loopback, normally `127.0.0.1:27754`. Configure DXWeb to use that listener. Expose the DXWeb `/ws` endpoint to the website relay over HTTPS with WebSocket upgrades forwarded. The proxy must preserve the public `Host` and communicate HTTPS to DXWeb so its origin check succeeds. A loopback URL is also supported when both run on the same host or the relay reaches DXWeb through a private tunnel.
+3. Use a dedicated ordinary DXSpider user for the relay, separate from your operator and network collector logins. If needed, create it from the local sysop console with `create/user G1FEF-98`, then set a password with `set/password G1FEF-98 <password>`. Use a callsign and SSID allowed by your node's connection policy. Sysop privilege and spot-posting registration are unnecessary.
+4. A headless relay cannot complete the public site's Turnstile challenge. If your public DXWeb requires Turnstile, use a separate private DXWeb listener reachable only by the relay, for example behind a VPN or an IP allowlist. Keep the public site's existing settings.
+
+No custom DXSpider command file is required for the spots feed. You can check DXWeb connectivity to the node using the service's `/healthz` endpoint.
+
+### On the website vhost
+
+Install Node.js 22 or later and npm for the relay. Deploy the website and install the pinned Node dependency from the checkout with `npm --prefix DXSpiderWeb ci --omit=dev`. Use `npm ci --omit=dev` if the vhost directory is the checkout. Set `live_spots` in the private `.dxspider-state/network-config.php`:
+
+```php
+'live_spots' => [
+    'callsign' => 'G1FEF-2',
+    'websocket_url' => 'wss://YOUR-DXWEB-HOST/ws',
+    'login' => 'G1FEF-98',
+    'password' => 'YOUR-DXSPIDER-USER-PASSWORD',
+],
+```
+
+Keep the config readable only by the vhost account. From the directory above the public web root, run the relay as that account:
+
+```sh
+flock -n .dxspider-state/live-spots-worker.lock node DXSpiderWeb/live-spots-relay.mjs
+```
+
+The relay is a long-running process. Use your host's process supervisor to keep it running. On a vhost without a supervisor, a Linux user crontab can start it when absent. Stop any foreground test first:
+
+```cron
+* * * * * cd "$HOME/dxspider.net" && flock -n .dxspider-state/live-spots-worker.lock node DXSpiderWeb/live-spots-relay.mjs >> .dxspider-state/live-spots-relay.log 2>&1
+```
+
+For a checkout in the vhost directory, omit the `DXSpiderWeb/` prefix. If Node is installed under your home directory, put its absolute path in the cron entry. Restart the running relay after changes to its code or configuration. The PHP web process must run as the vhost account to read the relay's private Unix socket. For a custom state path, set `DXSPIDER_STATE_DIRECTORY` in both the relay and PHP web environments. Configure any proxy in front of PHP to stream `live-spots-stream.php` without response buffering.

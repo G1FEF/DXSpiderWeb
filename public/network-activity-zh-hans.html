@@ -20,14 +20,14 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "可见", "missing_route": "路由缺失", "not_seen": "未观测到", "endpoint_unreachable": "端点无法连接", "stale": "快照已过期。", "captured": "最近一次成功采集：{date} UTC。", "partial": "部分观测节点未响应。", "overview": "在 {total} 个已配置观测节点中，{responding} 个有响应，其路由表共报告 {nodes} 个不同节点。", "observer_count": "{nodes} 个可见节点", "observer_down": "不可用 · 最近一次成功轮询：{date}", "never": "暂无", "history_sample": "{date} UTC · {nodes} 个节点 · {responding}/{total} 个观测节点", "page": "第 {page} 页，共 {total} 页", "results": "显示第 {start}–{end} 个节点，共 {total} 个。", "no_results": "没有节点符合这些筛选条件。", "endpoint": "端点", "reachable": "可达", "unreachable": "不可达", "unknown": "未知", "uptime": "链路已连接 {uptime}", "rtt": "往返时延 {rtt} 秒", "unavailable": "暂时无法获取网络观测数据。"}</script>
+<script type="application/json" id="activity-text">{"visible": "可见", "missing_route": "路由缺失", "not_seen": "未观测到", "endpoint_unreachable": "端点无法连接", "stale": "快照已过期。", "captured": "最近一次成功采集：{date} UTC。", "partial": "部分观测节点未响应。", "overview": "在 {total} 个已配置观测节点中，{responding} 个有响应，其路由表共报告 {nodes} 个不同节点。", "observer_count": "{nodes} 个可见节点", "observer_down": "不可用 · 最近一次成功轮询：{date}", "never": "暂无", "history_sample": "{date} UTC · {nodes} 个节点 · {responding}/{total} 个观测节点", "page": "第 {page} 页，共 {total} 页", "results": "显示第 {start}–{end} 个节点，共 {total} 个。", "no_results": "没有节点符合这些筛选条件。", "unknown": "未知", "unavailable": "暂时无法获取网络观测数据。"}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="zh-hans.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
-    <nav aria-label="主导航"><a href="zh-hans.html">首页</a><a href="network-activity-zh-hans.html" aria-current="page">网络动态</a><a href="network-software-zh-hans.html">DX 集群软件</a></nav>
+    <nav aria-label="主导航"><a href="zh-hans.html">首页</a><a href="network-activity-zh-hans.html" aria-current="page">网络动态</a><a href="network-software-zh-hans.html">DX 集群软件</a><a href="live-spots-zh-hans.html">实时 DX 报点</a></nav>
   </div>
 </header>
 <main id="main">
@@ -92,7 +92,6 @@
                 <th scope="col">报告的用户数</th>
                 <th scope="col">首次观测 (UTC)</th>
                 <th scope="col">最近观测 (UTC)</th>
-                <th scope="col">直接观测</th>
               </tr>
             </thead>
             <tbody id="node-rows" role="rowgroup"></tbody>

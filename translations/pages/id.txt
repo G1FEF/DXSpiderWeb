@@ -27,7 +27,6 @@ Tidak terlihat oleh
 Pengguna yang dilaporkan
 Pertama terlihat
 Terakhir terlihat
-Pengamatan langsung
 Halaman simpul
 Sebelumnya
 Berikutnya
@@ -42,12 +41,7 @@ Belum ada
 Halaman {page} dari {total}
 Menampilkan simpul {start}–{end} dari {total}.
 Tidak ada simpul yang cocok dengan filter ini.
-Titik akhir
-Terjangkau
-Tidak terjangkau
 Tidak diketahui
-Sambungan aktif selama {uptime}
-RTT {rtt} dtk
 Pengamatan jaringan untuk sementara tidak tersedia.
 Kuki
 Preferensi bahasa
@@ -77,3 +71,15 @@ Persentase
 Lainnya
 Total
 Cuplikan ini tidak berisi simpul.
+Spot DX langsung
+Lihat spot DX baru saat diterima dari simpul klaster yang dikonfigurasi.
+Jumlah spot yang ditampilkan
+Tanda panggil DX
+Frekuensi
+Waktu
+Pelapor
+Komentar
+{node} · Diperbarui {date} UTC
+Belum ada spot.
+Umpan sementara tidak tersedia. Pembaruan terakhir yang berhasil tetap ditampilkan.
+Spot DX langsung sementara tidak tersedia.

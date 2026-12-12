@@ -20,14 +20,14 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "দৃশ্যমান", "missing_route": "রুট অনুপস্থিত", "not_seen": "দেখা যায়নি", "endpoint_unreachable": "এন্ডপয়েন্টে পৌঁছানো যায়নি", "stale": "স্ন্যাপশট পুরোনো।", "captured": "সর্বশেষ সফল সংগ্রহ: {date} UTC।", "partial": "কিছু পর্যবেক্ষক সাড়া দেয়নি।", "overview": "কনফিগার করা {total} পর্যবেক্ষকের মধ্যে {responding} জনের রাউটিং টেবিলে {nodes}টি আলাদা নোড দেখা গেছে।", "observer_count": "{nodes}টি দৃশ্যমান নোড", "observer_down": "অনুপলব্ধ · সর্বশেষ সফল পরীক্ষা: {date}", "never": "এখনও হয়নি", "history_sample": "{date} UTC · {nodes}টি নোড · {responding}/{total} পর্যবেক্ষক", "page": "পৃষ্ঠা {page} / {total}", "results": "মোট {total}টির মধ্যে {start}–{end} নোড দেখানো হচ্ছে।", "no_results": "এই ফিল্টারে কোনো নোড পাওয়া যায়নি।", "endpoint": "এন্ডপয়েন্ট", "reachable": "নাগাল পাওয়া গেছে", "unreachable": "নাগাল পাওয়া যায়নি", "unknown": "অজানা", "uptime": "লিংক সচল {uptime}", "rtt": "RTT {rtt} সেকেন্ড", "unavailable": "নেটওয়ার্ক পর্যবেক্ষণ সাময়িকভাবে অনুপলব্ধ।"}</script>
+<script type="application/json" id="activity-text">{"visible": "দৃশ্যমান", "missing_route": "রুট অনুপস্থিত", "not_seen": "দেখা যায়নি", "endpoint_unreachable": "এন্ডপয়েন্টে পৌঁছানো যায়নি", "stale": "স্ন্যাপশট পুরোনো।", "captured": "সর্বশেষ সফল সংগ্রহ: {date} UTC।", "partial": "কিছু পর্যবেক্ষক সাড়া দেয়নি।", "overview": "কনফিগার করা {total} পর্যবেক্ষকের মধ্যে {responding} জনের রাউটিং টেবিলে {nodes}টি আলাদা নোড দেখা গেছে।", "observer_count": "{nodes}টি দৃশ্যমান নোড", "observer_down": "অনুপলব্ধ · সর্বশেষ সফল পরীক্ষা: {date}", "never": "এখনও হয়নি", "history_sample": "{date} UTC · {nodes}টি নোড · {responding}/{total} পর্যবেক্ষক", "page": "পৃষ্ঠা {page} / {total}", "results": "মোট {total}টির মধ্যে {start}–{end} নোড দেখানো হচ্ছে।", "no_results": "এই ফিল্টারে কোনো নোড পাওয়া যায়নি।", "unknown": "অজানা", "unavailable": "নেটওয়ার্ক পর্যবেক্ষণ সাময়িকভাবে অনুপলব্ধ।"}</script>
 </head>
 <body>
 <a class="skip" href="#main">মূল বিষয়বস্তুতে যান</a>
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="bn.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
-    <nav aria-label="প্রধান নেভিগেশন"><a href="bn.html">প্রচ্ছদ</a><a href="network-activity-bn.html" aria-current="page">নেটওয়ার্ক কার্যকলাপ</a><a href="network-software-bn.html">DX ক্লাস্টার সফটওয়্যার</a></nav>
+    <nav aria-label="প্রধান নেভিগেশন"><a href="bn.html">প্রচ্ছদ</a><a href="network-activity-bn.html" aria-current="page">নেটওয়ার্ক কার্যকলাপ</a><a href="network-software-bn.html">DX ক্লাস্টার সফটওয়্যার</a><a href="live-spots-bn.html">লাইভ DX স্পট</a></nav>
   </div>
 </header>
 <main id="main">
@@ -92,7 +92,6 @@
                 <th scope="col">রিপোর্ট করা ব্যবহারকারী</th>
                 <th scope="col">প্রথম দেখা (UTC)</th>
                 <th scope="col">সর্বশেষ দেখা (UTC)</th>
-                <th scope="col">সরাসরি পর্যবেক্ষণ</th>
               </tr>
             </thead>
             <tbody id="node-rows" role="rowgroup"></tbody>

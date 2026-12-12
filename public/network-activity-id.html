@@ -20,14 +20,14 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "Terlihat", "missing_route": "Rute hilang", "not_seen": "Tidak terlihat", "endpoint_unreachable": "Titik akhir tidak terjangkau", "stale": "Cuplikan sudah usang.", "captured": "Cuplikan terakhir yang berhasil: {date} UTC.", "partial": "Beberapa pengamat tidak merespons.", "overview": "{nodes} simpul unik terlihat di tabel perutean oleh {responding} dari {total} pengamat terkonfigurasi.", "observer_count": "{nodes} simpul terlihat", "observer_down": "Tidak tersedia · pemeriksaan terakhir yang berhasil: {date}", "never": "Belum ada", "history_sample": "{date} UTC · {nodes} simpul · {responding}/{total} pengamat", "page": "Halaman {page} dari {total}", "results": "Menampilkan simpul {start}–{end} dari {total}.", "no_results": "Tidak ada simpul yang cocok dengan filter ini.", "endpoint": "Titik akhir", "reachable": "Terjangkau", "unreachable": "Tidak terjangkau", "unknown": "Tidak diketahui", "uptime": "Sambungan aktif selama {uptime}", "rtt": "RTT {rtt} dtk", "unavailable": "Pengamatan jaringan untuk sementara tidak tersedia."}</script>
+<script type="application/json" id="activity-text">{"visible": "Terlihat", "missing_route": "Rute hilang", "not_seen": "Tidak terlihat", "endpoint_unreachable": "Titik akhir tidak terjangkau", "stale": "Cuplikan sudah usang.", "captured": "Cuplikan terakhir yang berhasil: {date} UTC.", "partial": "Beberapa pengamat tidak merespons.", "overview": "{nodes} simpul unik terlihat di tabel perutean oleh {responding} dari {total} pengamat terkonfigurasi.", "observer_count": "{nodes} simpul terlihat", "observer_down": "Tidak tersedia · pemeriksaan terakhir yang berhasil: {date}", "never": "Belum ada", "history_sample": "{date} UTC · {nodes} simpul · {responding}/{total} pengamat", "page": "Halaman {page} dari {total}", "results": "Menampilkan simpul {start}–{end} dari {total}.", "no_results": "Tidak ada simpul yang cocok dengan filter ini.", "unknown": "Tidak diketahui", "unavailable": "Pengamatan jaringan untuk sementara tidak tersedia."}</script>
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="id.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
-    <nav aria-label="Menu utama"><a href="id.html">Beranda</a><a href="network-activity-id.html" aria-current="page">Aktivitas jaringan</a><a href="network-software-id.html">Perangkat lunak klaster DX</a></nav>
+    <nav aria-label="Menu utama"><a href="id.html">Beranda</a><a href="network-activity-id.html" aria-current="page">Aktivitas jaringan</a><a href="network-software-id.html">Perangkat lunak klaster DX</a><a href="live-spots-id.html">Spot DX langsung</a></nav>
   </div>
 </header>
 <main id="main">
@@ -92,7 +92,6 @@
                 <th scope="col">Pengguna yang dilaporkan</th>
                 <th scope="col">Pertama terlihat (UTC)</th>
                 <th scope="col">Terakhir terlihat (UTC)</th>
-                <th scope="col">Pengamatan langsung</th>
               </tr>
             </thead>
             <tbody id="node-rows" role="rowgroup"></tbody>

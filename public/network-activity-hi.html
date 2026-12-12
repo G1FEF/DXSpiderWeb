@@ -20,14 +20,14 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
 <script src="language.js" defer></script>
 <script src="network-activity.js" defer></script>
-<script type="application/json" id="activity-text">{"visible": "दिखाई देता है", "missing_route": "मार्ग गायब", "not_seen": "नहीं देखा गया", "endpoint_unreachable": "एंडपॉइंट पहुँच से बाहर", "stale": "स्नैपशॉट पुराना है।", "captured": "आखिरी सफल जाँच: {date} UTC।", "partial": "कुछ पर्यवेक्षकों ने जवाब नहीं दिया।", "overview": "{total} कॉन्फ़िगर किए गए पर्यवेक्षकों में से {responding} की रूटिंग तालिकाओं में {nodes} अलग-अलग नोड दिखे।", "observer_count": "{nodes} नोड दिखाई दिए", "observer_down": "अनुपलब्ध · आखिरी सफल जाँच: {date}", "never": "अभी तक कोई नहीं", "history_sample": "{date} UTC · {nodes} नोड · {responding}/{total} पर्यवेक्षक", "page": "पृष्ठ {page} / {total}", "results": "{total} में से {start}–{end} नोड दिखाए जा रहे हैं।", "no_results": "इन फ़िल्टरों से कोई नोड नहीं मिला।", "endpoint": "एंडपॉइंट", "reachable": "पहुँच योग्य", "unreachable": "पहुँच से बाहर", "unknown": "अज्ञात", "uptime": "लिंक {uptime} से चालू है", "rtt": "RTT {rtt} सेकंड", "unavailable": "नेटवर्क के नतीजे कुछ समय के लिए अनुपलब्ध हैं।"}</script>
+<script type="application/json" id="activity-text">{"visible": "दिखाई देता है", "missing_route": "मार्ग गायब", "not_seen": "नहीं देखा गया", "endpoint_unreachable": "एंडपॉइंट पहुँच से बाहर", "stale": "स्नैपशॉट पुराना है।", "captured": "आखिरी सफल जाँच: {date} UTC।", "partial": "कुछ पर्यवेक्षकों ने जवाब नहीं दिया।", "overview": "{total} कॉन्फ़िगर किए गए पर्यवेक्षकों में से {responding} की रूटिंग तालिकाओं में {nodes} अलग-अलग नोड दिखे।", "observer_count": "{nodes} नोड दिखाई दिए", "observer_down": "अनुपलब्ध · आखिरी सफल जाँच: {date}", "never": "अभी तक कोई नहीं", "history_sample": "{date} UTC · {nodes} नोड · {responding}/{total} पर्यवेक्षक", "page": "पृष्ठ {page} / {total}", "results": "{total} में से {start}–{end} नोड दिखाए जा रहे हैं।", "no_results": "इन फ़िल्टरों से कोई नोड नहीं मिला।", "unknown": "अज्ञात", "unavailable": "नेटवर्क के नतीजे कुछ समय के लिए अनुपलब्ध हैं।"}</script>
 </head>
 <body>
 <a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="hi.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
-    <nav aria-label="मुख्य नेविगेशन"><a href="hi.html">मुखपृष्ठ</a><a href="network-activity-hi.html" aria-current="page">नेटवर्क गतिविधि</a><a href="network-software-hi.html">DX क्लस्टर सॉफ़्टवेयर</a></nav>
+    <nav aria-label="मुख्य नेविगेशन"><a href="hi.html">मुखपृष्ठ</a><a href="network-activity-hi.html" aria-current="page">नेटवर्क गतिविधि</a><a href="network-software-hi.html">DX क्लस्टर सॉफ़्टवेयर</a><a href="live-spots-hi.html">लाइव DX स्पॉट</a></nav>
   </div>
 </header>
 <main id="main">
@@ -92,7 +92,6 @@
                 <th scope="col">रिपोर्ट किए गए उपयोगकर्ता</th>
                 <th scope="col">पहली बार देखा गया (UTC)</th>
                 <th scope="col">आखिरी बार देखा गया (UTC)</th>
-                <th scope="col">सीधी जाँच</th>
               </tr>
             </thead>
             <tbody id="node-rows" role="rowgroup"></tbody>

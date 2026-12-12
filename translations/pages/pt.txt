@@ -27,7 +27,6 @@ Ausente em
 Usuários reportados
 Primeira observação
 Última observação
-Observações diretas
 Páginas de nós
 Anterior
 Próxima
@@ -42,12 +41,7 @@ Nenhuma até agora
 Página {page} de {total}
 Exibindo os nós {start}–{end} de {total}.
 Nenhum nó corresponde a estes filtros.
-Ponto de conexão
-Acessível
-Inacessível
 Desconhecido
-Enlace ativo há {uptime}
-RTT de {rtt} s
 As observações da rede estão temporariamente indisponíveis.
 Cookies
 Preferência de idioma
@@ -77,3 +71,15 @@ Percentual
 Outros
 Total
 O registro não contém nós.
+Spots DX ao vivo
+Veja os novos spots DX assim que chegam do nó de cluster configurado.
+Número de spots exibidos
+Indicativo DX
+Frequência
+Hora
+Autor do spot
+Comentário
+{node} · Atualização: {date} UTC
+Ainda não há spots disponíveis.
+O feed está temporariamente indisponível. A última atualização disponível está sendo exibida.
+Os spots DX ao vivo estão temporariamente indisponíveis.
