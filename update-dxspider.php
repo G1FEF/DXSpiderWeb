@@ -213,8 +213,9 @@ function updateHomepages(string $page, string $state, bool $dryRun): int
                 continue;
             }
 
-            if (preg_match('/\A[a-z][a-z0-9-]*\.html\z/', $href)) {
-                if (!is_file(dirname($path) . '/' . $href)) {
+            if ($href === './' || preg_match('/\A[a-z][a-z0-9-]*\.html\z/', $href)) {
+                $localPage = $href === './' ? 'index.html' : $href;
+                if (!is_file(dirname($path) . '/' . $localPage)) {
                     $issues[] = basename($path) . ": missing local page $href";
                 }
                 continue;
