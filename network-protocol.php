@@ -45,9 +45,9 @@ final class DxSpiderSession
         $this->prompt = '/^' . preg_quote($login, '/') . ' de ' . preg_quote($node, '/')
             . ' [^\n]* dxspider >[ \t]*$/mi';
         try {
-            $this->readUntil('/(?:^|\n)login:[ \t]*/i');
+            $this->readUntil('/(?:^|\n)login:[ \t]*/i', 'the login prompt');
             $this->send($login . "\r\n");
-            $this->readUntil($this->prompt);
+            $this->readUntil($this->prompt, 'the first DXSpider prompt after sending the callsign');
         } catch (Throwable $problem) {
             fclose($socket);
             throw $problem;
@@ -57,7 +57,7 @@ final class DxSpiderSession
     public function command(string $command): string
     {
         $this->send($command . "\r\n");
-        return $this->readUntil($this->prompt);
+        return $this->readUntil($this->prompt, "the DXSpider prompt after `$command`");
     }
 
     public function close(): void
@@ -75,7 +75,7 @@ final class DxSpiderSession
         }
     }
 
-    private function readUntil(string $pattern): string
+    private function readUntil(string $pattern, string $expected): string
     {
         $deadline = hrtime(true) + 6_000_000_000;
         while (true) {
@@ -86,11 +86,16 @@ final class DxSpiderSession
                 return $body;
             }
             if (strlen($this->buffer) > 2_000_000 || hrtime(true) >= $deadline) {
-                throw new RuntimeException('No complete cluster response before the size or time limit.');
+                throw new RuntimeException("Cluster response exceeded the size or time limit while waiting for $expected.");
             }
             $chunk = @fread($this->socket, 8192);
             if ($chunk === false || $chunk === '') {
-                throw new RuntimeException('Cluster response timed out or the session closed before the expected prompt.');
+                $reason = match (true) {
+                    stream_get_meta_data($this->socket)['timed_out'] => 'Cluster response timed out',
+                    feof($this->socket) => 'Cluster closed the connection',
+                    default => 'Could not read the cluster response',
+                };
+                throw new RuntimeException("$reason while waiting for $expected.");
             }
             $this->buffer .= str_replace(["\r", "\0"], '', $this->telnetText($chunk));
         }
