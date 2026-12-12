@@ -68,6 +68,18 @@ function historySpot(line) {
   return row ? spotRecord(...row.slice(1)) : null;
 }
 
+function reportedNode(value) {
+  if (typeof value !== 'string') return null;
+  const call = value.trim().toUpperCase();
+  return /^[A-Z0-9]{2,10}(?:-[0-9]{1,2})?$/.test(call) ? call : null;
+}
+
+function nodeFromUsers(line) {
+  if (typeof line !== 'string') return null;
+  const header = /^(?:Callsigns connected to|Utilisateurs connect.s sur|Indicativos conectados a|Rufzeichen verbunden mit)\s+(\S+)$/i.exec(line.trim());
+  return header ? reportedNode(header[1]) : null;
+}
+
 function spotKey(spot) {
   return `${spot.spotted_at}|${spot.frequency_khz}|${spot.dx}|${spot.spotter}`;
 }
@@ -149,10 +161,13 @@ function connectDxWeb() {
   activeConnection = ws;
   let loginSent = false;
   let authenticated = false;
+  let nodeVerified = false;
+  let checkingNode = false;
+  let usersNode = null;
   let history = [];
   let alive = true;
   const authDeadline = setTimeout(() => {
-    console.error('DXWeb did not complete authentication in time.');
+    console.error('DXWeb did not complete authentication and node identification in time.');
     ws.terminate();
   }, 30000);
   const heartbeat = setInterval(() => {
@@ -166,6 +181,19 @@ function connectDxWeb() {
   }, 25000);
   ws.on('pong', () => { alive = true; });
   ws.on('error', error => console.error(`DXWeb connection: ${error.message}`));
+  function wrongNode(node) {
+    console.error(`DXWeb reported node ${node}; expected ${config.callsign}. Check live_spots.callsign and websocket_url.`);
+    ws.terminate();
+  }
+
+  function startFeed() {
+    clearTimeout(authDeadline);
+    online = true;
+    retryDelay = 3000;
+    ws.send(JSON.stringify({type: 'command', command: 'show/dx 100'}));
+    publish();
+  }
+
   ws.on('message', (raw, binary) => {
     if (binary) return;
     let message;
@@ -177,11 +205,12 @@ function connectDxWeb() {
         if (authenticated) ws.terminate();
         return;
       }
-      if (message.node_call !== config.callsign) {
-        console.error('DXWeb did not identify itself as the configured node.');
-        ws.terminate();
+      const node = reportedNode(message.node_call);
+      if (node !== null && node !== config.callsign) {
+        wrongNode(node);
         return;
       }
+      if (node === config.callsign) nodeVerified = true;
       if (!loginSent) {
         loginSent = true;
         ws.send(JSON.stringify({type: 'auth', call: config.login, password: config.password}));
@@ -197,16 +226,42 @@ function connectDxWeb() {
         ws.close();
         return;
       }
-      clearTimeout(authDeadline);
       authenticated = true;
-      online = true;
-      retryDelay = 3000;
-      ws.send(JSON.stringify({type: 'command', command: 'show/dx 100'}));
-      publish();
+      if (nodeVerified) {
+        startFeed();
+      } else {
+        checkingNode = true;
+        ws.send(JSON.stringify({type: 'command', command: 'show/users'}));
+      }
       return;
     }
 
     if (!authenticated) return;
+    if (message.type === 'session_evicted') {
+      ws.close();
+      return;
+    }
+    if (checkingNode) {
+      if (message.type !== 'command_result') return;
+      if (message.status === 'ok' && Array.isArray(message.messages)) {
+        for (const line of message.messages) {
+          usersNode ??= nodeFromUsers(line);
+        }
+      }
+      if (message.final !== false) {
+        if (usersNode !== null && usersNode !== config.callsign) {
+          wrongNode(usersNode);
+        } else if (message.status !== 'ok' || (usersNode === null && !nodeVerified)) {
+          console.error(`DXWeb omitted its node callsign and show/users could not verify ${config.callsign}.`);
+          ws.terminate();
+        } else {
+          checkingNode = false;
+          startFeed();
+        }
+      }
+      return;
+    }
+
     if (message.type === 'feed' && message.feed === 'human') {
       const spot = feedSpot(message.payload);
       if (spot && !spots.some(previous => spotKey(previous) === spotKey(spot)) && mergeSpots([spot])) {
@@ -232,7 +287,6 @@ function connectDxWeb() {
         history = null;
       }
     }
-    if (message.type === 'session_evicted') ws.close();
   });
   ws.on('close', () => {
     clearTimeout(authDeadline);

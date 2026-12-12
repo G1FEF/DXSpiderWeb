@@ -215,6 +215,8 @@ Keep the config readable only by the vhost account. From the directory above the
 flock -n .dxspider-state/live-spots-worker.lock node DXSpiderWeb/live-spots-relay.mjs
 ```
 
+If DXWeb reports a different node callsign, check that `live_spots.callsign` is the server's node callsign and `websocket_url` reaches that node. The `/healthz` response includes `node_call` when available. If DXWeb omits it, the relay checks the local-node heading from `show/users` after login and waits for that check before publishing spots.
+
 The relay is a long-running process. Use your host's process supervisor to keep it running. On a vhost without a supervisor, a Linux user crontab can start it when absent. Stop any foreground test first:
 
 ```cron
