@@ -244,6 +244,13 @@ function updateHomepages(string $page, string $state, bool $dryRun): int
                 continue;
             }
 
+            if (preg_match('/\A[a-z][a-z0-9-]*\.html\z/', $href)) {
+                if (!is_file(dirname($path) . '/' . $href)) {
+                    $issues[] = basename($path) . ": missing local page $href";
+                }
+                continue;
+            }
+
             if (!array_key_exists($href, $checked)) {
                 try {
                     $checked[$href] = checkLink($href);

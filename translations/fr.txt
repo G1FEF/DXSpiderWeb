@@ -47,4 +47,5 @@ Wiki DXSpider
 Liste de diffusion d’assistance DXSpider
 Dirk Koopman, G1TLH, a créé DXSpider en 1998.
 Licence Artistic 2.0
+Activité du réseau
 Logiciel libre de cluster DX pour radioamateurs.

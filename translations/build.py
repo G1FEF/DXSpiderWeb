@@ -40,6 +40,7 @@ phrases = [
     'DXSpider documentation and support',
     'The DXSpider wiki has command references, node configuration and troubleshooting guides. The support mailing list is where operators and sysops can ask questions about installation, upgrades and running a node.',
     'DXSpider wiki', 'DXSpider support mailing list', 'DXSpider was created by Dirk Koopman, G1TLH, in 1998.', 'Artistic License 2.0',
+    'Network activity',
     'Open-source DX cluster software for amateur radio.',
 ]
 

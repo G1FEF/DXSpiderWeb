@@ -1,0 +1,211 @@
+<?php
+
+declare(strict_types=1);
+
+const DX_CALL_PATTERN = '[A-Z0-9]{2,10}(?:-[0-9]{1,2})?';
+
+function dxCallsign(string $value): bool
+{
+    return preg_match('/\A' . DX_CALL_PATTERN . '\z/', $value) === 1
+        && preg_match('/[A-Z]/', $value) === 1
+        && preg_match('/[0-9]/', explode('-', $value, 2)[0]) === 1;
+}
+
+final class DxEndpointUnreachable extends RuntimeException
+{
+}
+
+/** A DXSpider user session with bounded reads and basic Telnet option negotiation. */
+final class DxSpiderSession
+{
+    private $socket;
+    private string $prompt;
+    private string $buffer = '';
+    private string $telnetTail = '';
+
+    public function __construct(string $node, array $endpoint, string $defaultLogin)
+    {
+        $host = $endpoint['host'];
+        $port = $endpoint['port'] ?? 7300;
+        $login = $endpoint['login'] ?? $defaultLogin;
+        $address = str_contains($host, ':') ? "[$host]" : $host;
+        $socket = @stream_socket_client("tcp://$address:$port", $error, $message, 3);
+        if ($socket === false) {
+            // Connection refused, network/host unreachable or timed out on Linux and BSD.
+            if (in_array($error, [51, 60, 61, 65, 101, 110, 111, 113], true)) {
+                throw new DxEndpointUnreachable($message);
+            }
+            throw new RuntimeException('Connection could not be checked: ' . $message);
+        }
+
+        $this->socket = $socket;
+        stream_set_timeout($socket, 6);
+        $this->prompt = '/^' . preg_quote($login, '/') . ' de ' . preg_quote($node, '/')
+            . ' [^\n]* dxspider >[ \t]*$/mi';
+        try {
+            $this->readUntil('/(?:^|\n)login:[ \t]*/i');
+            $this->send($login . "\r\n");
+            $this->readUntil($this->prompt);
+        } catch (Throwable $problem) {
+            fclose($socket);
+            throw $problem;
+        }
+    }
+
+    public function command(string $command): string
+    {
+        $this->send($command . "\r\n");
+        return $this->readUntil($this->prompt);
+    }
+
+    public function close(): void
+    {
+        if (is_resource($this->socket)) {
+            @fwrite($this->socket, "bye\r\n");
+            fclose($this->socket);
+        }
+    }
+
+    private function send(string $data): void
+    {
+        if (@fwrite($this->socket, $data) !== strlen($data)) {
+            throw new RuntimeException('Could not write to the cluster session.');
+        }
+    }
+
+    private function readUntil(string $pattern): string
+    {
+        $deadline = hrtime(true) + 6_000_000_000;
+        while (true) {
+            if (preg_match($pattern, $this->buffer, $match, PREG_OFFSET_CAPTURE)) {
+                [$marker, $offset] = $match[0];
+                $body = substr($this->buffer, 0, $offset);
+                $this->buffer = substr($this->buffer, $offset + strlen($marker));
+                return $body;
+            }
+            if (strlen($this->buffer) > 2_000_000 || hrtime(true) >= $deadline) {
+                throw new RuntimeException('No complete cluster response before the size or time limit.');
+            }
+            $chunk = @fread($this->socket, 8192);
+            if ($chunk === false || $chunk === '') {
+                throw new RuntimeException('Cluster response timed out or the session closed before the expected prompt.');
+            }
+            $this->buffer .= str_replace(["\r", "\0"], '', $this->telnetText($chunk));
+        }
+    }
+
+    private function telnetText(string $chunk): string
+    {
+        $wire = $this->telnetTail . $chunk;
+        $this->telnetTail = '';
+        $text = '';
+        $start = 0;
+        while (($index = strpos($wire, "\xFF", $start)) !== false) {
+            $text .= substr($wire, $start, $index - $start);
+            if (!isset($wire[$index + 1])) {
+                $this->telnetTail = substr($wire, $index);
+                return $text;
+            }
+            $command = ord($wire[$index + 1]);
+            if ($command >= 251 && $command <= 254) {
+                if (!isset($wire[$index + 2])) {
+                    $this->telnetTail = substr($wire, $index);
+                    return $text;
+                }
+                if ($command === 251 || $command === 253) {
+                    $this->send("\xFF" . ($command === 251 ? "\xFE" : "\xFC") . $wire[$index + 2]);
+                }
+                $start = $index + 3;
+            } elseif ($command === 250) {
+                $end = strpos($wire, "\xFF\xF0", $index + 2);
+                if ($end === false) {
+                    $this->telnetTail = substr($wire, $index);
+                    if (strlen($this->telnetTail) > 4096) {
+                        throw new RuntimeException('Oversized Telnet subnegotiation.');
+                    }
+                    return $text;
+                }
+                $start = $end + 2;
+            } else {
+                if ($command === 255) {
+                    $text .= "\xFF";
+                }
+                $start = $index + 2;
+            }
+        }
+        return $text . substr($wire, $start);
+    }
+}
+
+/** Return node calls and aggregate user counts. Discard all user callsigns. */
+function parseDxRoutes(string $response, string $observer): array
+{
+    $routes = [];
+    $node = null;
+    $header = false;
+    foreach (explode("\n", $response) as $line) {
+        if (preg_match('/^Node\s+Callsigns\s*$/i', trim($line))) {
+            $header = true;
+            continue;
+        }
+        if (!$header || trim($line) === '' || preg_match('/^(?:DX de |WWV de |WCY de |To ALL |Announce )/i', $line)) {
+            continue;
+        }
+        $column = trim(substr($line, 0, 12));
+        $users = trim(substr($line, 12));
+        if ($column !== '') {
+            $node = trim($column, '()?');
+            if (!dxCallsign($node)) {
+                $node = null;
+                continue;
+            }
+            $routes[$node] = null;
+        }
+        if ($node === null || $users === '') {
+            continue;
+        }
+        if (preg_match('/^\(([0-9]+) users?\)$/i', $users, $count)) {
+            $routes[$node] = (int) $count[1];
+            continue;
+        }
+        $calls = preg_split('/\s+/', $users);
+        foreach ($calls as $call) {
+            if (dxCallsign(trim($call, '()?'))) {
+                $routes[$node] = ($routes[$node] ?? 0) + 1;
+            }
+        }
+    }
+    if (!$header || !array_key_exists($observer, $routes)) {
+        throw new RuntimeException('Unrecognised or incomplete show/configuration all response.');
+    }
+    return $routes;
+}
+
+/** Local link measurements only. Truncate columns before peer addresses. */
+function parseDxLinks(string $response): array
+{
+    $links = [];
+    foreach (explode("\n", $response) as $line) {
+        $call = trim(substr($line, 0, 10));
+        $software = trim(substr($line, 11, 4));
+        if (!dxCallsign($call) || !in_array($software, ['DXSP', 'CLX', 'DXNT', 'AR-C', 'AK1A', 'CCCL'], true)) {
+            continue;
+        }
+        $uptime = trim(substr($line, 33, 13));
+        $rtt = trim(substr($line, 46, 7));
+        $links[$call] = [
+            'software' => $software,
+            'uptime' => preg_match('/^(?:[0-9]+[dhms] ?)+$/', $uptime) ? $uptime : null,
+            'rtt_seconds' => is_numeric($rtt) ? (float) $rtt : null,
+        ];
+    }
+    return $links;
+}
+
+function parseDxVersion(string $response): string
+{
+    if (!preg_match('/^DXSpider v([0-9]+(?:\.[0-9]+)+) \(build ([0-9]+)\b/im', $response, $version)) {
+        throw new RuntimeException('The endpoint did not return a DXSpider version.');
+    }
+    return "v{$version[1]} build {$version[2]}";
+}

@@ -47,4 +47,5 @@ Wiki de DXSpider
 Lista de correo de soporte de DXSpider
 Dirk Koopman, G1TLH, creó DXSpider en 1998.
 Licencia Artistic 2.0
+Actividad de la red
 Software de código abierto para clústeres DX de radioafición.

@@ -47,4 +47,5 @@ DXSpider 维基
 DXSpider 支持邮件列表
 DXSpider 由 Dirk Koopman（G1TLH）于 1998 年创建。
 Artistic 2.0 许可证
+网络动态
 开源的业余无线电 DX 集群软件。

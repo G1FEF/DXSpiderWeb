@@ -165,3 +165,28 @@ code { direction: ltr; unicode-bidi: isolate; }
   .header-row { flex-direction: row; align-items: center; }
   .header-row nav { order: 1; width: 100%; margin-inline-start: 0; }
 }
+
+.activity-hero h1 { max-width: none; }
+.activity-message { margin-top: 1rem; color: var(--lime); }
+.activity-observers { padding-inline-start: 1.2rem; margin-block: 1rem; }
+.activity-history summary { cursor: pointer; font-weight: 700; }
+.activity-history ol { padding-inline-start: 1.2rem; }
+.activity-history li { margin-block: .4rem; }
+.activity-history meter { display: block; width: min(100%, 22rem); }
+.activity-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.25rem .75rem; }
+.activity-filters label { display: grid; gap: .2rem; font-weight: 700; }
+.activity-filters :is(input, select),
+.activity-more {
+  border: 1px solid var(--green);
+  border-radius: .35rem;
+  padding: .45rem .65rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+.activity-table { overflow: auto; max-height: 38rem; margin-block: .65rem; border: 1px solid var(--line); background: var(--white); }
+.activity-table table { border-collapse: separate; border-spacing: 0; min-width: 67rem; width: 100%; }
+.activity-table :is(th, td) { border-bottom: 1px solid var(--line); padding: .5rem .65rem; text-align: start; vertical-align: top; }
+.activity-table thead { position: sticky; top: 0; background: var(--paper); }
+.activity-table tbody th { white-space: nowrap; }
+.activity-more { cursor: pointer; }

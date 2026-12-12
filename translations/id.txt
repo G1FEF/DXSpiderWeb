@@ -47,4 +47,5 @@ Wiki DXSpider
 Milis dukungan DXSpider
 DXSpider dibuat oleh Dirk Koopman, G1TLH, pada tahun 1998.
 Lisensi Artistic 2.0
+Aktivitas jaringan
 Perangkat lunak klaster DX sumber terbuka untuk radio amatir.

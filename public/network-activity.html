@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DX Cluster Network Activity | DXSpider</title>
+<meta name="description" content="See DX cluster nodes reported by DXSpider observers, route differences, direct peer statistics and recent network activity.">
+<link rel="canonical" href="https://www.dxspider.net/network-activity.html">
+<link rel="stylesheet" href="style.css">
+<script src="network-activity.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Main"><a href="./">Home</a><a href="network-activity.html" aria-current="page">Network activity</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">Network activity</h1>
+      <p class="lede">See which DX cluster nodes are visible to our DXSpider observers and where their views differ.</p>
+      <p id="snapshot-status" class="activity-message" role="status">Loading the latest snapshot…</p>
+      <noscript><p>Enable JavaScript to view the latest network snapshot.</p></noscript>
+    </div>
+  </section>
+  <div id="network-data" hidden>
+    <section class="section" aria-labelledby="observer-heading">
+      <div class="wrap">
+        <h2 id="observer-heading">Observer coverage</h2>
+        <p id="network-summary" class="section-intro"></p>
+        <ul id="observer-list" class="activity-observers"></ul>
+        <details class="activity-history">
+          <summary>Visible node count over the last 24 hours</summary>
+          <p>Each row shows the most recent successful snapshot for that UTC hour.</p>
+          <ol id="network-history"></ol>
+        </details>
+      </div>
+    </section>
+    <section class="section guide-section" aria-labelledby="node-heading">
+      <div class="wrap">
+        <h2 id="node-heading">DX cluster nodes</h2>
+        <p class="section-intro">A missing route means another observer, a direct peer link or a direct check still saw the node. An unreachable endpoint is a failed direct connection from this collector. Nodes absent from all responding observers have an unknown status unless a direct check provides more evidence.</p>
+        <div class="activity-filters">
+          <label for="node-search">Find a node
+            <input id="node-search" type="search" placeholder="Enter a callsign" autocomplete="off">
+          </label>
+          <label for="node-status">Filter by status
+            <select id="node-status">
+              <option value="">All statuses</option>
+              <option value="visible">Visible</option>
+              <option value="missing_route">Missing route</option>
+              <option value="not_seen">Not seen</option>
+              <option value="endpoint_unreachable">Endpoint unreachable</option>
+            </select>
+          </label>
+        </div>
+        <p id="results-count" role="status"></p>
+        <div class="activity-table" role="region" aria-label="Node observations" tabindex="0">
+          <table>
+            <caption class="visually-hidden">Latest node observations. Times are in UTC.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Node</th>
+                <th scope="col">Status</th>
+                <th scope="col">Seen by</th>
+                <th scope="col">Missing from</th>
+                <th scope="col">Reported users</th>
+                <th scope="col">First seen (UTC)</th>
+                <th scope="col">Last seen (UTC)</th>
+                <th scope="col">Direct observations</th>
+              </tr>
+            </thead>
+            <tbody id="node-rows"></tbody>
+          </table>
+        </div>
+        <button id="show-more" class="activity-more" type="button" hidden>Show more nodes</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row"><p>DXSpider</p><a href="./">Project homepage</a></div>
+</footer>
+</body>
+</html>

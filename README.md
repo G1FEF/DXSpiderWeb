@@ -80,3 +80,40 @@ PATH=/usr/local/bin:/usr/bin:/bin
 ```
 
 If the vhost directory is itself the checkout, use `php update-dxspider.php` after the `cd` in the cron entry. If you use explicit paths, pass the same private state directory to the deployment script and the cron updater so they share a lock. A run with no changes or issues is quiet. The updater exits with status `1` for version or link-check issues and `2` for usage or fatal errors.
+
+## Collect network activity every five minutes
+
+The [Network Activity page](https://www.dxspider.net/network-activity.html) reads a public JSON snapshot. The collector uses PHP **8.4 CLI** with PDO SQLite and needs an outbound TCP connection to the configured DXSpider user ports. Deploy the website files first, then run these commands from the vhost directory, one level above the web root.
+
+```sh
+php DXSpiderWeb/network-collector.php --dry-run
+php DXSpiderWeb/network-collector.php
+```
+
+Use `php network-collector.php` if the vhost directory itself is the checkout. If the vhost serves a folder other than `public_html/`, pass the same `--web-root DIRECTORY` as for deployment. The dry run prints the snapshot without writing public data or SQLite history. A successful collection publishes `network-activity.json` in the web root and keeps the database at `.dxspider-state/network.sqlite`. The deployment script preserves the generated snapshot.
+
+The shipped [configuration](network-config.php) starts with G1FEF-2 at `dxc.hamserve.uk:7300`, using the dedicated read-only login `G1FEF-89`. To add redundant observers or direct checks, copy the configuration into the private state directory and edit that copy:
+
+```sh
+install -d -m 0700 .dxspider-state
+cp -n DXSpiderWeb/network-config.php .dxspider-state/network-config.php
+```
+
+Key each `observers` or `direct_checks` entry by the DXSpider node's expected callsign. Give each endpoint a `host` and optional `port` and `login`. Use a dedicated user login that receives an English routing table, and choose observers with different peer links for better coverage. Optional `direct_checks` are only attempted for explicitly configured endpoints when a responding observer lacks the route. A successful direct check verifies the responding DXSpider callsign and version. The collector polls each observer independently and compares the views of only those that answered.
+
+| Status | Evidence |
+| --- | --- |
+| Visible | Every responding observer reported the node in its routing table. |
+| Missing route | A responding observer omitted it, while another observer, a direct peer link, or a successful direct check saw it. |
+| Not seen | The responding observers omitted it and its reachability is unknown. |
+| Endpoint unreachable | No responding observer reported the route and the configured direct port failed to connect. This is a measurement from the collector. |
+
+Reported user counts come from the first responding observer with a count for that node. Direct link uptime and RTT measure an observer's own link. The public snapshot includes node callsigns and aggregate counts. User callsigns, endpoint addresses, login callsigns, and the SQLite database stay private. If all observers fail, the collector retains the previous public snapshot, which the page marks stale after 15 minutes.
+
+Add this entry to the vhost account's crontab. For a custom web root like `https/`, append `--web-root https`.
+
+```cron
+*/5 * * * * cd "$HOME/dxspider.net" && php DXSpiderWeb/network-collector.php
+```
+
+Adjust the directory and PHP CLI as in the updater example. The collector shares the deployer's lock and skips overlapping runs.

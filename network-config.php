@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    // Use a dedicated read-only login, distinct from any operator or peer link.
+    'login' => 'G1FEF-89',
+    'observers' => [
+        'G1FEF-2' => ['host' => 'dxc.hamserve.uk', 'port' => 7300],
+        // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300, 'login' => 'YOUR-CALL-90'],
+    ],
+    // Optional direct DXSpider user endpoints, keyed by the node callsign.
+    // Probes run when a successful observer is missing the route.
+    'direct_checks' => [
+        // 'OTHER-NODE-CALL' => ['host' => 'cluster.example.net', 'port' => 7300],
+    ],
+    'retention_days' => 30,
+];
