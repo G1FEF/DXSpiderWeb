@@ -145,6 +145,15 @@ Install or replace the optional read-only [`show/webnodes` command](dxspider/loc
    ],
    ```
 
-4. Run `show/webnodes` as the collector login to check the installation. A supported observer includes a `DXSPIDER-NODE-USERS 1` section. Each row contains the node callsign, advertised count, and Unix receipt timestamp. Then run the collector again from the vhost directory, for example `php network-collector.php --web-root https` if that is your public directory.
+4. Run `show/webnodes` as the collector login to check the installation. The `DXSPIDER-NODE-USERS 1` section follows the software section. Each data row contains the node callsign, advertised count, and Unix receipt timestamp. Then run the collector again from the vhost directory, for example `php network-collector.php --web-root https` if that is your public directory.
 
-Advertised counts require an observer build that provides `DXHealth::pc92k_advertised_get` and has DXSpider metrics collection enabled. On builds with DXWeb Admin, enable metrics collection there. In the Mojo implementation this writes `/spider/local_data/dxweb-metrics-policy.json` with `{"enabled":true}`. The observer fills its in-memory cache as keepalives arrive, normally about once an hour per advertising DXSpider node. Older observers and older copies of `show/webnodes` continue to supply versions through the existing protocol. The same `collect_node_versions` setting enables both sources when the updated command is present.
+The user-count section reports one of four states:
+
+| Status | Meaning |
+| --- | --- |
+| `READY` | The observer has received advertised counts, listed below the status. |
+| `WAITING` | Metrics collection is active and no counts are cached for known nodes. The observer fills the cache as keepalives arrive, normally about once an hour per advertising DXSpider node. The cache starts empty after a restart. |
+| `DISABLED` | DXSpider reports metrics collection is disabled. In DXWeb Admin, open **System → Metrics collection**, tick **Enable historical metrics collection**, and select **Save**. If the status stays disabled, verify that the DXSpider process can read `/spider/local_data/dxweb-metrics-policy.json` and that it contains `{"enabled":true}`. |
+| `UNSUPPORTED` | The observer build lacks `DXHealth::pc92k_advertised_get`. |
+
+If the command only displays software rows, check the installed copy and clear the command cache as in step 1. Older observers and older copies of `show/webnodes` continue to supply versions through the existing protocol. The same `collect_node_versions` setting enables both sources when the updated command is present.

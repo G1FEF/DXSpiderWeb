@@ -8,11 +8,13 @@ return (1, $self->msg('e5')) unless $collectors{uc($self->call)};
 my @out = ('DXSPIDER-NODE-SOFTWARE 1');
 my @counts;
 my $advertised = DXHealth->can('pc92k_advertised_get');
+my $metrics_enabled = DXHealth->can('metrics_collection_enabled');
+my $collect_counts = $advertised && (!$metrics_enabled || $metrics_enabled->());
 for my $node (sort { $a->call cmp $b->call } Route::Node::get_all()) {
     my $call = $node->call;
     next unless $call =~ /\A[A-Z0-9]{2,10}(?:-[0-9]{1,2})?\z/;
 
-    if ($advertised && $call ne $main::mycall) {
+    if ($collect_counts && $call ne $main::mycall) {
         my $report = $advertised->($call);
         if ($report && $report->{users} =~ /\A[0-9]+\z/ && $report->{seen} =~ /\A[1-9][0-9]*\z/) {
             push @counts, join(' ', $call, $report->{users}, $report->{seen});
@@ -54,7 +56,13 @@ for my $node (sort { $a->call cmp $b->call } Route::Node::get_all()) {
     push @out, join(' ', $call, $software, $version, $build);
 }
 push @out, 'END DXSPIDER-NODE-SOFTWARE';
-if ($advertised) {
-    push @out, 'DXSPIDER-NODE-USERS 1', @counts, 'END DXSPIDER-NODE-USERS';
+my $status = 'WAITING';
+if (!$advertised) {
+    $status = 'UNSUPPORTED';
+} elsif (!$collect_counts) {
+    $status = 'DISABLED';
+} elsif (@counts) {
+    $status = 'READY';
 }
+push @out, 'DXSPIDER-NODE-USERS 1', "STATUS $status", @counts, 'END DXSPIDER-NODE-USERS';
 return (1, @out);
