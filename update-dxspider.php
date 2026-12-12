@@ -213,10 +213,16 @@ function updateHomepages(string $page, string $state, bool $dryRun): int
                 continue;
             }
 
-            if ($href === './' || preg_match('/\A[a-z][a-z0-9-]*\.html\z/', $href)) {
-                $localPage = $href === './' ? 'index.html' : $href;
-                if (!is_file(dirname($path) . '/' . $localPage)) {
+            [$target, $fragment] = array_pad(explode('#', $href, 2), 2, null);
+            if ($target === './' || preg_match('/\A[a-z][a-z0-9-]*\.html\z/', $target)) {
+                $localPath = dirname($path) . '/' . ($target === './' ? 'index.html' : $target);
+                if (!is_file($localPath)) {
                     $issues[] = basename($path) . ": missing local page $href";
+                } elseif ($fragment !== null && $fragment !== '') {
+                    $localDocument = $pages[$localPath][1] ?? readHomepage($localPath)[1];
+                    if ($localDocument->getElementById(rawurldecode($fragment)) === null) {
+                        $issues[] = basename($path) . ": broken page anchor $href";
+                    }
                 }
                 continue;
             }

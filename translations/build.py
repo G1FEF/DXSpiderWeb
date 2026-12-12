@@ -107,10 +107,9 @@ header_phrases = {'Main', 'Network activity', *home_sections}
 
 def site_header(code, kind, text, home_text):
     home = page_file('home', code)
-    section_base = '' if kind == 'home' else home
     destinations = [
         ('home', home, text['home']),
-        *((None, f'{section_base}#{label.lower()}', home_text[label]) for label in home_sections),
+        *((None, f'{home}#{label.lower()}', home_text[label]) for label in home_sections),
         ('activity', page_file('activity', code), text['activity']),
         ('software', page_file('software', code), text['software_chart']),
         ('spots', page_file('spots', code), text['spots_title']),
