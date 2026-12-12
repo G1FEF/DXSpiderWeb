@@ -141,6 +141,9 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
     $observers = [];
     $version = [];
     $software = [];
+    $softwareReports = [];
+    $nonSpiderPeers = [];
+    $untypedBuilds = [];
     $users = [];
     $localUsers = [];
     $advertisedUsers = [];
@@ -164,8 +167,11 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
             $software[$name] = 'DXSpider';
         }
         foreach ($result['software'] as $call => $reported) {
-            $software[$call] ??= $reported['software'];
-            $version[$call] ??= $reported['version'];
+            if ($reported['software'] === null) {
+                $untypedBuilds[$call] ??= $reported['version'];
+            } else {
+                $softwareReports[$call][$reported['software']] ??= $reported['version'];
+            }
         }
         foreach ($result['routes'] as $call => $count) {
             $routes[$call][] = $name;
@@ -184,8 +190,21 @@ function snapshotNetwork(PDO $db, array $config, array $observations, int $now):
         }
         foreach ($result['links'] as $call => $link) {
             $links[$call][] = ['observer' => $name, ...$link];
-            $software[$call] ??= DX_SOFTWARE_NAMES[$link['software']] ?? null;
+            if ($link['software'] !== 'DXSP') {
+                $nonSpiderPeers[$call] ??= DX_SOFTWARE_NAMES[$link['software']];
+            }
         }
+    }
+
+    foreach (array_unique([...array_keys($softwareReports), ...array_keys($links)]) as $call) {
+        if (isset($software[$call])) {
+            continue;
+        }
+        $reports = $softwareReports[$call] ?? [];
+        // A configured DXSP link can carry PC9X traffic from other software.
+        $family = $nonSpiderPeers[$call] ?? array_key_first(array_diff_key($reports, ['DXSpider' => true])) ?? 'DXSpider';
+        $software[$call] = $family;
+        $version[$call] = $reports[$family] ?? ($family === 'DXSpider' ? ($untypedBuilds[$call] ?? null) : null);
     }
 
     foreach ($advertisedUsers as $call => $report) {

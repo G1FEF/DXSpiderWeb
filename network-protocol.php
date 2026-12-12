@@ -221,6 +221,32 @@ function parseDxVersion(string $response): string
     return "v{$version[1]} build {$version[2]}";
 }
 
+/** A routing sort of Spider can also identify a PC9X-compatible peer. */
+function reportedDxSoftware(string $code, ?string $version, ?string $build): ?array
+{
+    if ($code === 'DXSP') {
+        // AR-Cluster 6.6 advertises its release in PC92K. Its legacy 5499
+        // identity appears as 1.99, which does not identify a software family.
+        if ($version !== null && preg_match('/\A6\.6(?:\.[0-9]+)*\z/', $version)) {
+            $code = 'AR-C';
+        } elseif ($version === null && $build !== null) {
+            return ['software' => null, 'version' => 'build ' . $build];
+        } elseif ($version === null || !preg_match('/\A1\.5[0-7](?:\.[0-9]+)*\z/', $version)) {
+            return null;
+        }
+    }
+
+    if ($version !== null) {
+        if ($code === 'DXSP') {
+            $version = 'v' . $version;
+        }
+        if ($build !== null) {
+            $version .= ' build ' . $build;
+        }
+    }
+    return ['software' => DX_SOFTWARE_NAMES[$code], 'version' => $version];
+}
+
 /** A null response means the optional node-side command is unavailable. */
 function parseDxWebNodes(string $response): ?array
 {
@@ -234,11 +260,10 @@ function parseDxWebNodes(string $response): ?array
             || !isset(DX_SOFTWARE_NAMES[$match[2]]) || !dxCallsign($match[1])) {
             continue;
         }
-        $version = $match[3] === '-' ? null : ($match[2] === 'DXSP' ? 'v' : '') . $match[3];
-        if ($match[4] !== '-') {
-            $version = trim(($version ?? '') . ' build ' . $match[4]);
+        $reported = reportedDxSoftware($match[2], $match[3] === '-' ? null : $match[3], $match[4] === '-' ? null : $match[4]);
+        if ($reported !== null) {
+            $nodes[$match[1]] = $reported;
         }
-        $nodes[$match[1]] = ['software' => DX_SOFTWARE_NAMES[$match[2]], 'version' => $version];
     }
     return $nodes;
 }
@@ -267,19 +292,18 @@ function parseDxNodeSoftware(string $response): array
     foreach (explode("\n", $response) as $line) {
         if (preg_match('/^(' . DX_CALL_PATTERN . ')\s+(Spider|Clx|DXNet|ARClus|CCClus|AK1A)(?:\s+(\d[0-9.\-]*)(?:\s+build:\s*(\d+))?)?\s*$/i', $line, $match)
             && dxCallsign(strtoupper($match[1]))) {
-            $software = match (strtolower($match[2])) {
-                'spider' => 'DXSpider',
-                'arclus' => 'AR-Cluster',
-                'ccclus' => 'CC Cluster',
+            $code = match (strtolower($match[2])) {
+                'spider' => 'DXSP',
+                'arclus' => 'AR-C',
+                'ccclus' => 'CCCL',
                 'clx' => 'CLX',
-                'dxnet' => 'DXNet',
+                'dxnet' => 'DXNT',
                 default => 'AK1A',
             };
-            $version = !empty($match[3]) ? $match[3] : null;
-            if ($version !== null && isset($match[4])) {
-                $version = "v$version build {$match[4]}";
+            $reported = reportedDxSoftware($code, ($match[3] ?? '') ?: null, $match[4] ?? null);
+            if ($reported !== null) {
+                $nodes[strtoupper($match[1])] = $reported;
             }
-            $nodes[strtoupper($match[1])] = ['software' => $software, 'version' => $version];
         }
     }
     return $nodes;
