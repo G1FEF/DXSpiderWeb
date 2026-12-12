@@ -45,27 +45,21 @@ function removeDeploymentStage(string $stage): void
 
 function deployWebsite(array $args): int
 {
-    $dryRun = ($args[0] ?? '') === '--dry-run';
-    if ($dryRun) {
-        array_shift($args);
-    }
-    if (!in_array(count($args), [0, 2], true) || str_starts_with($args[0] ?? '', '--')) {
-        fwrite(STDERR, "Usage: php deploy-dxspider.php [--dry-run] [path/to/web-root path/to/private-state]\n");
-        return 2;
-    }
     requireUpdaterRuntime();
+    $checkout = findWebsiteCheckout();
+    if ($checkout === null) {
+        throw new RuntimeException('The deployment script needs a Git checkout alongside it or in ./DXSpiderWeb.');
+    }
+    [$dryRun, $webArgument, $stateArgument] = websiteCliOptions($args, 'deploy-dxspider.php', $checkout);
     if (!$dryRun && !stream_isatty(STDIN)) {
         throw new RuntimeException('Run the deployment in a terminal to review and confirm it, or use --dry-run.');
     }
-
-    [$webArgument, $stateArgument] = $args === [] ? vhostPaths() : $args;
     $web = realpath($webArgument);
-    $checkout = __DIR__;
     if ($web === false || !is_dir($web) || (!$dryRun && !is_writable($web))) {
         throw new RuntimeException('Use an existing web root that the deployment account can write to.');
     }
-    if (insideDirectory($web, $checkout) || insideDirectory($checkout, $web)) {
-        throw new RuntimeException('Keep the checkout and the live web root in separate directories.');
+    if (!isDeploymentWebRoot($web, $checkout)) {
+        throw new RuntimeException('Choose a live web root separate from the Git metadata and tracked source files.');
     }
     $state = updaterStateDirectory($stateArgument);
     if (insideDirectory($state, $web)) {
@@ -82,7 +76,12 @@ function deployWebsite(array $args): int
         if (git('-C', $checkout, 'status', '--porcelain', '--untracked-files=no') !== '') {
             throw new RuntimeException('Commit or otherwise resolve tracked changes before deploying.');
         }
-        deploymentCommand(['git', '-C', $checkout, 'pull', '--ff-only']);
+        deploymentCommand(['git', '-C', $checkout, 'fetch']);
+        $upstream = git('-C', $checkout, 'rev-parse', '@{upstream}');
+        if (!isDeploymentWebRoot($web, $checkout, $upstream)) {
+            throw new RuntimeException('The upstream branch tracks files in the live web root. Move the checkout before deploying.');
+        }
+        deploymentCommand(['git', '-C', $checkout, 'merge', '--ff-only', $upstream]);
         $commit = git('-C', $checkout, 'rev-parse', '--short', 'HEAD');
 
         $path = $state . '/deploy-' . bin2hex(random_bytes(8));

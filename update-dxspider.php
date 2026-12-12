@@ -296,30 +296,42 @@ function insideDirectory(string $path, string $directory): bool
     return $path === $directory || str_starts_with($path, rtrim($directory, '/') . '/');
 }
 
-function vhostPaths(): array
+function findWebsiteCheckout(): ?string
 {
-    $parent = getcwd();
-    if ($parent === false || insideDirectory($parent, __DIR__)) {
-        throw new RuntimeException('Run from the vhost directory above the web root, outside the Git checkout.');
-    }
-
-    $roots = [];
-    foreach (['public_html', 'public', 'htdocs', 'www', 'html'] as $name) {
-        $path = realpath($parent . '/' . $name);
-        if ($path !== false && is_dir($path) && dirname($path) === $parent) {
-            $roots[$path] = true;
+    foreach ([__DIR__, realpath('DXSpiderWeb')] as $candidate) {
+        if ($candidate !== false && file_exists($candidate . '/.git')) {
+            return $candidate;
         }
     }
-    if (count($roots) !== 1) {
-        throw new RuntimeException(
-            'Expected one web root directly below the current directory (public_html, public, htdocs, www, or html).'
-            . ' If it has another name or several directories match, pass the site and state paths explicitly.',
-        );
+    return null;
+}
+
+function isDeploymentWebRoot(string $web, ?string $checkout, ?string $tree = null): bool
+{
+    if ($checkout === null) {
+        return true;
+    }
+    if (insideDirectory($checkout, $web) || insideDirectory($web, $checkout . '/.git')) {
+        return false;
+    }
+    if (!insideDirectory($web, $checkout)) {
+        return true;
     }
 
-    $web = array_key_first($roots);
-    if (insideDirectory($web, __DIR__) || insideDirectory(__DIR__, $web)) {
-        throw new RuntimeException('Keep the checkout and the live web root in separate directories.');
+    $relative = substr($web, strlen($checkout) + 1);
+    $command = $tree === null ? ['ls-files', '--', $relative . '/'] : ['ls-tree', $tree, '--', $relative];
+    return git('-C', $checkout, '--literal-pathspecs', ...$command) === '';
+}
+
+function vhostPaths(string $webDirectory, ?string $checkout): array
+{
+    $parent = getcwd();
+    $web = realpath($webDirectory);
+    if ($parent === false || $web === false || !is_dir($web) || dirname($web) !== $parent) {
+        throw new RuntimeException("Web directory '$webDirectory' must exist directly below the current directory.");
+    }
+    if (!isDeploymentWebRoot($web, $checkout)) {
+        throw new RuntimeException("Web directory '$webDirectory' overlaps Git metadata or tracked source files.");
     }
 
     $state = $parent . '/.dxspider-state';
@@ -327,6 +339,41 @@ function vhostPaths(): array
         throw new RuntimeException('The default .dxspider-state must be a directory inside the vhost.');
     }
     return [$web, $state];
+}
+
+function websiteCliOptions(array $args, string $script, ?string $checkout, ?string $entryPage = null): array
+{
+    $dryRun = false;
+    $webDirectory = null;
+    $paths = [];
+    $target = $entryPage === null ? 'path/to/web-root' : 'path/to/index.html';
+    $usage = "Usage: php $script [--dry-run] [--web-root DIRECTORY | $target path/to/private-state]";
+
+    while ($args !== []) {
+        $arg = array_shift($args);
+        if ($arg === '--dry-run') {
+            $dryRun = true;
+        } elseif ($arg === '--web-root' || str_starts_with($arg, '--web-root=')) {
+            $directory = $arg === '--web-root' ? array_shift($args) : substr($arg, strlen('--web-root='));
+            if ($webDirectory !== null || $directory === null || $directory === '' || str_starts_with($directory, '--')) {
+                throw new InvalidArgumentException($usage);
+            }
+            $webDirectory = $directory;
+        } elseif (str_starts_with($arg, '--')) {
+            throw new InvalidArgumentException($usage);
+        } else {
+            $paths[] = $arg;
+        }
+    }
+
+    if (count($paths) === 2 && $webDirectory === null) {
+        return [$dryRun, ...$paths];
+    }
+    if ($paths !== []) {
+        throw new InvalidArgumentException($usage);
+    }
+    [$web, $state] = vhostPaths($webDirectory ?? 'public_html', $checkout);
+    return [$dryRun, $entryPage === null ? $web : $web . '/' . $entryPage, $state];
 }
 
 function updaterStateDirectory(string $path): string
@@ -361,22 +408,10 @@ function acquireUpdaterLock(string $state)
 
 function runUpdater(array $args): int
 {
-    $dryRun = ($args[0] ?? '') === '--dry-run';
-    if ($dryRun) {
-        array_shift($args);
-    }
-    if (!in_array(count($args), [0, 2], true) || str_starts_with($args[0] ?? '', '--')) {
-        fwrite(STDERR, "Usage: php update-dxspider.php [--dry-run] [path/to/index.html path/to/private-state]\n");
-        return 2;
-    }
-
     requireUpdaterRuntime();
-    if ($args === []) {
-        [$web, $stateArgument] = vhostPaths();
-        $pageArgument = $web . '/index.html';
-    } else {
-        [$pageArgument, $stateArgument] = $args;
-    }
+    [$dryRun, $pageArgument, $stateArgument] = websiteCliOptions(
+        $args, 'update-dxspider.php', findWebsiteCheckout(), 'index.html',
+    );
     $page = realpath($pageArgument);
     if ($page === false || !is_file($page) || is_link($pageArgument)) {
         throw new RuntimeException('The homepage must be an existing regular file.');
