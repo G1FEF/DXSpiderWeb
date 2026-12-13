@@ -62,7 +62,7 @@ Conteúdo e disponibilidade
 As estatísticas refletem os observadores que responderam durante a coleta e podem mudar ou ficar desatualizadas. As informações são de uso geral. Os sites vinculados são responsáveis pelo próprio conteúdo e termos. Os recursos podem mudar ou ficar indisponíveis durante manutenção.
 Seus direitos e contato
 Estes termos respeitam seus direitos legais e as responsabilidades que a lei não permite limitar. Se tiver dúvidas, fale com o responsável pelo site.
-Software e versão
+Software
 Software de cluster DX
 Veja quais softwares os nós usam no registro da rede. Os nós sem um tipo de software informado são agrupados em “Outros”.
 Tipo de software

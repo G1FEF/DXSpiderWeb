@@ -62,7 +62,7 @@ Content and availability
 Published statistics reflect the observers that responded during collection and may change or become out of date. Site information is provided for general use. Linked sites are responsible for their own content and terms. Features and content may change or be unavailable during maintenance.
 Your rights and contact
 These terms apply subject to your statutory rights and any liability that cannot lawfully be limited. Contact the website maintainer with questions about these terms.
-Software and version
+Software
 DX cluster software
 Explore the software used by nodes in the network snapshot. Nodes without a reported software type are grouped under Other.
 Software type

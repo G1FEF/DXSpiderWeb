@@ -62,7 +62,7 @@ Konten dan ketersediaan
 Statistik mencerminkan pengamat yang merespons saat pengumpulan dan dapat berubah atau menjadi usang. Informasi situs disediakan untuk penggunaan umum. Situs tertaut bertanggung jawab atas konten dan ketentuannya sendiri. Fitur dapat berubah atau tidak tersedia selama pemeliharaan.
 Hak Anda dan kontak
 Ketentuan ini berlaku dengan tetap menghormati hak hukum Anda dan kewajiban yang menurut hukum tidak dapat dibatasi. Hubungi pengelola situs jika ada pertanyaan.
-Perangkat lunak dan versi
+Perangkat lunak
 Perangkat lunak klaster DX
 Lihat perangkat lunak yang digunakan oleh simpul dalam cuplikan jaringan. Simpul yang tidak melaporkan jenis perangkat lunaknya dikelompokkan sebagai “Lainnya”.
 Jenis perangkat lunak

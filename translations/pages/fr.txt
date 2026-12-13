@@ -62,7 +62,7 @@ Contenu et disponibilité
 Les statistiques reflètent les observateurs ayant répondu lors de la collecte et peuvent évoluer ou devenir obsolètes. Les informations sont fournies à titre général. Les sites liés sont responsables de leur contenu et de leurs conditions. Les fonctionnalités peuvent évoluer ou être interrompues pour maintenance.
 Vos droits et contact
 Ces conditions s’appliquent sous réserve de vos droits légaux et des responsabilités que la loi interdit de limiter. Contactez le responsable du site pour toute question.
-Logiciel et version
+Logiciel
 Logiciels de cluster DX
 Découvrez les logiciels utilisés par les nœuds dans le relevé du réseau. Les nœuds dont le logiciel est inconnu sont regroupés sous « Autres ».
 Type de logiciel
