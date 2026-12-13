@@ -126,7 +126,7 @@ Network Activity and the footer policy pages use the same ten languages as the h
 
 The build generates `sitemap.xml` with all canonical HTML URLs and `robots.txt` pointing to it. Submit the live sitemap URL in Google Search Console after deploying. Language links open the selected URL directly.
 
-Deployment uses the existing network and Live Spots snapshots to populate timestamped HTML summaries. After a successful network poll, the collector refreshes the summaries in all ten languages, including up to five spots from the relay's saved history when available. The Live Spots page still streams new spots as they arrive.
+Deployment uses the existing network snapshot to populate timestamped HTML summaries on the Network Activity and DX Cluster Software pages. After a successful network poll, the collector refreshes those summaries in all ten languages.
 
 ### Collect versions and advertised user counts from a DXSpider observer
 

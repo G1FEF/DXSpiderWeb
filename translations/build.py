@@ -180,7 +180,7 @@ def render_additional_page(kind, code, direction, text, home_text):
                     'software_total', 'published_snapshot', 'build_unknown', 'builds_empty')
             template = software_template
         else:
-            keys = ('spots_from', 'spots_empty', 'spots_stale', 'spots_unavailable', 'published_snapshot')
+            keys = ('spots_from', 'spots_empty', 'spots_stale', 'spots_unavailable')
             template = spots_template
     else:
         sections = policy_sections[kind]

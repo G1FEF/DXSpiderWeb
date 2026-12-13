@@ -11,12 +11,6 @@ function readWebsiteSnapshot(string $path): ?array
     return is_array($decoded) ? $decoded : null;
 }
 
-function readWebsiteSpots(string $state): ?array
-{
-    $history = readWebsiteSnapshot($state . '/live-spots-history.json');
-    return is_array($history['payload'] ?? null) ? $history['payload'] : null;
-}
-
 function escapeSummary(string $content): string
 {
     return htmlspecialchars($content, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -72,35 +66,18 @@ function softwareSummary(array $snapshot, array $text): string
         . summaryList($items);
 }
 
-function spotsSummary(array $snapshot, array $text): string
+function publishWebsiteSummaries(string $web, ?array $network): void
 {
-    $items = [];
-    foreach (array_slice($snapshot['spots'], 0, 5) as $spot) {
-        $frequency = $spot['frequency_khz'] ?? null;
-        if (!is_string($spot['dx'] ?? null) || !is_numeric($frequency) || (float) $frequency <= 0) {
-            continue;
-        }
-        $items[] = '<bdi dir="ltr">' . escapeSummary($spot['dx']) . '</bdi> · <bdi dir="ltr">'
-            . escapeSummary((string) $frequency) . ' kHz</bdi>';
-    }
-    return $items === [] ? '<p>' . escapeSummary($text['spots_empty']) . '</p>' : summaryList($items);
-}
-
-function publishWebsiteSummaries(string $web, ?array $network, ?array $spots): void
-{
-    $sources = [];
-    if (is_int($network['generated_at'] ?? null) && $network['generated_at'] > 0
-        && is_int($network['visible_nodes'] ?? null) && is_array($network['nodes'] ?? null)
-        && is_array($network['observers'] ?? null)) {
-        $sources['network-activity'] = ['activity', $network, $network['generated_at'], activitySummary(...)];
-        $sources['network-software'] = ['software', $network, $network['generated_at'], softwareSummary(...)];
-    }
-    if (is_int($spots['captured_at'] ?? null) && $spots['captured_at'] > 0
-        && is_string($spots['node'] ?? null) && is_array($spots['spots'] ?? null)) {
-        $sources['live-spots'] = ['spots', $spots, $spots['captured_at'], spotsSummary(...)];
+    if (!is_int($network['generated_at'] ?? null) || $network['generated_at'] <= 0
+        || !is_int($network['visible_nodes'] ?? null) || !is_array($network['nodes'] ?? null)
+        || !is_array($network['observers'] ?? null)) {
+        return;
     }
 
-    foreach ($sources as $stem => [$kind, $snapshot, $timestamp, $render]) {
+    $date = summaryTime($network['generated_at']);
+    $sources = ['activity' => activitySummary(...), 'software' => softwareSummary(...)];
+    foreach ($sources as $kind => $render) {
+        $stem = 'network-' . $kind;
         foreach (glob("$web/$stem*.html") ?: [] as $page) {
             if (is_link($page) || !preg_match("/\\A$stem(?:-[a-z]{2,3}(?:-[a-z]{2,8})?)?\\.html\\z/", basename($page))) {
                 continue;
@@ -117,14 +94,8 @@ function publishWebsiteSummaries(string $web, ?array $network, ?array $spots): v
             }
             $text = json_decode($match[1], true, 512, JSON_THROW_ON_ERROR);
             $title = escapeSummary($text['published_snapshot']);
-            $date = summaryTime($timestamp);
-            $label = $kind === 'spots'
-                ? strtr(escapeSummary($text['spots_from']), [
-                    '{node}' => '<bdi dir="ltr">' . escapeSummary($snapshot['node']) . '</bdi>',
-                    '{date}' => $date,
-                ])
-                : str_replace('{date}', $date, escapeSummary($text['captured']));
-            $body = $render($snapshot, $text);
+            $label = str_replace('{date}', $date, escapeSummary($text['captured']));
+            $body = $render($network, $text);
             $updated = preg_replace_callback($pattern, static fn (array $markers): string =>
                 $markers[1] . "\n  <section class=\"wrap snapshot-summary\" aria-labelledby=\"published-snapshot\">\n"
                 . "    <h2 id=\"published-snapshot\">$title</h2>\n    <p>$label</p>\n    $body\n  </section>\n  " . $markers[2],

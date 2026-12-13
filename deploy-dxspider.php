@@ -116,7 +116,6 @@ function deployWebsite(array $args): int
                     publishWebsiteSummaries(
                         $public,
                         readWebsiteSnapshot($argv[4] . '/network-activity.json'),
-                        readWebsiteSpots($state),
                     );
                 }
                 exit($status);

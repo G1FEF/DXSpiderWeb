@@ -46,7 +46,7 @@ function collectNetwork(array $args): int
             echo json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT) . "\n";
         } else {
             publishNetworkSnapshot($web, $snapshot);
-            publishWebsiteSummaries($web, $snapshot, readWebsiteSpots($state));
+            publishWebsiteSummaries($web, $snapshot);
         }
         return 0;
     } finally {
