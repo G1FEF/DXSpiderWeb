@@ -321,6 +321,11 @@ code { direction: ltr; unicode-bidi: isolate; }
 .activity-pagination { align-items: center; justify-content: center; margin-top: .75rem; }
 .activity-pagination button { cursor: pointer; }
 .activity-pagination button:disabled { cursor: auto; opacity: .6; }
+.software-hero { padding-block-end: clamp(1.5rem, 3vw, 2.5rem); }
+.software-breakdown { padding-block-start: 1rem; }
+.software-breakdown + .software-breakdown { padding-block-start: 0; }
+.software-layout h2 { font-size: clamp(1.2rem, 3vw, 1.65rem); }
+#build-empty { margin-block-start: .75rem; }
 .software-layout {
   max-width: 43rem;
   padding: clamp(1rem, 4vw, 2.5rem);

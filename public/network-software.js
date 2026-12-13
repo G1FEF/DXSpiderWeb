@@ -11,30 +11,42 @@ const softwareTime = new Intl.DateTimeFormat(softwareLocale, {
 });
 const softwareStatus = document.querySelector('#snapshot-status');
 
-function countSoftware(nodes) {
+function softwareName(node) {
+  return typeof node.software === 'string' ? node.software.trim() : '';
+}
+
+function buildName(node) {
+  const match = typeof node.version === 'string'
+    ? /^(?:v?(\d+(?:\.\d+)+)\s+)?build\s+(\d+)$/i.exec(node.version.trim()) : null;
+  if (!match) return null;
+  return match[1] ? `v${match[1]} · ${match[2]}` : match[2];
+}
+
+function countGroups(nodes, labelFor, unknownLabel) {
   const counts = new Map();
-  let other = 0;
+  let unknown = 0;
   for (const node of nodes) {
-    const name = typeof node.software === 'string' ? node.software.trim() : '';
-    if (!name || name.toLowerCase() === 'unknown') {
-      other++;
+    const label = labelFor(node);
+    if (label == null) {
+      unknown++;
     } else {
-      counts.set(name, (counts.get(name) ?? 0) + 1);
+      counts.set(label, (counts.get(label) ?? 0) + 1);
     }
   }
 
   const groups = [...counts].sort(([left, leftCount], [right, rightCount]) =>
-    rightCount - leftCount || left.localeCompare(right, softwareLocale)
-  ).map(([name, count], index) => ({name, count, swatch: index % 8}));
-  if (other > 0) groups.push({name: softwareMessages.software_other, count: other, swatch: 'other'});
+    rightCount - leftCount || left.localeCompare(right, softwareLocale, {numeric: true})
+  ).map(([name, count], swatch) => ({name, count, swatch}));
+  if (unknown > 0) groups.push({name: unknownLabel, count: unknown, swatch: 'other'});
   return groups;
 }
 
 function drawSoftwarePie(canvas, groups, swatches, total) {
   const context = canvas.getContext('2d');
   if (!context) return;
-  const center = canvas.width / 2;
-  const radius = center - 130;
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+  const radius = centerX - 130;
   const start = -Math.PI / 2;
   const labels = [];
   let counted = 0;
@@ -43,18 +55,18 @@ function drawSoftwarePie(canvas, groups, swatches, total) {
     counted += count;
     const to = start + 2 * Math.PI * counted / total;
     context.beginPath();
-    context.moveTo(center, center);
-    context.arc(center, center, radius, from, to);
+    context.moveTo(centerX, centerY);
+    context.arc(centerX, centerY, radius, from, to);
     context.closePath();
     context.fillStyle = getComputedStyle(swatches[index]).backgroundColor;
     context.fill();
     labels.push({share: count / total, angle: (from + to) / 2});
   }
-  drawSoftwareLabels(context, center, radius, labels);
+  drawSoftwareLabels(context, centerX, centerY, radius, labels);
   canvas.hidden = false;
 }
 
-function drawSoftwareLabels(context, center, radius, labels) {
+function drawSoftwareLabels(context, centerX, centerY, radius, labels) {
   const outside = [[], []];
   context.font = '600 30px system-ui, sans-serif';
   context.textBaseline = 'middle';
@@ -66,28 +78,31 @@ function drawSoftwareLabels(context, center, radius, labels) {
       const distance = share === 1 ? 0 : radius * .64;
       context.fillStyle = '#fff';
       context.textAlign = 'center';
-      context.fillText(text, center + distance * x, center + distance * y);
+      context.fillText(text, centerX + distance * x, centerY + distance * y);
     } else {
-      outside[x < 0 ? 0 : 1].push({x, y, text});
+      outside[x < 0 ? 0 : 1].push({x, y, text, share});
     }
   }
 
   // Narrow slices use leader lines, with labels spaced vertically on each side.
   for (const [index, side] of outside.entries()) {
     const direction = index === 0 ? -1 : 1;
-    const elbow = center + direction * (radius + 15);
+    const elbow = centerX + direction * (radius + 15);
     const edge = elbow + direction * 12;
     let previous = 0;
     context.fillStyle = '#24362d';
     context.strokeStyle = '#4d6156';
     context.lineWidth = 2;
     context.textAlign = direction < 0 ? 'right' : 'left';
-    side.sort((a, b) => a.y - b.y);
-    for (const [position, {x, y, text}] of side.entries()) {
-      const bottom = center * 2 - 30 - (side.length - position - 1) * 36;
-      const height = Math.min(bottom, Math.max(previous + 36, center + (radius + 24) * y));
+    // Keep the larger labels when there are more builds than the canvas can label legibly.
+    // The table lists the percentage for every build.
+    const capacity = Math.floor((centerY * 2 - 60) / 36) + 1;
+    const visible = side.sort((a, b) => b.share - a.share).slice(0, capacity).sort((a, b) => a.y - b.y);
+    for (const [position, {x, y, text}] of visible.entries()) {
+      const bottom = centerY * 2 - 30 - (visible.length - position - 1) * 36;
+      const height = Math.min(bottom, Math.max(previous + 36, centerY + (radius + 24) * y));
       context.beginPath();
-      context.moveTo(center + radius * x, center + radius * y);
+      context.moveTo(centerX + radius * x, centerY + radius * y);
       context.lineTo(elbow, height);
       context.lineTo(edge, height);
       context.stroke();
@@ -95,6 +110,36 @@ function drawSoftwareLabels(context, center, radius, labels) {
       previous = height;
     }
   }
+}
+
+function renderBreakdown(prefix, groups, total) {
+  const section = document.querySelector(`#${prefix}-breakdown`);
+  const table = document.querySelector(`#${prefix}-rows`);
+  section.querySelector('table').hidden = false;
+  const swatches = [];
+  for (const {name, count, swatch: colorIndex} of groups) {
+    const row = table.insertRow();
+    const label = document.createElement('th');
+    label.scope = 'row';
+    const swatch = document.createElement('span');
+    swatch.className = 'software-swatch';
+    swatch.setAttribute('aria-hidden', 'true');
+    swatch.dataset.color = colorIndex;
+    if (colorIndex >= 8) {
+      swatch.style.backgroundColor = `hsl(${(colorIndex * 137.508) % 360} 52% ${colorIndex % 2 ? 42 : 33}%)`;
+    }
+    swatches.push(swatch);
+    const type = document.createElement('bdi');
+    type.textContent = name;
+    label.append(swatch, type);
+    row.append(label);
+    row.insertCell().textContent = softwareNumber.format(count);
+    row.insertCell().textContent = softwareShare.format(count / total);
+  }
+  document.querySelector(`#${prefix}-total`).textContent = softwareNumber.format(total);
+  document.querySelector(`#${prefix}-total-share`).textContent = softwareShare.format(1);
+  section.hidden = false;
+  drawSoftwarePie(document.querySelector(`#${prefix}-chart`), groups, swatches, total);
 }
 
 function renderSoftware(snapshot) {
@@ -109,29 +154,22 @@ function renderSoftware(snapshot) {
   ].filter(Boolean).join(' ');
   if (total === 0) return;
 
-  const groups = countSoftware(snapshot.nodes);
-  const table = document.querySelector('#software-rows');
-  const swatches = [];
-  for (const {name, count, swatch: colorIndex} of groups) {
-    const row = table.insertRow();
-    const label = document.createElement('th');
-    label.scope = 'row';
-    const swatch = document.createElement('span');
-    swatch.className = 'software-swatch';
-    swatch.setAttribute('aria-hidden', 'true');
-    swatch.dataset.color = colorIndex;
-    swatches.push(swatch);
-    const type = document.createElement('bdi');
-    type.textContent = name;
-    label.append(swatch, type);
-    row.append(label);
-    row.insertCell().textContent = softwareNumber.format(count);
-    row.insertCell().textContent = softwareShare.format(count / total);
+  const types = countGroups(snapshot.nodes, node => {
+    const name = softwareName(node);
+    return name && name.toLowerCase() !== 'unknown' ? name : null;
+  }, softwareMessages.software_other);
+  renderBreakdown('software', types, total);
+
+  const spiderNodes = snapshot.nodes.filter(node => softwareName(node).toLowerCase() === 'dxspider');
+  if (spiderNodes.length > 0) {
+    const builds = countGroups(spiderNodes, buildName, softwareMessages.build_unknown);
+    renderBreakdown('build', builds, spiderNodes.length);
+  } else {
+    const empty = document.querySelector('#build-empty');
+    empty.textContent = softwareMessages.builds_empty;
+    empty.hidden = false;
+    document.querySelector('#build-breakdown').hidden = false;
   }
-  document.querySelector('#software-total').textContent = softwareNumber.format(total);
-  document.querySelector('#software-total-share').textContent = softwareShare.format(1);
-  document.querySelector('#software-breakdown').hidden = false;
-  drawSoftwarePie(document.querySelector('#software-chart'), groups, swatches, total);
 }
 
 fetch('network-activity.json', {cache: 'no-store'})

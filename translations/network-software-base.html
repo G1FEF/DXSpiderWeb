@@ -16,7 +16,7 @@
 <a class="skip" href="#main">{{skip}}</a>
 {{header}}
 <main id="main">
-  <section class="hero activity-hero" aria-labelledby="headline">
+  <section class="hero activity-hero software-hero" aria-labelledby="headline">
     <div class="wrap">
       <h1 id="headline">{{software_chart}}</h1>
       <p class="lede">{{software_lead}}</p>
@@ -27,7 +27,7 @@
   <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <section id="software-breakdown" class="section software-breakdown" aria-label="{{software_chart}}" hidden>
     <div class="wrap software-layout">
-      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <canvas id="software-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
       <table class="software-table">
         <caption class="visually-hidden">{{software_chart}}</caption>
         <thead>
@@ -36,6 +36,23 @@
         <tbody id="software-rows"></tbody>
         <tfoot>
           <tr><th scope="row">{{software_total}}</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="build-breakdown" class="section software-breakdown" aria-labelledby="builds-heading" hidden>
+    <div class="wrap software-layout">
+      <h2 id="builds-heading">{{builds_title}}</h2>
+      <p id="build-empty" hidden></p>
+      <canvas id="build-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
+      <table class="software-table" hidden>
+        <caption class="visually-hidden">{{builds_title}}</caption>
+        <thead>
+          <tr><th scope="col">{{build_number}}</th><th scope="col">{{software_nodes}}</th><th scope="col">{{software_share}}</th></tr>
+        </thead>
+        <tbody id="build-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">{{software_total}}</th><td id="build-total"></td><td id="build-total-share"></td></tr>
         </tfoot>
       </table>
     </div>

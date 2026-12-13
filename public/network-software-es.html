@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-software.html">
 <script src="language.js" defer></script>
 <script src="network-software.js" defer></script>
-<script type="application/json" id="software-text">{"captured": "Última captura correcta: {date} UTC.", "stale": "Captura desactualizada.", "partial": "Algunos observadores no respondieron.", "unavailable": "Las observaciones de la red no están disponibles temporalmente.", "software_other": "Otros", "software_empty": "La captura no contiene nodos.", "software_total": "Total", "published_snapshot": "Resumen publicado"}</script>
+<script type="application/json" id="software-text">{"captured": "Última captura correcta: {date} UTC.", "stale": "Captura desactualizada.", "partial": "Algunos observadores no respondieron.", "unavailable": "Las observaciones de la red no están disponibles temporalmente.", "software_other": "Otros", "software_empty": "La captura no contiene nodos.", "software_total": "Total", "published_snapshot": "Resumen publicado", "build_unknown": "Compilación desconocida", "builds_empty": "No se registraron nodos DXSpider en esta captura."}</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -55,7 +55,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero activity-hero" aria-labelledby="headline">
+  <section class="hero activity-hero software-hero" aria-labelledby="headline">
     <div class="wrap">
       <h1 id="headline">Software de clúster DX</h1>
       <p class="lede">Consulta el software que usan los nodos de la captura de red. Los nodos que no indican su tipo de software se agrupan en «Otros».</p>
@@ -66,7 +66,7 @@
   <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <section id="software-breakdown" class="section software-breakdown" aria-label="Software de clúster DX" hidden>
     <div class="wrap software-layout">
-      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <canvas id="software-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
       <table class="software-table">
         <caption class="visually-hidden">Software de clúster DX</caption>
         <thead>
@@ -75,6 +75,23 @@
         <tbody id="software-rows"></tbody>
         <tfoot>
           <tr><th scope="row">Total</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="build-breakdown" class="section software-breakdown" aria-labelledby="builds-heading" hidden>
+    <div class="wrap software-layout">
+      <h2 id="builds-heading">Compilaciones de DXSpider</h2>
+      <p id="build-empty" hidden></p>
+      <canvas id="build-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
+      <table class="software-table" hidden>
+        <caption class="visually-hidden">Compilaciones de DXSpider</caption>
+        <thead>
+          <tr><th scope="col">Compilación</th><th scope="col">Nodos</th><th scope="col">Porcentaje</th></tr>
+        </thead>
+        <tbody id="build-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td id="build-total"></td><td id="build-total-share"></td></tr>
         </tfoot>
       </table>
     </div>

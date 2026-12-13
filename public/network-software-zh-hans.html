@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-software.html">
 <script src="language.js" defer></script>
 <script src="network-software.js" defer></script>
-<script type="application/json" id="software-text">{"captured": "最近一次成功采集：{date} UTC。", "stale": "快照已过期。", "partial": "部分观测节点未响应。", "unavailable": "暂时无法获取网络观测数据。", "software_other": "其他", "software_empty": "此快照中没有节点。", "software_total": "总计", "published_snapshot": "已发布的快照"}</script>
+<script type="application/json" id="software-text">{"captured": "最近一次成功采集：{date} UTC。", "stale": "快照已过期。", "partial": "部分观测节点未响应。", "unavailable": "暂时无法获取网络观测数据。", "software_other": "其他", "software_empty": "此快照中没有节点。", "software_total": "总计", "published_snapshot": "已发布的快照", "build_unknown": "未知构建版本", "builds_empty": "此快照未报告任何 DXSpider 节点。"}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -55,7 +55,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero activity-hero" aria-labelledby="headline">
+  <section class="hero activity-hero software-hero" aria-labelledby="headline">
     <div class="wrap">
       <h1 id="headline">DX 集群软件</h1>
       <p class="lede">查看网络快照中各节点使用的软件。未报告软件类型的节点归入“其他”。</p>
@@ -66,7 +66,7 @@
   <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <section id="software-breakdown" class="section software-breakdown" aria-label="DX 集群软件" hidden>
     <div class="wrap software-layout">
-      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <canvas id="software-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
       <table class="software-table">
         <caption class="visually-hidden">DX 集群软件</caption>
         <thead>
@@ -75,6 +75,23 @@
         <tbody id="software-rows"></tbody>
         <tfoot>
           <tr><th scope="row">总计</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="build-breakdown" class="section software-breakdown" aria-labelledby="builds-heading" hidden>
+    <div class="wrap software-layout">
+      <h2 id="builds-heading">DXSpider 构建版本</h2>
+      <p id="build-empty" hidden></p>
+      <canvas id="build-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
+      <table class="software-table" hidden>
+        <caption class="visually-hidden">DXSpider 构建版本</caption>
+        <thead>
+          <tr><th scope="col">构建版本</th><th scope="col">节点数</th><th scope="col">占比</th></tr>
+        </thead>
+        <tbody id="build-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">总计</th><td id="build-total"></td><td id="build-total-share"></td></tr>
         </tfoot>
       </table>
     </div>

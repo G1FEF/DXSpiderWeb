@@ -72,6 +72,7 @@ observer_allow_heading observer_allow_file observer_allow_console
 observer_test_heading observer_test_note observer_contact_heading observer_contact
 website_repo_label
 published_snapshot
+builds_title build_number build_unknown builds_empty
 """.split()
 
 dynamic_keys = """
@@ -176,7 +177,7 @@ def render_additional_page(kind, code, direction, text, home_text):
     elif kind in ('software', 'spots'):
         if kind == 'software':
             keys = ('captured', 'stale', 'partial', 'unavailable', 'software_other', 'software_empty',
-                    'software_total', 'published_snapshot')
+                    'software_total', 'published_snapshot', 'build_unknown', 'builds_empty')
             template = software_template
         else:
             keys = ('spots_from', 'spots_empty', 'spots_stale', 'spots_unavailable', 'published_snapshot')

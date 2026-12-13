@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-software.html">
 <script src="language.js" defer></script>
 <script src="network-software.js" defer></script>
-<script type="application/json" id="software-text">{"captured": "آخری کامیاب جائزہ: {date} UTC۔", "stale": "جائزہ پرانا ہے۔", "partial": "بعض مبصرین نے جواب نہیں دیا۔", "unavailable": "نیٹ ورک کے مشاہدات عارضی طور پر دستیاب نہیں۔", "software_other": "دیگر", "software_empty": "اس تصویر میں کوئی نوڈ نہیں ہے۔", "software_total": "کل", "published_snapshot": "شائع شدہ خلاصہ"}</script>
+<script type="application/json" id="software-text">{"captured": "آخری کامیاب جائزہ: {date} UTC۔", "stale": "جائزہ پرانا ہے۔", "partial": "بعض مبصرین نے جواب نہیں دیا۔", "unavailable": "نیٹ ورک کے مشاہدات عارضی طور پر دستیاب نہیں۔", "software_other": "دیگر", "software_empty": "اس تصویر میں کوئی نوڈ نہیں ہے۔", "software_total": "کل", "published_snapshot": "شائع شدہ خلاصہ", "build_unknown": "نامعلوم بلڈ", "builds_empty": "اس اسنیپ شاٹ میں کسی DXSpider نوڈ کی اطلاع نہیں ملی۔"}</script>
 </head>
 <body>
 <a class="skip" href="#main">مواد پر جائیں</a>
@@ -55,7 +55,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero activity-hero" aria-labelledby="headline">
+  <section class="hero activity-hero software-hero" aria-labelledby="headline">
     <div class="wrap">
       <h1 id="headline">DX کلسٹر سافٹ ویئر</h1>
       <p class="lede">نیٹ ورک کی تصویر میں دیکھیں کہ نوڈز کون سا سافٹ ویئر استعمال کرتے ہیں۔ جن نوڈز نے سافٹ ویئر کی قسم نہیں بتائی، انہیں «دیگر» میں رکھا گیا ہے۔</p>
@@ -66,7 +66,7 @@
   <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <section id="software-breakdown" class="section software-breakdown" aria-label="DX کلسٹر سافٹ ویئر" hidden>
     <div class="wrap software-layout">
-      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <canvas id="software-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
       <table class="software-table">
         <caption class="visually-hidden">DX کلسٹر سافٹ ویئر</caption>
         <thead>
@@ -75,6 +75,23 @@
         <tbody id="software-rows"></tbody>
         <tfoot>
           <tr><th scope="row">کل</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="build-breakdown" class="section software-breakdown" aria-labelledby="builds-heading" hidden>
+    <div class="wrap software-layout">
+      <h2 id="builds-heading">DXSpider کی بلڈز</h2>
+      <p id="build-empty" hidden></p>
+      <canvas id="build-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
+      <table class="software-table" hidden>
+        <caption class="visually-hidden">DXSpider کی بلڈز</caption>
+        <thead>
+          <tr><th scope="col">بلڈ</th><th scope="col">نوڈز کی تعداد</th><th scope="col">فیصد</th></tr>
+        </thead>
+        <tbody id="build-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">کل</th><td id="build-total"></td><td id="build-total-share"></td></tr>
         </tfoot>
       </table>
     </div>

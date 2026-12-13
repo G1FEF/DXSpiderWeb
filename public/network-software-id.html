@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-software.html">
 <script src="language.js" defer></script>
 <script src="network-software.js" defer></script>
-<script type="application/json" id="software-text">{"captured": "Cuplikan terakhir yang berhasil: {date} UTC.", "stale": "Cuplikan sudah usang.", "partial": "Beberapa pengamat tidak merespons.", "unavailable": "Pengamatan jaringan untuk sementara tidak tersedia.", "software_other": "Lainnya", "software_empty": "Cuplikan ini tidak berisi simpul.", "software_total": "Total", "published_snapshot": "Ringkasan yang diterbitkan"}</script>
+<script type="application/json" id="software-text">{"captured": "Cuplikan terakhir yang berhasil: {date} UTC.", "stale": "Cuplikan sudah usang.", "partial": "Beberapa pengamat tidak merespons.", "unavailable": "Pengamatan jaringan untuk sementara tidak tersedia.", "software_other": "Lainnya", "software_empty": "Cuplikan ini tidak berisi simpul.", "software_total": "Total", "published_snapshot": "Ringkasan yang diterbitkan", "build_unknown": "Build tidak diketahui", "builds_empty": "Tidak ada simpul DXSpider yang dilaporkan dalam cuplikan ini."}</script>
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
@@ -55,7 +55,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero activity-hero" aria-labelledby="headline">
+  <section class="hero activity-hero software-hero" aria-labelledby="headline">
     <div class="wrap">
       <h1 id="headline">Perangkat lunak klaster DX</h1>
       <p class="lede">Lihat perangkat lunak yang digunakan oleh simpul dalam cuplikan jaringan. Simpul yang tidak melaporkan jenis perangkat lunaknya dikelompokkan sebagai “Lainnya”.</p>
@@ -66,7 +66,7 @@
   <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <section id="software-breakdown" class="section software-breakdown" aria-label="Perangkat lunak klaster DX" hidden>
     <div class="wrap software-layout">
-      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <canvas id="software-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
       <table class="software-table">
         <caption class="visually-hidden">Perangkat lunak klaster DX</caption>
         <thead>
@@ -75,6 +75,23 @@
         <tbody id="software-rows"></tbody>
         <tfoot>
           <tr><th scope="row">Total</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="build-breakdown" class="section software-breakdown" aria-labelledby="builds-heading" hidden>
+    <div class="wrap software-layout">
+      <h2 id="builds-heading">Build DXSpider</h2>
+      <p id="build-empty" hidden></p>
+      <canvas id="build-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
+      <table class="software-table" hidden>
+        <caption class="visually-hidden">Build DXSpider</caption>
+        <thead>
+          <tr><th scope="col">Build</th><th scope="col">Simpul</th><th scope="col">Persentase</th></tr>
+        </thead>
+        <tbody id="build-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td id="build-total"></td><td id="build-total-share"></td></tr>
         </tfoot>
       </table>
     </div>

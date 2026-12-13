@@ -106,3 +106,7 @@ Envíanos los datos de conexión
 Envíanos por correo el indicativo del nodo, el nombre de host o la dirección IP, el puerto Telnet y el indicativo de acceso exclusivo. Indica si has instalado show/webnodes y si necesitas una lista de IP permitidas. Omite las contraseñas.
 Repositorio del sitio web de DXSpider en GitHub
 Resumen publicado
+Compilaciones de DXSpider
+Compilación
+Compilación desconocida
+No se registraron nodos DXSpider en esta captura.

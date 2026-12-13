@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-software.html">
 <script src="language.js" defer></script>
 <script src="network-software.js" defer></script>
-<script type="application/json" id="software-text">{"captured": "Last successful capture: {date} UTC.", "stale": "Stale snapshot.", "partial": "Some observers did not respond.", "unavailable": "Network observations are temporarily unavailable.", "software_other": "Other", "software_empty": "The snapshot contains no nodes.", "software_total": "Total", "published_snapshot": "Published snapshot"}</script>
+<script type="application/json" id="software-text">{"captured": "Last successful capture: {date} UTC.", "stale": "Stale snapshot.", "partial": "Some observers did not respond.", "unavailable": "Network observations are temporarily unavailable.", "software_other": "Other", "software_empty": "The snapshot contains no nodes.", "software_total": "Total", "published_snapshot": "Published snapshot", "build_unknown": "Unknown build", "builds_empty": "No DXSpider nodes were reported in this snapshot."}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero activity-hero" aria-labelledby="headline">
+  <section class="hero activity-hero software-hero" aria-labelledby="headline">
     <div class="wrap">
       <h1 id="headline">DX cluster software</h1>
       <p class="lede">Explore the software used by nodes in the network snapshot. Nodes without a reported software type are grouped under Other.</p>
@@ -66,7 +66,7 @@
   <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <section id="software-breakdown" class="section software-breakdown" aria-label="DX cluster software" hidden>
     <div class="wrap software-layout">
-      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <canvas id="software-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
       <table class="software-table">
         <caption class="visually-hidden">DX cluster software</caption>
         <thead>
@@ -75,6 +75,23 @@
         <tbody id="software-rows"></tbody>
         <tfoot>
           <tr><th scope="row">Total</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="build-breakdown" class="section software-breakdown" aria-labelledby="builds-heading" hidden>
+    <div class="wrap software-layout">
+      <h2 id="builds-heading">DXSpider builds</h2>
+      <p id="build-empty" hidden></p>
+      <canvas id="build-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
+      <table class="software-table" hidden>
+        <caption class="visually-hidden">DXSpider builds</caption>
+        <thead>
+          <tr><th scope="col">Build</th><th scope="col">Nodes</th><th scope="col">Share</th></tr>
+        </thead>
+        <tbody id="build-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td id="build-total"></td><td id="build-total-share"></td></tr>
         </tfoot>
       </table>
     </div>

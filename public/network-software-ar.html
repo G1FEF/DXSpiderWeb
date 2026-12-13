@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-software.html">
 <script src="language.js" defer></script>
 <script src="network-software.js" defer></script>
-<script type="application/json" id="software-text">{"captured": "آخر جمع ناجح: {date} UTC.", "stale": "اللقطة قديمة.", "partial": "لم يستجب بعض الراصدين.", "unavailable": "مشاهدات الشبكة غير متاحة مؤقتًا.", "software_other": "أخرى", "software_empty": "لا تحتوي اللقطة على أي عُقد.", "software_total": "الإجمالي", "published_snapshot": "آخر لقطة منشورة"}</script>
+<script type="application/json" id="software-text">{"captured": "آخر جمع ناجح: {date} UTC.", "stale": "اللقطة قديمة.", "partial": "لم يستجب بعض الراصدين.", "unavailable": "مشاهدات الشبكة غير متاحة مؤقتًا.", "software_other": "أخرى", "software_empty": "لا تحتوي اللقطة على أي عُقد.", "software_total": "الإجمالي", "published_snapshot": "آخر لقطة منشورة", "build_unknown": "رقم البنية غير معروف", "builds_empty": "لم يُبلّغ عن أي عقد DXSpider في هذه اللقطة."}</script>
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -55,7 +55,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero activity-hero" aria-labelledby="headline">
+  <section class="hero activity-hero software-hero" aria-labelledby="headline">
     <div class="wrap">
       <h1 id="headline">برمجيات عنقود DX</h1>
       <p class="lede">تعرّف على البرمجيات التي تستخدمها العُقد في لقطة الشبكة. تُجمع العُقد التي لم تُبلّغ عن نوع برمجياتها ضمن «أخرى».</p>
@@ -66,7 +66,7 @@
   <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <section id="software-breakdown" class="section software-breakdown" aria-label="برمجيات عنقود DX" hidden>
     <div class="wrap software-layout">
-      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <canvas id="software-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
       <table class="software-table">
         <caption class="visually-hidden">برمجيات عنقود DX</caption>
         <thead>
@@ -75,6 +75,23 @@
         <tbody id="software-rows"></tbody>
         <tfoot>
           <tr><th scope="row">الإجمالي</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="build-breakdown" class="section software-breakdown" aria-labelledby="builds-heading" hidden>
+    <div class="wrap software-layout">
+      <h2 id="builds-heading">بنيات DXSpider</h2>
+      <p id="build-empty" hidden></p>
+      <canvas id="build-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
+      <table class="software-table" hidden>
+        <caption class="visually-hidden">بنيات DXSpider</caption>
+        <thead>
+          <tr><th scope="col">رقم البنية</th><th scope="col">عدد العُقد</th><th scope="col">النسبة</th></tr>
+        </thead>
+        <tbody id="build-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">الإجمالي</th><td id="build-total"></td><td id="build-total-share"></td></tr>
         </tfoot>
       </table>
     </div>

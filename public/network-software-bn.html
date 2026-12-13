@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-software.html">
 <script src="language.js" defer></script>
 <script src="network-software.js" defer></script>
-<script type="application/json" id="software-text">{"captured": "সর্বশেষ সফল সংগ্রহ: {date} UTC।", "stale": "স্ন্যাপশট পুরোনো।", "partial": "কিছু পর্যবেক্ষক সাড়া দেয়নি।", "unavailable": "নেটওয়ার্ক পর্যবেক্ষণ সাময়িকভাবে অনুপলব্ধ।", "software_other": "অন্যান্য", "software_empty": "স্ন্যাপশটে কোনো নোড নেই।", "software_total": "মোট", "published_snapshot": "প্রকাশিত স্ন্যাপশট"}</script>
+<script type="application/json" id="software-text">{"captured": "সর্বশেষ সফল সংগ্রহ: {date} UTC।", "stale": "স্ন্যাপশট পুরোনো।", "partial": "কিছু পর্যবেক্ষক সাড়া দেয়নি।", "unavailable": "নেটওয়ার্ক পর্যবেক্ষণ সাময়িকভাবে অনুপলব্ধ।", "software_other": "অন্যান্য", "software_empty": "স্ন্যাপশটে কোনো নোড নেই।", "software_total": "মোট", "published_snapshot": "প্রকাশিত স্ন্যাপশট", "build_unknown": "অজানা বিল্ড", "builds_empty": "এই স্ন্যাপশটে কোনো DXSpider নোডের তথ্য নেই।"}</script>
 </head>
 <body>
 <a class="skip" href="#main">মূল বিষয়বস্তুতে যান</a>
@@ -55,7 +55,7 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero activity-hero" aria-labelledby="headline">
+  <section class="hero activity-hero software-hero" aria-labelledby="headline">
     <div class="wrap">
       <h1 id="headline">DX ক্লাস্টার সফটওয়্যার</h1>
       <p class="lede">নেটওয়ার্কের স্ন্যাপশটে থাকা নোডগুলো কোন সফটওয়্যার ব্যবহার করে তা দেখুন। যেসব নোড সফটওয়্যারের ধরন জানায়নি, সেগুলোকে “অন্যান্য” বিভাগে রাখা হয়েছে।</p>
@@ -66,7 +66,7 @@
   <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
   <section id="software-breakdown" class="section software-breakdown" aria-label="DX ক্লাস্টার সফটওয়্যার" hidden>
     <div class="wrap software-layout">
-      <canvas id="software-chart" width="720" height="720" aria-hidden="true" hidden></canvas>
+      <canvas id="software-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
       <table class="software-table">
         <caption class="visually-hidden">DX ক্লাস্টার সফটওয়্যার</caption>
         <thead>
@@ -75,6 +75,23 @@
         <tbody id="software-rows"></tbody>
         <tfoot>
           <tr><th scope="row">মোট</th><td id="software-total"></td><td id="software-total-share"></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+  <section id="build-breakdown" class="section software-breakdown" aria-labelledby="builds-heading" hidden>
+    <div class="wrap software-layout">
+      <h2 id="builds-heading">DXSpider বিল্ড</h2>
+      <p id="build-empty" hidden></p>
+      <canvas id="build-chart" width="720" height="552" aria-hidden="true" hidden></canvas>
+      <table class="software-table" hidden>
+        <caption class="visually-hidden">DXSpider বিল্ড</caption>
+        <thead>
+          <tr><th scope="col">বিল্ড</th><th scope="col">নোডের সংখ্যা</th><th scope="col">শতাংশ</th></tr>
+        </thead>
+        <tbody id="build-rows"></tbody>
+        <tfoot>
+          <tr><th scope="row">মোট</th><td id="build-total"></td><td id="build-total-share"></td></tr>
         </tfoot>
       </table>
     </div>
