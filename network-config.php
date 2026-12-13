@@ -23,6 +23,7 @@ return [
     ],
     // Set the DXWeb URL and use a dedicated login in the private network-config.php.
     'live_spots' => [
+        'title' => '', // Optional public label before the source node callsign.
         'callsign' => 'G1FEF-2', 'websocket_url' => '', 'login' => 'G1FEF-98', 'password' => '',
     ],
     'retention_days' => 30,

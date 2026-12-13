@@ -207,13 +207,14 @@ Install Node.js 22 or later and npm for the relay. Deploy the website and instal
 ```php
 'live_spots' => [
     'callsign' => 'G1FEF-2',
+    'title' => 'My DX Cluster',
     'websocket_url' => 'wss://YOUR-DXWEB-HOST:7380/ws',
     'login' => 'G1FEF-98',
     'password' => 'YOUR-DXSPIDER-USER-PASSWORD',
 ],
 ```
 
-Keep the config readable only by the vhost account. From the directory above the public web root, run the relay as that account:
+The optional `title` is public and appears before the source callsign on the Live Spots page. Leave it blank to show just the callsign. Keep the config readable only by the vhost account. From the directory above the public web root, run the relay as that account:
 
 ```sh
 flock -n .dxspider-state/live-spots-worker.lock node DXSpiderWeb/live-spots-relay.mjs

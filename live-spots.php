@@ -31,6 +31,10 @@ function liveSpotEndpoint(string $state): array
     $private = is_file($path) ? require $path : [];
     $config = $private['live_spots'] ?? $default['live_spots'];
     $call = $config['callsign'] ?? null;
+    $title = $config['title'] ?? '';
+    if (!is_string($title)) {
+        throw new RuntimeException('The live_spots title must be a string.');
+    }
     $login = $config['login'] ?? null;
     $password = $config['password'] ?? '';
     $url = $config['websocket_url'] ?? '';
@@ -44,5 +48,7 @@ function liveSpotEndpoint(string $state): array
         || !str_ends_with($uri['path'] ?? '', '/ws') || preg_match('/\s/', $url)) {
         throw new RuntimeException('Configure live_spots with the node callsign, login and a DXWeb URL ending in /ws. Use wss:// or a private IP address with ws://.');
     }
-    return ['callsign' => $call, 'websocket_url' => $url, 'login' => $login, 'password' => $password];
+    return [
+        'callsign' => $call, 'title' => trim($title), 'websocket_url' => $url, 'login' => $login, 'password' => $password,
+    ];
 }

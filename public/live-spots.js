@@ -67,8 +67,11 @@ function showSpotStatus(stale) {
     spotStatus.textContent = spotMessages.spots_unavailable;
     return;
   }
+  const title = typeof spotSnapshot.title === 'string' ? spotSnapshot.title.trim() : '';
+  // Isolate the source label so the title stays to the left of the callsign on RTL pages.
+  const source = title ? `\u2066\u2068${title}\u2069 · ${spotSnapshot.node}\u2069` : spotSnapshot.node;
   const latest = spotMessages.spots_from.replace(/\{(node|date)\}/g, (_, key) =>
-    key === 'node' ? spotSnapshot.node : spotTime.format(new Date(spotSnapshot.captured_at * 1000)));
+    key === 'node' ? source : spotTime.format(new Date(spotSnapshot.captured_at * 1000)));
   const status = [
     latest,
     stale ? spotMessages.spots_stale : '',

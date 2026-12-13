@@ -97,7 +97,7 @@ function mergeSpots(records, fromHistory = false) {
 }
 
 function payload() {
-  return {node: config.callsign, captured_at: capturedAt, stale: !online, spots};
+  return {node: config.callsign, title: config.title, captured_at: capturedAt, stale: !online, spots};
 }
 
 function send(client, text) {
