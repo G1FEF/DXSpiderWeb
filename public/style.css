@@ -138,9 +138,11 @@ footer a { color: var(--lime); }
   margin-inline-start: .2rem;
 }
 .language-picker summary:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
-.language-picker[open] ul {
+.language-picker:not([open]) > ul { display: none; }
+.language-picker[open] > ul {
   position: absolute;
   z-index: 2;
+  inset-block-start: 100%;
   inset-inline-end: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -155,7 +157,7 @@ footer a { color: var(--lime); }
   box-shadow: 0 .5rem 1.5rem #070e0966;
 }
 @media (max-height: 26rem) and (min-width: 34rem) {
-  .language-picker[open] ul {
+  .language-picker[open] > ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 38rem;
   }
