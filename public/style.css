@@ -138,14 +138,14 @@ footer a { color: var(--lime); }
   margin-inline-start: .2rem;
 }
 .language-picker summary:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
-.language-picker ul {
+.language-picker[open] ul {
   position: absolute;
   z-index: 2;
   inset-inline-end: 0;
-  width: 13.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 23rem;
   max-width: calc(100vw - 2rem);
-  max-height: 65vh;
-  overflow-y: auto;
   margin: .35rem 0 0;
   padding: .35rem;
   list-style: none;
@@ -153,6 +153,12 @@ footer a { color: var(--lime); }
   border-radius: .5rem;
   background: #1d2e24;
   box-shadow: 0 .5rem 1.5rem #070e0966;
+}
+@media (max-height: 26rem) and (min-width: 34rem) {
+  .language-picker[open] ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 38rem;
+  }
 }
 .language-picker a {
   display: flex;
