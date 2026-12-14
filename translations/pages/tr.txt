@@ -110,3 +110,5 @@ DXSpider derlemeleri
 Derleme
 Bilinmeyen derleme
 Bu görüntüde DXSpider düğümü bildirilmedi.
+Web sunucusu günlükleri
+Web sunucusu günlükleri haftalık olarak döndürülür. Son 12 haftanın günlükleri saklanır, daha eski olanlar silinir.

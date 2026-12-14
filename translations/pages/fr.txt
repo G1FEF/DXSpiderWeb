@@ -110,3 +110,5 @@ Builds de DXSpider
 Build
 Build inconnu
 Aucun nœud DXSpider n’a été signalé dans ce relevé.
+Journaux du serveur web
+Les journaux du serveur web font l’objet d’une rotation hebdomadaire. Les journaux des 12 dernières semaines sont conservés et les plus anciens sont supprimés.

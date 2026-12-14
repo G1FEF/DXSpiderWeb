@@ -110,3 +110,5 @@ DXSpider-Builds
 Build
 Unbekannter Build
 Für diesen Datenstand wurden keine DXSpider-Knoten gemeldet.
+Webserver-Protokolle
+Die Webserver-Protokolle werden wöchentlich rotiert. Die Protokolle der letzten 12 Wochen werden aufbewahrt, ältere Protokolle werden gelöscht.

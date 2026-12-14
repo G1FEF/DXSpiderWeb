@@ -81,6 +81,7 @@ observer_test_heading observer_test_note observer_contact_heading observer_conta
 website_repo_label
 published_snapshot
 builds_title build_number build_unknown builds_empty
+privacy_logs privacy_logs_body
 """.split()
 
 dynamic_keys = """
@@ -90,7 +91,8 @@ never history_sample page results no_results unknown unavailable
 
 policy_sections = {
     'cookies': [('cookie_heading', 'cookie_body'), ('choices', 'choice_body')],
-    'privacy': [('privacy_info', 'privacy_info_body'), ('privacy_network', 'privacy_network_body'), ('rights', 'rights_body')],
+    'privacy': [('privacy_info', 'privacy_info_body'), ('privacy_logs', 'privacy_logs_body'),
+                ('privacy_network', 'privacy_network_body'), ('rights', 'rights_body')],
     'terms': [('terms_use', 'terms_use_body'), ('terms_content', 'terms_content_body'), ('terms_rights', 'terms_rights_body')],
 }
 

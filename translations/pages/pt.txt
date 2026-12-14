@@ -110,3 +110,5 @@ Builds do DXSpider
 Build
 Build desconhecida
 Nenhum nó DXSpider foi registrado nesta captura.
+Logs do servidor web
+Os logs do servidor web são rotacionados semanalmente. São mantidos os registros das últimas 12 semanas, e os mais antigos são excluídos.

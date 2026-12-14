@@ -110,3 +110,5 @@ DXSpider builds
 Build
 Unknown build
 No DXSpider nodes were reported in this snapshot.
+Web server logs
+Web server logs are rotated weekly. The last 12 weeks of logs are retained, and older logs are deleted.

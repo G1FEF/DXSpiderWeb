@@ -110,3 +110,5 @@ Compilaciones de DXSpider
 Compilación
 Compilación desconocida
 No se registraron nodos DXSpider en esta captura.
+Registros del servidor web
+Los registros del servidor web se rotan cada semana. Se conservan los registros de las últimas 12 semanas y se eliminan los anteriores.
