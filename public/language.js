@@ -1,8 +1,14 @@
 'use strict';
 
 (() => {
+  const picker = document.querySelector('.language-picker');
+  picker.querySelector('summary').addEventListener('click', event => {
+    event.preventDefault();
+    picker.open = !picker.open;
+  });
+
   const cookieName = 'dxspider_lang';
-  const choices = [...document.querySelectorAll('.language-picker a[data-language-page]')];
+  const choices = picker.querySelectorAll('a[data-language-page]');
   const secure = location.protocol === 'https:' ? '; Secure' : '';
 
   function remember(language) {
