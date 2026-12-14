@@ -1,0 +1,51 @@
+Mojo · {release} derleme {build}
+Amatör telsiz için DX Cluster yazılımı
+DXSpider, amatör telsizciler için açık kaynaklı bir DX Cluster yazılımıdır. Canlı DX spotları için bir düğüme bağlanın veya Mojo indirmelerine ve Linux kurulum ve yükseltme kılavuzlarına göz atın.
+İçeriğe geç
+Ana menü
+Sürüm
+Operatörler
+Sistem yöneticileri
+Destek
+Amatör telsiz için DX Cluster yazılımı
+DXSpider, DX spotlarını gerçek zamanlı paylaşmak için amatör telsiz düğümlerini birbirine bağlayan açık kaynaklı bir yazılımdır. Spot, duyulan çağrı işaretini ve ayarlayabileceğiniz frekansı gösterir. Var olan bir kümeye bağlanın veya kendi düğümünüzü çalıştırın.
+DXSpider'ı indir
+Bir düğüme bağlan
+DXSpider konsolu
+Derleme 940 örneği
+çağrı işaretiniz
+Derleme 940'ın öne çıkanları
+Yeni kurulumlar için önerilen dal Mojo'dur. Bu derleme 940 özeti, DXWeb ve DXWeb Admin'i, oturum değişikliklerini, kullanıcı veritabanı kurtarmayı ve spot filtre listelerini kapsar.
+DXWeb ve DXWeb Admin
+DXWeb, operatörler için tarayıcı tabanlı bir istemcidir. DXWeb Admin, komşu düğümleri izlemek, ölçümleri incelemek ve kayıtları yönetmek için sistem yöneticilerine ayrı bir arayüz sunar. İki uygulama ayrı ayrı yapılandırılır.
+DXWeb kurulum kılavuzu
+Veritabanı ve liste kurtarma
+Mojo, eksik SQLite kullanıcı veritabanını haftalık dışa aktarımdan yeniden oluşturabilir. Başlangıçta bozuk filtre listelerini de onarabilir, kurtarılabilen kayıtları korur ve özgün dosyaları yedekler.
+Derleme 940 değişiklik günlüğü
+Yinelenen oturumlar
+Derleme 940'da oturum devralma yalnızca yerel konsoldan ve DXWeb Admin'den yapılabilir. Sistem yöneticileri, reddedilen yinelenen girişleri <code>duplogin</code> hata ayıklama kategorisiyle kaydedebilir.
+Derleme 940 Git kaydı
+Kurulu derlemeyi görmek için düğümünüzde <code>show/version</code> komutunu çalıştırın.
+Başlarken
+DX Cluster'a bağlanma
+Bir Telnet istemcisi kullanın veya aşağıdaki sunucu ve bağlantı noktasını telsiz kayıt yazılımınızın DX Cluster ayarlarına girin. G1FEF'in düğümünü deneyin ve istendiğinde çağrı işaretinizi yazın. Spot göndermeden önce kayıt koşullarını düğüm yöneticisine sorun.
+Bağlandıktan sonra 20 metre bandındaki son spotları görmek için <code>show/dx on 20m</code> komutunu deneyin. Canlı akışta görünecek spotları filtrelerle seçebilirsiniz.
+DXSpider düğümüne bağlanma
+DXSpider kullanıcı kılavuzu
+DX spot filtreleme kılavuzu
+DXSpider kullanıcı komutları
+DXSpider düğümü çalıştırma
+DXSpider Mojo'yu Linux'a Git üzerinden kurun ve yapılandırma kılavuzunu izleyin. v1.55 kullanıyorsanız yükseltmeden önce kurulumunuzu yedekleyin. Sistem yöneticileri otomatik spotlar için isteğe bağlı Reverse Beacon Network (RBN) akışını bağlayabilir.
+DXSpider Mojo'yu GitHub'dan indir
+EA3CV yansısı
+DXSpider kurulum kılavuzu
+DXSpider v1.55'ten Mojo'ya yükseltme
+Yapılandırma ve RBN bağlantısı
+DXSpider belgeleri ve destek
+DXSpider vikisinde komut başvuruları, düğüm yapılandırması ve sorun giderme kılavuzları bulunur. Operatörler ve sistem yöneticileri kurulum, yükseltme ve düğüm işletimi hakkında destek e-posta listesine soru gönderebilir.
+DXSpider vikisi
+DXSpider destek e-posta listesi
+DXSpider, 1998'de Dirk Koopman (G1TLH) tarafından geliştirildi.
+Artistic License 2.0
+Ağ etkinliği
+Amatör telsiz için açık kaynaklı DX Cluster yazılımı.

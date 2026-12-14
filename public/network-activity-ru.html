@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Активность сети | DXSpider</title>
+<meta name="description" content="Посмотрите, какие узлы DX-кластера видят наши наблюдатели DXSpider и чем различаются их наблюдения.">
+<link rel="canonical" href="https://www.dxspider.net/network-activity-ru.html">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/network-activity.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/network-activity-zh-hans.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/network-activity-es.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/network-activity-hi.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/network-activity-pt.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/network-activity-bn.html">
+<link rel="alternate" hreflang="pa" href="https://www.dxspider.net/network-activity-pa.html">
+<link rel="alternate" hreflang="ru" href="https://www.dxspider.net/network-activity-ru.html">
+<link rel="alternate" hreflang="ja" href="https://www.dxspider.net/network-activity-ja.html">
+<link rel="alternate" hreflang="tr" href="https://www.dxspider.net/network-activity-tr.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/network-activity-fr.html">
+<link rel="alternate" hreflang="de" href="https://www.dxspider.net/network-activity-de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
+<script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
+<script src="network-activity.js" defer></script>
+<script type="application/json" id="activity-text">{"visible": "Виден", "missing_route": "Маршрут отсутствует", "not_seen": "Не замечен", "endpoint_unreachable": "Точка подключения недоступна", "stale": "Устаревший снимок.", "captured": "Последний успешный сбор: {date} UTC.", "partial": "Некоторые наблюдатели не ответили.", "overview": "В таблицах маршрутизации {responding} из {total} настроенных наблюдателей найдено {nodes} различных узлов.", "observer_count": "Видимых узлов: {nodes}", "observer_down": "Недоступен · последний успешный опрос: {date}", "never": "Пока нет", "history_sample": "{date} UTC · узлов: {nodes} · наблюдателей: {responding}/{total}", "page": "Страница {page} из {total}", "results": "Показаны узлы {start}–{end} из {total}.", "no_results": "Подходящих узлов нет.", "unknown": "Неизвестно", "unavailable": "Наблюдения сети временно недоступны.", "published_snapshot": "Опубликованный снимок"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="ru.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Главное меню">
+      <a href="ru.html">Главная</a>
+      <a href="ru.html#release">Версия</a>
+      <a href="ru.html#operators">Операторам</a>
+      <a href="ru.html#sysops">Администраторам</a>
+      <a href="ru.html#support">Поддержка</a>
+      <a href="network-activity-ru.html" aria-current="page">Активность сети</a>
+      <a href="network-software-ru.html">ПО DX-кластера</a>
+      <a href="live-spots-ru.html">DX-споты в реальном времени</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Язык: </span><img src="flags/ru.png" alt="" width="20" height="14"> <span lang="ru" dir="auto">Русский</span></summary>
+        <ul>
+          <li><a href="network-activity.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-activity-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-activity-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-activity-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-activity-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-activity-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-activity-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="network-activity-ru.html" data-language-page hreflang="ru" lang="ru" aria-current="page"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="network-activity-ja.html" data-language-page hreflang="ja" lang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="network-activity-tr.html" data-language-page hreflang="tr" lang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="network-activity-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-activity-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">Активность сети</h1>
+      <p class="lede">Посмотрите, какие узлы DX-кластера видят наши наблюдатели DXSpider и чем различаются их наблюдения.</p>
+      <p class="activity-message"><a href="observer-collaboration-ru.html">Стать наблюдателем DXSpider</a></p>
+      <p id="snapshot-status" class="activity-message" role="status">Загрузка последнего снимка…</p>
+      <noscript><p>Включите JavaScript, чтобы просмотреть последний снимок сети.</p></noscript>
+    </div>
+  </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
+  <div id="network-data" hidden>
+    <section class="section" aria-labelledby="observer-heading">
+      <div class="wrap">
+        <h2 id="observer-heading">Охват наблюдателей</h2>
+        <p id="network-summary" class="section-intro"></p>
+        <ul id="observer-list" class="activity-observers"></ul>
+        <details class="activity-history">
+          <summary>Число видимых узлов за последние 24 часа</summary>
+          <p>В каждой строке показан последний успешный снимок за соответствующий час UTC.</p>
+          <ol id="network-history"></ol>
+        </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">Карта сети</h2>
+        <p id="network-map-note" class="section-intro">Линии показывают прямые связи, о которых сообщили настроенные наблюдатели. Выберите узел, чтобы увидеть его соседей.</p>
+        <div class="activity-filters">
+          <label for="network-map-node">Выберите узел
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="Прямые связи"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>Для этого узла прямые связи не сообщались.</p>
+      </div>
+    </section>
+    <section class="section guide-section" aria-labelledby="node-heading">
+      <div class="wrap">
+        <h2 id="node-heading">Узлы DX-кластера</h2>
+        <p class="section-intro">Отсутствие маршрута означает, что узел всё же был виден другому наблюдателю, по прямой связи с соседом или при прямой проверке. Недоступная точка подключения означает, что сборщик не смог подключиться напрямую. В остальных случаях доступность узла, которого не видит ни один из ответивших наблюдателей, неизвестна.</p>
+        <div class="activity-filters">
+          <label for="node-search">Найти узел
+            <input id="node-search" type="search" placeholder="Введите позывной" autocomplete="off">
+          </label>
+          <label for="node-status">Фильтр по состоянию
+            <select id="node-status">
+              <option value="">Все состояния</option>
+              <option value="visible">Виден</option>
+              <option value="missing_route">Маршрут отсутствует</option>
+              <option value="not_seen">Не замечен</option>
+              <option value="endpoint_unreachable">Точка подключения недоступна</option>
+            </select>
+          </label>
+          <label for="page-size">Узлов на странице
+            <select id="page-size">
+              <option value="10">10</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+              <option value="500">500</option>
+            </select>
+          </label>
+        </div>
+        <p id="results-count" role="status"></p>
+        <div class="activity-table">
+          <table role="table">
+            <caption class="visually-hidden">Последние наблюдения узлов. Время указано в UTC.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Узел</th>
+                <th scope="col">Состояние</th>
+                <th scope="col">Программное обеспечение</th>
+                <th scope="col">Виден у</th>
+                <th scope="col">Отсутствует у</th>
+                <th scope="col">Пользователей по отчётам</th>
+                <th scope="col">Первое наблюдение (UTC)</th>
+                <th scope="col">Последнее наблюдение (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="node-rows" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <nav class="activity-pagination" aria-label="Страницы списка узлов">
+          <button id="previous-page" type="button">Назад</button>
+          <span id="current-page"></span>
+          <button id="next-page" type="button">Далее</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="Главное меню"><a href="cookies-ru.html">Файлы cookie</a> <a href="privacy-ru.html">Конфиденциальность</a> <a href="terms-of-use-ru.html">Условия использования</a></nav>
+  </div>
+</footer>
+</body>
+</html>

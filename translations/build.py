@@ -9,11 +9,18 @@ out = translations_dir.parent / 'public'
 source = (translations_dir / 'english-base.html').read_text()
 base_url = 'https://www.dxspider.net/'
 languages = {
-    'en': ('English', 'gb', './'), 'zh-Hans': ('简体中文', 'cn', 'zh-hans.html'),
-    'hi': ('हिन्दी', 'in', 'hi.html'), 'es': ('Español', 'es', 'es.html'),
-    'ar': ('العربية', 'sa', 'ar.html'), 'fr': ('Français', 'fr', 'fr.html'),
-    'bn': ('বাংলা', 'bd', 'bn.html'), 'pt': ('Português', 'br', 'pt.html'),
-    'id': ('Bahasa Indonesia', 'id', 'id.html'), 'ur': ('اردو', 'pk', 'ur.html'),
+    'en': ('English', 'gb', './'),
+    'zh-Hans': ('简体中文', 'cn', 'zh-hans.html'),
+    'es': ('Español', 'es', 'es.html'),
+    'hi': ('हिन्दी', 'in', 'hi.html'),
+    'pt': ('Português', 'br', 'pt.html'),
+    'bn': ('বাংলা', 'bd', 'bn.html'),
+    'pa': ('ਪੰਜਾਬੀ', 'in', 'pa.html'),
+    'ru': ('Русский', 'ru', 'ru.html'),
+    'ja': ('日本語', 'jp', 'ja.html'),
+    'tr': ('Türkçe', 'tr', 'tr.html'),
+    'fr': ('Français', 'fr', 'fr.html'),
+    'de': ('Deutsch', 'de', 'de.html'),
 }
 phrases = [
     'Amateur Radio DX Cluster Software',
@@ -47,8 +54,9 @@ phrases = [
 ]
 
 language_label = {
-    'en': 'Language', 'zh-Hans': '语言', 'hi': 'भाषा', 'es': 'Idioma', 'ar': 'اللغة',
-    'fr': 'Langue', 'bn': 'ভাষা', 'pt': 'Idioma', 'id': 'Bahasa', 'ur': 'زبان',
+    'en': 'Language', 'zh-Hans': '语言', 'es': 'Idioma', 'hi': 'भाषा',
+    'pt': 'Idioma', 'bn': 'ভাষা', 'pa': 'ਭਾਸ਼ਾ', 'ru': 'Язык',
+    'ja': '言語', 'tr': 'Dil', 'fr': 'Langue', 'de': 'Sprache',
 }
 
 def url(code):
@@ -197,7 +205,7 @@ def render_additional_page(kind, code, direction, text, home_text):
 
 
 for code, (_, _, file) in languages.items():
-    direction = 'rtl' if code in {'ar', 'ur'} else 'ltr'
+    direction = 'ltr'
     texts = phrases
     build_format = 'Mojo · {release} build {build}'
     if code != 'en':

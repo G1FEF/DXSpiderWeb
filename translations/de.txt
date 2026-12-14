@@ -1,0 +1,51 @@
+Mojo · {release} Build {build}
+DX-Cluster-Software für Funkamateure
+DXSpider ist freie DX-Cluster-Software für Funkamateure. Verbinden Sie sich mit einem Knoten für Live-DX-Spots oder nutzen Sie die Mojo-Downloads und Linux-Anleitungen zur Installation und Aktualisierung.
+Zum Inhalt springen
+Hauptnavigation
+Version
+Funkamateure
+Sysops
+Support
+DX-Cluster-Software für Funkamateure
+DXSpider ist freie Software, die Amateurfunkknoten zum Austausch von DX-Spots in Echtzeit verbindet. Ein Spot nennt das empfangene Rufzeichen und die Frequenz, auf der Sie die Station finden können. Verbinden Sie sich mit einem bestehenden Cluster oder betreiben Sie einen eigenen Knoten.
+DXSpider herunterladen
+Mit einem Knoten verbinden
+DXSpider-Konsole
+Beispiel für Build 940
+Ihr Rufzeichen
+Neuerungen in Build 940
+Mojo ist der empfohlene Entwicklungszweig für Neuinstallationen. Diese Übersicht zu Build 940 beschreibt DXWeb, DXWeb Admin und Neuerungen bei Sitzungen, der Wiederherstellung der Benutzerdatenbank und den Spot-Filterlisten.
+DXWeb und DXWeb Admin
+DXWeb ist ein Browser-Client für Funkamateure. DXWeb Admin bietet Sysops eine eigene Oberfläche zur Überwachung der Nachbarknoten, zur Auswertung von Messwerten und zur Verwaltung von Registrierungen. Beide Anwendungen werden separat konfiguriert.
+DXWeb-Installationsanleitung
+Wiederherstellung von Datenbank und Listen
+Mojo kann eine fehlende SQLite-Benutzerdatenbank aus dem wöchentlichen Export wiederherstellen. Beim Start kann es auch fehlerhafte Filterlisten reparieren, wiederherstellbare Einträge übernehmen und die Originaldateien sichern.
+Änderungsprotokoll für Build 940
+Doppelte Sitzungen
+Build 940 beschränkt die Übernahme einer Sitzung auf die lokale Konsole und DXWeb Admin. Sysops können abgewiesene doppelte Anmeldungen mit der Debug-Kategorie <code>duplogin</code> protokollieren.
+Git-Commit für Build 940
+Führen Sie <code>show/version</code> auf Ihrem Knoten aus, um den installierten Build zu sehen.
+Erste Schritte
+Mit einem DX-Cluster verbinden
+Nutzen Sie einen Telnet-Client oder tragen Sie den Host und Port unten in die DX-Cluster-Einstellungen Ihres Logbuchprogramms ein. Probieren Sie den Knoten von G1FEF aus und geben Sie bei der Aufforderung Ihr Rufzeichen ein. Fragen Sie den Sysop vor dem Senden von Spots nach der Registrierung.
+Nach dem Verbinden zeigt <code>show/dx on 20m</code> die neuesten Spots auf dem 20-Meter-Band. Mit Filtern bestimmen Sie, welche Spots im Live-Feed erscheinen.
+Verbindung zu einem DXSpider-Knoten
+DXSpider-Benutzerhandbuch
+Anleitung zum Filtern von DX-Spots
+DXSpider-Benutzerbefehle
+Einen DXSpider-Knoten betreiben
+Installieren Sie DXSpider Mojo unter Linux aus Git und richten Sie Ihren Knoten anhand der Konfigurationsanleitung ein. Sichern Sie eine bestehende Installation der Version 1.55 vor dem Upgrade. Für automatisch erzeugte Spots können Sysops optional das Reverse Beacon Network (RBN) anbinden.
+DXSpider Mojo von GitHub herunterladen
+EA3CV-Spiegel
+DXSpider-Installationshandbuch
+Upgrade von DXSpider v1.55 auf Mojo
+Konfiguration und RBN-Anbindung
+DXSpider-Dokumentation und Support
+Das DXSpider-Wiki enthält Befehlsreferenzen sowie Anleitungen zur Knotenkonfiguration und Fehlerbehebung. Auf der Support-Mailingliste können Funkamateure und Sysops Fragen zur Installation, zu Upgrades und zum Knotenbetrieb stellen.
+DXSpider-Wiki
+DXSpider-Support-Mailingliste
+Dirk Koopman, G1TLH, entwickelte DXSpider im Jahr 1998.
+Artistic License 2.0
+Netzwerkaktivität
+Freie DX-Cluster-Software für Funkamateure.

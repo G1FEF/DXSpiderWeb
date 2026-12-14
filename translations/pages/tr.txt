@@ -1,0 +1,112 @@
+İçeriğe geç
+Ana menü
+Ana sayfa
+Ağ etkinliği
+DXSpider gözlemcilerimizin hangi DX Cluster düğümlerini gördüğünü ve gözlemlerinin nerede farklılaştığını inceleyin.
+Son anlık görüntü yükleniyor…
+En son ağ görüntüsünü görmek için JavaScript'i etkinleştirin.
+Gözlemci kapsamı
+Son 24 saatteki görünür düğüm sayısı
+Her satır, ilgili UTC saatindeki son başarılı görüntüyü gösterir.
+DX Cluster düğümleri
+Eksik rota, başka bir gözlemcinin, doğrudan komşu bağlantısının veya doğrudan denetimin düğümü hâlâ gördüğü anlamına gelir. Erişilemeyen uç noktaya bu toplayıcı doğrudan bağlanamamıştır. Bunların dışında, yanıt veren hiçbir gözlemcinin bildirmediği bir düğümün erişilebilirliği bilinmez.
+Düğüm bul
+Çağrı işareti girin
+Duruma göre filtrele
+Tüm durumlar
+Görünür
+Rota eksik
+Görülmedi
+Uç noktaya erişilemiyor
+Sayfa başına düğüm
+Son düğüm gözlemleri. Saatler UTC cinsindendir.
+Düğüm
+Durum
+Görenler
+Görmeyenler
+Bildirilen kullanıcılar
+İlk görülme
+Son görülme
+Düğüm sayfaları
+Önceki
+Sonraki
+Eski veri görüntüsü.
+Son başarılı kayıt: {date} UTC.
+Bazı gözlemciler yanıt vermedi.
+Yapılandırılmış {total} gözlemciden {responding} tanesi yönlendirme tablolarında {nodes} farklı düğüm gördü.
+{nodes} görünür düğüm
+Kullanılamıyor · son başarılı sorgu: {date}
+Henüz yok
+{date} UTC · {nodes} düğüm · {responding}/{total} gözlemci
+Sayfa {page}/{total}
+{total} düğümden {start}–{end} arası gösteriliyor.
+Bu filtrelere uyan düğüm yok.
+Bilinmiyor
+Ağ gözlemleri geçici olarak kullanılamıyor.
+Çerezler
+Dil tercihi
+DXSpider, seçtiğiniz dili hatırlamak için dxspider_lang adlı birinci taraf çerezi kullanır. Dil kodunu saklar ve son seçiminizden bir yıl sonra sona erer. Bağlantılarımızdan ziyaret ettiğiniz diğer siteler kendi çerezlerini kullanabilir.
+Seçenekleriniz
+Dili sitenin dil menüsünden değiştirebilir veya çerezi tarayıcınızdan silebilirsiniz. Tarayıcı çerezi engellese de her dilin sayfasını doğrudan açabilirsiniz. Gizlilik veya çerezlerle ilgili sorular için site yöneticisine ulaşın.
+Gizlilik
+Kullandığımız bilgiler
+DXSpider herkese açık bir bilgilendirme sitesidir. Dil tercihlerinizi çerezle hatırlarız. Barındırma sağlayıcısı, siteyi sunmak, kötüye kullanımı önlemek ve hataları incelemek için IP adresi, istenen sayfalar ve hatalar gibi istek verilerini işleyebilir. Bize e-posta gönderirseniz mesajınızı ve iletişim bilgilerinizi yanıt vermek için kullanırız.
+Herkese açık ağ gözlemleri
+Ağ Etkinliği sayfası düğüm çağrı işaretlerini, yönlendirme gözlemlerini ve toplu istatistikleri yayımlar. Toplayıcı varsayılan olarak 30 güne kadar geçmişi saklar. Herkese açık görüntü, bireysel giriş çağrı işaretlerini veya düğüm uç nokta adreslerini içermez. Dış hizmetlerin kendi gizlilik bildirimleri vardır.
+Haklarınız ve sorularınız
+Verilerinizle ilgili soru sormak veya geçerli veri koruma haklarınızı kullanmak için site yöneticisine ulaşın. Birleşik Krallık'ta Information Commissioner’s Office'e de başvurabilirsiniz.
+Kullanım koşulları
+Bu sitenin kullanımı
+DXSpider.net, amatör telsiz DX Cluster ağı hakkında proje bilgileri, belge bağlantıları ve gözlemler sunar. Siteyi yasalara uygun kullanın ve eriştiğiniz düğümlerin ve dış hizmetlerin koşullarına uyun. DXSpider yazılımı, kaynak koduyla birlikte verilen lisans kapsamında sunulur.
+İçerik ve erişilebilirlik
+Yayımlanan istatistikler, veri toplandığında yanıt veren gözlemcilere dayanır ve değişebilir veya güncelliğini yitirebilir. Site bilgileri genel kullanım içindir. Bağlantı verilen siteler kendi içerik ve koşullarından sorumludur. Bakım sırasında içerik ve işlevler değişebilir veya kullanılamayabilir.
+Haklarınız ve iletişim
+Bu koşullar, yasal haklarınız ve kanunen sınırlandırılamayan sorumluluklar saklı kalmak üzere geçerlidir. Sorularınız için site yöneticisine ulaşın.
+Yazılım
+DX Cluster yazılımı
+Ağ görüntüsündeki düğümlerin kullandığı yazılımları inceleyin. Yazılım türü bildirilmeyen düğümler Diğer altında gösterilir.
+Yazılım türü
+Düğümler
+Oran
+Diğer
+Toplam
+Bu görüntüde düğüm yok.
+Canlı DX spotları
+Yapılandırılmış küme düğümünden gelen yeni DX spotlarını izleyin.
+Gösterilecek spot sayısı
+DX çağrı işareti
+Frekans
+Saat
+Spot gönderen
+Yorum
+{node} · Güncelleme: {date} UTC
+Henüz spot yok.
+Akış geçici olarak kullanılamıyor. Son başarılı güncelleme gösteriliyor.
+Canlı spotlar geçici olarak kullanılamıyor.
+Ağ haritası
+Çizgiler, yapılandırılmış gözlemcilerin bildirdiği doğrudan bağlantıları gösterir. Bildirilen komşularını görmek için bir düğüm seçin.
+Düğüm seçin
+Doğrudan bağlantılar
+Bu düğüm için doğrudan bağlantı bildirilmedi.
+DXSpider gözlemcisi olun
+Salt okunur gözlemci erişimi sağlayıp show/webnodes komutunu kurarak DX Cluster kapsamını geliştirmemize yardımcı olun.
+DXSpider düğümü işletiyor musunuz? Toplayıcımıza özel, salt okunur bir giriş sağlayarak DX Cluster ağındaki rotaları karşılaştırmamıza ve Ağ Etkinliği haritasını geliştirmemize yardımcı olun. Gözlemcileri normalde 15 dakikada bir sorgularız. Bu aralık tercihinize göre ayarlanabilir.
+Salt okunur giriş oluşturma
+Önce bizimle özel bir çağrı işareti ve SSID belirleyin. Yeni, normal bir kullanıcı hesabı kullanın. Yerel DXSpider yönetici konsolunda gönderim için kaydın zaten zorunlu olduğunu (reqreg değeri 1) doğrulayın, ardından hesabı oluşturun. Örneklerdeki G1FEF-89 yerine kararlaştırılan giriş işaretini yazın.
+Hesabı kayıtsız, yönetici yetkisiz ve parolasız bırakın. Düğümünüz parola gerektiriyorsa veya erişimi kaynak IP adresimizle sınırlamak istiyorsanız önce bizimle görüşün.
+show/webnodes'u indirme ve kurma
+En son webnodes.pl dosyasını GitHub'dan indirin
+Bu komutları DXSpider sunucusunda kurulumu yöneten hesapla çalıştırın. Gerekirse /spider yerine kendi kurulum yolunuzu yazın. Komut, düğüm çağrı işaretlerini, bilinen yazılım sürümlerini ve varsa bildirilen toplam kullanıcı sayılarını verir.
+Gözlemcinin komutu çalıştırmasına izin verme
+Yeniden başlatmadan sonra erişimin sürmesi için /spider/local/DXVars.pm içindeki webnodes_collectors listesini güncelleyin veya bu satırı main paketinde son doğru değerin önüne ekleyin. Daha önce yetkilendirilen çağrı işaretlerini koruyun.
+Değişikliği hemen uygulamak için aşağıdakileri yerel DXSpider yönetici konsolunda çalıştırın. İlk komut listenin yerine geçer, bu nedenle daha önce yetkilendirilen çağrı işaretlerini de ekleyin. Son komut komut önbelleğini yeniden yükler.
+Gözlemci girişini sınama
+Yeni hesapla düğümün normal Telnet kullanıcı bağlantı noktasına bağlanıp aşağıdaki komutları çalıştırın. Giriş, parola istemeden standart DXSpider istemine ulaşmalıdır. show/webnodes yanıtı DXSPIDER-NODE-SOFTWARE 1 ile başlamalıdır.
+Bağlantı bilgilerinizi gönderin
+Düğüm çağrı işaretini, sunucu adını veya IP adresini, Telnet bağlantı noktasını ve özel giriş çağrı işaretini e-posta ile gönderin. show/webnodes'un kurulu olup olmadığını ve IP izin listesi gerekip gerekmediğini belirtin. Mesaja parola eklemeyin.
+DXSpider web sitesinin GitHub deposu
+Yayımlanan anlık görüntü
+DXSpider derlemeleri
+Derleme
+Bilinmeyen derleme
+Bu görüntüde DXSpider düğümü bildirilmedi.

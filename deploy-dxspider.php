@@ -44,6 +44,24 @@ function removeDeploymentStage(string $stage): void
     rmdir($stage);
 }
 
+/** List only the generated pages for languages retired from the site. */
+function retiredLocalizedPages(string $web, string $stagedPublic): array
+{
+    $pages = [];
+    $prefixes = ['', 'network-activity-', 'network-software-', 'live-spots-', 'observer-collaboration-',
+        'cookies-', 'privacy-', 'terms-of-use-'];
+    foreach (['ar', 'id', 'ur'] as $language) {
+        foreach ($prefixes as $prefix) {
+            $name = $prefix . $language . '.html';
+            $livePage = "$web/$name";
+            if ((is_file($livePage) || is_link($livePage)) && !file_exists("$stagedPublic/$name")) {
+                $pages[] = $name;
+            }
+        }
+    }
+    return $pages;
+}
+
 function deployWebsite(array $args): int
 {
     requireUpdaterRuntime();
@@ -136,12 +154,22 @@ function deployWebsite(array $args): int
         $transfer = ['-rci', '--delay-updates', $public . '/', rtrim($web, '/') . '/'];
         echo "\nFiles that would be published\n";
         deploymentCommand(['rsync', '--dry-run', ...$transfer]);
+
+        $retiredPages = retiredLocalizedPages($web, $public);
+        if ($retiredPages !== []) {
+            echo "\nRetired language pages that would be removed\n" . implode("\n", $retiredPages) . "\n";
+        }
         if ($dryRun) {
             echo "Preview complete. The live site was not changed.\n";
         } else {
             echo "\nType deploy to publish these files: ";
             if (trim((string) fgets(STDIN)) === 'deploy') {
                 deploymentCommand(['rsync', ...$transfer]);
+                foreach ($retiredPages as $name) {
+                    if (!unlink("$web/$name")) {
+                        throw new RuntimeException("Could not remove retired language page $name.");
+                    }
+                }
                 echo "Published Git commit $commit with the staged version and link updates.\n";
             } else {
                 echo "Deployment cancelled.\n";

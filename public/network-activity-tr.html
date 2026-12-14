@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ağ etkinliği | DXSpider</title>
+<meta name="description" content="DXSpider gözlemcilerimizin hangi DX Cluster düğümlerini gördüğünü ve gözlemlerinin nerede farklılaştığını inceleyin.">
+<link rel="canonical" href="https://www.dxspider.net/network-activity-tr.html">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/network-activity.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/network-activity-zh-hans.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/network-activity-es.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/network-activity-hi.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/network-activity-pt.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/network-activity-bn.html">
+<link rel="alternate" hreflang="pa" href="https://www.dxspider.net/network-activity-pa.html">
+<link rel="alternate" hreflang="ru" href="https://www.dxspider.net/network-activity-ru.html">
+<link rel="alternate" hreflang="ja" href="https://www.dxspider.net/network-activity-ja.html">
+<link rel="alternate" hreflang="tr" href="https://www.dxspider.net/network-activity-tr.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/network-activity-fr.html">
+<link rel="alternate" hreflang="de" href="https://www.dxspider.net/network-activity-de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
+<script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
+<script src="network-activity.js" defer></script>
+<script type="application/json" id="activity-text">{"visible": "Görünür", "missing_route": "Rota eksik", "not_seen": "Görülmedi", "endpoint_unreachable": "Uç noktaya erişilemiyor", "stale": "Eski veri görüntüsü.", "captured": "Son başarılı kayıt: {date} UTC.", "partial": "Bazı gözlemciler yanıt vermedi.", "overview": "Yapılandırılmış {total} gözlemciden {responding} tanesi yönlendirme tablolarında {nodes} farklı düğüm gördü.", "observer_count": "{nodes} görünür düğüm", "observer_down": "Kullanılamıyor · son başarılı sorgu: {date}", "never": "Henüz yok", "history_sample": "{date} UTC · {nodes} düğüm · {responding}/{total} gözlemci", "page": "Sayfa {page}/{total}", "results": "{total} düğümden {start}–{end} arası gösteriliyor.", "no_results": "Bu filtrelere uyan düğüm yok.", "unknown": "Bilinmiyor", "unavailable": "Ağ gözlemleri geçici olarak kullanılamıyor.", "published_snapshot": "Yayımlanan anlık görüntü"}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="tr.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Ana menü">
+      <a href="tr.html">Ana sayfa</a>
+      <a href="tr.html#release">Sürüm</a>
+      <a href="tr.html#operators">Operatörler</a>
+      <a href="tr.html#sysops">Sistem yöneticileri</a>
+      <a href="tr.html#support">Destek</a>
+      <a href="network-activity-tr.html" aria-current="page">Ağ etkinliği</a>
+      <a href="network-software-tr.html">DX Cluster yazılımı</a>
+      <a href="live-spots-tr.html">Canlı DX spotları</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Dil: </span><img src="flags/tr.png" alt="" width="20" height="14"> <span lang="tr" dir="auto">Türkçe</span></summary>
+        <ul>
+          <li><a href="network-activity.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-activity-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-activity-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-activity-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-activity-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-activity-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-activity-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="network-activity-ru.html" data-language-page hreflang="ru" lang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="network-activity-ja.html" data-language-page hreflang="ja" lang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="network-activity-tr.html" data-language-page hreflang="tr" lang="tr" aria-current="page"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="network-activity-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-activity-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">Ağ etkinliği</h1>
+      <p class="lede">DXSpider gözlemcilerimizin hangi DX Cluster düğümlerini gördüğünü ve gözlemlerinin nerede farklılaştığını inceleyin.</p>
+      <p class="activity-message"><a href="observer-collaboration-tr.html">DXSpider gözlemcisi olun</a></p>
+      <p id="snapshot-status" class="activity-message" role="status">Son anlık görüntü yükleniyor…</p>
+      <noscript><p>En son ağ görüntüsünü görmek için JavaScript&#x27;i etkinleştirin.</p></noscript>
+    </div>
+  </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
+  <div id="network-data" hidden>
+    <section class="section" aria-labelledby="observer-heading">
+      <div class="wrap">
+        <h2 id="observer-heading">Gözlemci kapsamı</h2>
+        <p id="network-summary" class="section-intro"></p>
+        <ul id="observer-list" class="activity-observers"></ul>
+        <details class="activity-history">
+          <summary>Son 24 saatteki görünür düğüm sayısı</summary>
+          <p>Her satır, ilgili UTC saatindeki son başarılı görüntüyü gösterir.</p>
+          <ol id="network-history"></ol>
+        </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">Ağ haritası</h2>
+        <p id="network-map-note" class="section-intro">Çizgiler, yapılandırılmış gözlemcilerin bildirdiği doğrudan bağlantıları gösterir. Bildirilen komşularını görmek için bir düğüm seçin.</p>
+        <div class="activity-filters">
+          <label for="network-map-node">Düğüm seçin
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="Doğrudan bağlantılar"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>Bu düğüm için doğrudan bağlantı bildirilmedi.</p>
+      </div>
+    </section>
+    <section class="section guide-section" aria-labelledby="node-heading">
+      <div class="wrap">
+        <h2 id="node-heading">DX Cluster düğümleri</h2>
+        <p class="section-intro">Eksik rota, başka bir gözlemcinin, doğrudan komşu bağlantısının veya doğrudan denetimin düğümü hâlâ gördüğü anlamına gelir. Erişilemeyen uç noktaya bu toplayıcı doğrudan bağlanamamıştır. Bunların dışında, yanıt veren hiçbir gözlemcinin bildirmediği bir düğümün erişilebilirliği bilinmez.</p>
+        <div class="activity-filters">
+          <label for="node-search">Düğüm bul
+            <input id="node-search" type="search" placeholder="Çağrı işareti girin" autocomplete="off">
+          </label>
+          <label for="node-status">Duruma göre filtrele
+            <select id="node-status">
+              <option value="">Tüm durumlar</option>
+              <option value="visible">Görünür</option>
+              <option value="missing_route">Rota eksik</option>
+              <option value="not_seen">Görülmedi</option>
+              <option value="endpoint_unreachable">Uç noktaya erişilemiyor</option>
+            </select>
+          </label>
+          <label for="page-size">Sayfa başına düğüm
+            <select id="page-size">
+              <option value="10">10</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+              <option value="500">500</option>
+            </select>
+          </label>
+        </div>
+        <p id="results-count" role="status"></p>
+        <div class="activity-table">
+          <table role="table">
+            <caption class="visually-hidden">Son düğüm gözlemleri. Saatler UTC cinsindendir.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Düğüm</th>
+                <th scope="col">Durum</th>
+                <th scope="col">Yazılım</th>
+                <th scope="col">Görenler</th>
+                <th scope="col">Görmeyenler</th>
+                <th scope="col">Bildirilen kullanıcılar</th>
+                <th scope="col">İlk görülme (UTC)</th>
+                <th scope="col">Son görülme (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="node-rows" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <nav class="activity-pagination" aria-label="Düğüm sayfaları">
+          <button id="previous-page" type="button">Önceki</button>
+          <span id="current-page"></span>
+          <button id="next-page" type="button">Sonraki</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="Ana menü"><a href="cookies-tr.html">Çerezler</a> <a href="privacy-tr.html">Gizlilik</a> <a href="terms-of-use-tr.html">Kullanım koşulları</a></nav>
+  </div>
+</footer>
+</body>
+</html>

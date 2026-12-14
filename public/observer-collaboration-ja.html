@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DXSpider の監視ノードになる | DXSpider</title>
+<meta name="description" content="読み取り専用の監視用ログインを提供して show/webnodes をインストールし、DX クラスターの観測範囲の拡大にご協力ください。">
+<link rel="canonical" href="https://www.dxspider.net/observer-collaboration-ja.html">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/observer-collaboration.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/observer-collaboration-zh-hans.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/observer-collaboration-es.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/observer-collaboration-hi.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/observer-collaboration-pt.html">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/observer-collaboration-bn.html">
+<link rel="alternate" hreflang="pa" href="https://www.dxspider.net/observer-collaboration-pa.html">
+<link rel="alternate" hreflang="ru" href="https://www.dxspider.net/observer-collaboration-ru.html">
+<link rel="alternate" hreflang="ja" href="https://www.dxspider.net/observer-collaboration-ja.html">
+<link rel="alternate" hreflang="tr" href="https://www.dxspider.net/observer-collaboration-tr.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/observer-collaboration-fr.html">
+<link rel="alternate" hreflang="de" href="https://www.dxspider.net/observer-collaboration-de.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/observer-collaboration.html">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="ja.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="メインメニュー">
+      <a href="ja.html">ホーム</a>
+      <a href="ja.html#release">リリース</a>
+      <a href="ja.html#operators">運用者向け</a>
+      <a href="ja.html#sysops">管理者向け</a>
+      <a href="ja.html#support">サポート</a>
+      <a href="network-activity-ja.html">ネットワークの活動状況</a>
+      <a href="network-software-ja.html">DX クラスターソフトウェア</a>
+      <a href="live-spots-ja.html">ライブ DX スポット</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">言語: </span><img src="flags/jp.png" alt="" width="20" height="14"> <span lang="ja" dir="auto">日本語</span></summary>
+        <ul>
+          <li><a href="observer-collaboration.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="observer-collaboration-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="observer-collaboration-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="observer-collaboration-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="observer-collaboration-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="observer-collaboration-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="observer-collaboration-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="observer-collaboration-ru.html" data-language-page hreflang="ru" lang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="observer-collaboration-ja.html" data-language-page hreflang="ja" lang="ja" aria-current="page"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="observer-collaboration-tr.html" data-language-page hreflang="tr" lang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="observer-collaboration-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="observer-collaboration-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main" class="section">
+  <article class="wrap policy observer-guide">
+    <h1>DXSpider の監視ノードになる</h1>
+    <p class="section-intro">DXSpider ノードを運用していますか。収集システム専用の読み取り専用ログインを提供いただければ、DX クラスターネットワークの経路を比較し、マップを改善できます。通常は 15 分ごとに監視ノードに問い合わせますが、ご希望に応じて間隔を調整できます。</p>
+    <section>
+      <h2>読み取り専用ログインの設定</h2>
+      <p>まず専用のコールサインと SSID を当方と取り決めてください。通常権限の新しいユーザーアカウントを使います。ローカルの DXSpider 管理コンソールで投稿に登録が必要なこと（reqreg が 1）を確認してから、アカウントを作成してください。例の G1FEF-89 は、取り決めたログイン名に置き換えます。</p>
+      <pre dir="ltr"><code>show/var $main::reqreg
+create/user G1FEF-89</code></pre>
+      <p>アカウントは未登録のままとし、管理者権限やパスワードを設定しないでください。パスワードが必須、または接続元 IP の制限が必要な場合は、事前にご相談ください。</p>
+    </section>
+    <section>
+      <h2>show/webnodes のダウンロードとインストール</h2>
+      <p><a href="https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl" target="_blank" rel="noopener">GitHub から最新の webnodes.pl をダウンロード <span aria-hidden="true">↗</span></a></p>
+      <p>DXSpider サーバーで、インストールを管理するアカウントからこれらのコマンドを実行してください。必要に応じて /spider を実際のパスに置き換えます。このコマンドは、ノードのコールサイン、判明しているソフトウェアバージョン、取得できる場合は報告されたユーザー総数を返します。</p>
+      <pre dir="ltr"><code>curl -fsSL "https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl" \
+  -o webnodes.pl &amp;&amp;
+install -d /spider/local_cmd/show &amp;&amp;
+install -m 0644 webnodes.pl /spider/local_cmd/show/webnodes.pl</code></pre>
+    </section>
+    <section>
+      <h2>監視アカウントにコマンドの実行を許可する</h2>
+      <p>再起動後もアクセスを許可するには、/spider/local/DXVars.pm の webnodes_collectors リストを更新するか、この行を main パッケージの末尾にある真値の直前に追加してください。許可済みのコールサインは残します。</p>
+      <pre dir="ltr"><code>our @webnodes_collectors = qw(G1FEF-89);</code></pre>
+      <p>変更を直ちに反映するには、ローカルの DXSpider 管理コンソールで次を実行します。最初のコマンドはリストを置き換えるため、許可済みのコールサインも含めてください。最後のコマンドでコマンドキャッシュを再読み込みします。</p>
+      <pre dir="ltr"><code>set/var @main::webnodes_collectors qw(G1FEF-89)
+show/var @main::webnodes_collectors
+load/cmd_cache</code></pre>
+    </section>
+    <section>
+      <h2>監視用ログインをテストする</h2>
+      <p>新しいログインでノードの通常のユーザー用 Telnet ポートに接続し、以下を実行します。パスワードを求められずに標準の DXSpider プロンプトが表示されるはずです。show/webnodes の応答は DXSPIDER-NODE-SOFTWARE 1 で始まります。</p>
+      <pre dir="ltr"><code>set/language en
+unset/prompt
+set/page 0
+show/configuration all
+show/version
+links
+show/webnodes
+bye</code></pre>
+    </section>
+    <section>
+      <h2>接続情報を送る</h2>
+      <p>ノードのコールサイン、ホスト名または IP アドレス、Telnet ポート、専用ログインのコールサインをメールでお送りください。show/webnodes のインストール状況と、IP の許可リストが必要かどうかもお知らせください。パスワードは送らないでください。</p>
+      <p><bdi dir="ltr">dxc@g1fef.co.uk</bdi></p>
+    </section>
+  </article>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <p>DXSpider</p>
+    <nav class="footer-links" aria-label="メインメニュー"><a href="cookies-ja.html">Cookie</a> <a href="privacy-ja.html">プライバシー</a> <a href="terms-of-use-ja.html">利用規約</a></nav>
+  </div>
+</footer>
+</body>
+</html>

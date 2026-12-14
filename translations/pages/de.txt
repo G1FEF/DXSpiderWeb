@@ -1,0 +1,112 @@
+Zum Inhalt springen
+Hauptnavigation
+Startseite
+Netzwerkaktivität
+Sehen Sie, welche DX-Cluster-Knoten unsere DXSpider-Beobachter erreichen und wo sich ihre Beobachtungen unterscheiden.
+Aktueller Datenstand wird geladen …
+Aktivieren Sie JavaScript, um den aktuellen Netzwerkstand anzuzeigen.
+Abdeckung der Beobachter
+Sichtbare Knoten in den letzten 24 Stunden
+Jede Zeile zeigt die letzte erfolgreiche Erfassung der jeweiligen UTC-Stunde.
+DX-Cluster-Knoten
+Bei einer fehlenden Route hat ein anderer Beobachter, eine direkte Nachbarverbindung oder eine Direktprüfung den Knoten noch gesehen. Ein nicht erreichbarer Endpunkt bedeutet, dass der Sammler keine direkte Verbindung herstellen konnte. Fehlt der Knoten sonst bei allen antwortenden Beobachtern, ist seine Erreichbarkeit unbekannt.
+Knoten suchen
+Rufzeichen eingeben
+Nach Status filtern
+Alle Status
+Sichtbar
+Route fehlt
+Nicht gesehen
+Endpunkt nicht erreichbar
+Knoten pro Seite
+Letzte Knotenbeobachtungen. Alle Zeiten in UTC.
+Knoten
+Status
+Gesehen von
+Fehlt bei
+Gemeldete Benutzer
+Zuerst gesehen
+Zuletzt gesehen
+Knotenseiten
+Zurück
+Weiter
+Veralteter Datenstand.
+Letzte erfolgreiche Erfassung: {date} UTC.
+Einige Beobachter haben nicht geantwortet.
+{nodes} verschiedene Knoten in den Routingtabellen von {responding} der {total} konfigurierten Beobachter.
+{nodes} sichtbare Knoten
+Nicht verfügbar · letzte erfolgreiche Abfrage: {date}
+Noch keine
+{date} UTC · {nodes} Knoten · {responding}/{total} Beobachter
+Seite {page} von {total}
+Knoten {start}–{end} von {total}.
+Keine Knoten entsprechen diesen Filtern.
+Unbekannt
+Netzwerkbeobachtungen sind vorübergehend nicht verfügbar.
+Cookies
+Spracheinstellung
+DXSpider setzt ein eigenes Cookie namens dxspider_lang, um Ihre Sprachauswahl zu speichern. Es enthält den Sprachcode und läuft ein Jahr nach Ihrer letzten Auswahl ab. Über unsere Links besuchte Websites können eigene Cookies setzen.
+Ihre Möglichkeiten
+Sie können die Sprache im Sprachmenü ändern oder das Cookie im Browser löschen. Auch bei gesperrten Cookies sind alle Sprachseiten direkt erreichbar. Bei Fragen zum Datenschutz oder zu Cookies wenden Sie sich an den Betreiber der Website.
+Datenschutz
+Welche Informationen wir verwenden
+DXSpider ist eine öffentliche Informationswebsite. Das Sprachcookie speichert Ihre Auswahl. Der Webhoster kann Anfragedaten wie IP-Adressen, aufgerufene Seiten und Fehler verarbeiten, um die Website bereitzustellen, Missbrauch zu verhindern und Störungen zu untersuchen. Bei E-Mails verwenden wir Ihre Nachricht und Kontaktdaten für die Antwort.
+Öffentliche Netzwerkbeobachtungen
+Die Seite „Netzwerkaktivität“ veröffentlicht Knotenrufzeichen, Routingbeobachtungen und zusammengefasste Statistiken. Der Sammler speichert standardmäßig bis zu 30 Tage Verlauf. Die öffentlichen Daten enthalten weder individuelle Login-Rufzeichen der Funkamateure noch die Endpunktadressen der Knoten. Externe Dienste haben eigene Datenschutzhinweise.
+Ihre Rechte und Fragen
+Wenden Sie sich an den Betreiber, wenn Sie Fragen zu Ihren Daten haben oder ein geltendes Datenschutzrecht ausüben möchten. Im Vereinigten Königreich können Sie sich auch an das Information Commissioner’s Office wenden.
+Nutzungsbedingungen
+Nutzung dieser Website
+DXSpider.net bietet Projektinformationen, Links zur Dokumentation und Beobachtungen des Amateurfunk-DX-Cluster-Netzes. Nutzen Sie die Website rechtmäßig und beachten Sie die Bedingungen der einzelnen Knoten und externen Dienste. Für DXSpider gilt die mit dem Quellcode bereitgestellte Lizenz.
+Inhalte und Verfügbarkeit
+Veröffentlichte Statistiken beruhen auf den während der Erfassung antwortenden Beobachtern und können sich ändern oder veralten. Die Informationen dienen der allgemeinen Information. Verlinkte Websites sind für ihre eigenen Inhalte und Bedingungen verantwortlich. Bei Wartungsarbeiten können sich Funktionen und Inhalte ändern oder vorübergehend fehlen.
+Ihre Rechte und Kontakt
+Gesetzliche Rechte und gesetzlich nicht beschränkbare Haftung bleiben unberührt. Bei Fragen zu diesen Bedingungen wenden Sie sich an den Betreiber der Website.
+Software
+DX-Cluster-Software
+Hier sehen Sie die Software der im Netzwerkstand erfassten Knoten. Knoten ohne gemeldeten Softwaretyp stehen unter „Sonstige“.
+Softwaretyp
+Knoten
+Anteil
+Sonstige
+Gesamt
+Der Datenstand enthält keine Knoten.
+Live-DX-Spots
+Verfolgen Sie neue DX-Spots vom konfigurierten Cluster-Knoten.
+Anzahl der Spots
+DX-Rufzeichen
+Frequenz
+Zeit
+Spotter
+Kommentar
+{node} · Aktualisiert: {date} UTC
+Noch keine Spots verfügbar.
+Der Feed ist vorübergehend nicht verfügbar. Die letzte erfolgreiche Aktualisierung wird angezeigt.
+Live-Spots sind vorübergehend nicht verfügbar.
+Netzwerkkarte
+Linien zeigen direkte Verbindungen, die konfigurierte Beobachter melden. Wählen Sie einen Knoten, um seine gemeldeten Nachbarn zu sehen.
+Knoten wählen
+Direkte Verbindungen
+Für diesen Knoten wurden keine Direktverbindungen gemeldet.
+DXSpider-Beobachter werden
+Verbessern Sie die DX-Cluster-Abdeckung mit einem Lesezugang für den Beobachter und dem Befehl show/webnodes.
+Betreiben Sie einen DXSpider-Knoten? Mit einem eigenen Lesezugang für unseren Sammler helfen Sie uns, Routen im DX-Cluster-Netz zu vergleichen und die Netzwerkkarte zu verbessern. Üblicherweise fragen wir Beobachter alle 15 Minuten ab. Das Intervall lässt sich nach Wunsch anpassen.
+Lesezugang einrichten
+Vereinbaren Sie mit uns zunächst ein eigenes Rufzeichen samt SSID. Verwenden Sie ein neues gewöhnliches Benutzerkonto. Prüfen Sie in der lokalen DXSpider-Sysop-Konsole, ob zum Senden bereits eine Registrierung nötig ist (reqreg ist 1), und legen Sie dann das Konto an. Ersetzen Sie G1FEF-89 in den Beispielen durch das vereinbarte Login.
+Lassen Sie das Konto unregistriert und vergeben Sie weder Sysop-Rechte noch ein Passwort. Falls Ihr Knoten Passwörter verlangt oder Sie unsere Quell-IP freigeben müssen, sprechen Sie uns zuerst an.
+show/webnodes herunterladen und installieren
+Aktuelle webnodes.pl von GitHub herunterladen
+Führen Sie die Befehle auf dem DXSpider-Host mit dem Konto aus, das die Installation verwaltet. Ersetzen Sie /spider bei Bedarf durch Ihren Installationspfad. Der Befehl meldet Knotenrufzeichen, bekannte Softwareversionen und, sofern vorhanden, gemeldete Gesamtbenutzerzahlen.
+Befehl für den Beobachter freigeben
+Damit der Zugriff nach einem Neustart erhalten bleibt, aktualisieren Sie webnodes_collectors in /spider/local/DXVars.pm oder fügen Sie diese Zeile im Paket main vor dem abschließenden Wahrheitswert ein. Behalten Sie bereits erlaubte Rufzeichen bei.
+Für die sofortige Übernahme führen Sie die folgenden Befehle an der lokalen DXSpider-Sysop-Konsole aus. Der erste ersetzt die Liste, daher müssen alle bereits erlaubten Rufzeichen enthalten sein. Der letzte lädt den Befehls-Cache neu.
+Beobachter-Login testen
+Verbinden Sie sich mit dem normalen Telnet-Benutzerport und melden Sie sich mit dem neuen Login an. Es sollte ohne Passwortabfrage die normale DXSpider-Eingabeaufforderung erscheinen. Führen Sie diese Befehle aus. Die Ausgabe von show/webnodes sollte mit DXSPIDER-NODE-SOFTWARE 1 beginnen.
+Verbindungsdaten senden
+Senden Sie per E-Mail das Knotenrufzeichen, den Hostnamen oder die IP-Adresse, den Telnet-Port und das eigene Login-Rufzeichen. Teilen Sie mit, ob show/webnodes installiert ist und ob eine IP-Freigabe nötig ist. Senden Sie keine Passwörter.
+Quellcode der DXSpider-Website auf GitHub
+Veröffentlichter Datenstand
+DXSpider-Builds
+Build
+Unbekannter Build
+Für diesen Datenstand wurden keine DXSpider-Knoten gemeldet.
