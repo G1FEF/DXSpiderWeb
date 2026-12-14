@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{direction}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{about}} | DXSpider</title>
+<meta name="description" content="{{about_intro}}">
+<link rel="canonical" href="{{canonical}}">
+{{alternates}}
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="contact.js" defer></script>
+<script type="application/json" id="contact-text">{{messages}}</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+{{header}}
+<main id="main" class="section">
+  <article class="wrap policy">
+    <h1>{{about}}</h1>
+    <p class="section-intro">{{about_intro}}</p>
+    <p>{{about_maintainers}}</p>
+    <p>{{about_translations}}</p>
+    <p>{{about_contributions}}</p>
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">{{contact_heading}}</h2>
+      <p>{{contact_english}}</p>
+      <form class="contact-form" id="contact-form" action="contact.php" method="post" hidden>
+        <label>{{contact_name}} <input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>{{contact_email}} <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>{{contact_subject}} <input name="subject" maxlength="160" required></label>
+        <label>{{contact_message}} <textarea name="message" rows="7" maxlength="5000" required></textarea></label>
+        <div hidden>
+          <label>Telephone <input name="telephone" type="text" autocomplete="off" tabindex="-1"></label>
+        </div>
+        <input name="challenge" type="hidden">
+        <label>{{contact_captcha}} <bdi id="contact-question" dir="ltr"></bdi>
+          <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+        </label>
+        <button type="submit" disabled>{{contact_send}}</button>
+      </form>
+      <noscript><p>{{contact_requires_js}}</p></noscript>
+      <p id="contact-status" role="status"></p>
+    </section>
+    <p>{{about_hosting}}</p>
+  </article>
+</main>
+<footer>
+{{footer}}
+</footer>
+</body>
+</html>

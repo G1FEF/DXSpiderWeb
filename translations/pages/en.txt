@@ -112,3 +112,23 @@ Unknown build
 No DXSpider nodes were reported in this snapshot.
 Web server logs
 Web server logs are rotated weekly. The last 12 weeks of logs are retained, and older logs are deleted.
+The contact form uses a temporary session cookie to validate the maths check.
+About
+DXSpider.net is a reference site for radio amateurs and SWLs (short-wave listeners) who use the DXSpider software.
+The site is maintained by a collaborative group of radio amateurs. Please send all communication about this website through the contact form below.
+The site was translated using AI. Some translations have yet to be fully checked, so errors and omissions may be present. Please report them using the form below.
+Anyone may request additions or corrections to the site using the same form.
+Contact the website maintainers
+Please write in English. The website maintainers only speak English.
+Name
+Contact email address
+Subject
+Message
+Maths check:
+Send message
+Enable JavaScript to load the maths check and send a message.
+Your message has been sent.
+Check your details and try again.
+The maths answer was incorrect or expired. Please answer the new question.
+The contact form is temporarily unavailable. Please try again later.
+This site is hosted free of charge by {host}.

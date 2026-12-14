@@ -275,3 +275,25 @@ php -r '$p = json_decode(file_get_contents($argv[1]), true, 512, JSON_THROW_ON_E
 ```
 
 The relay may stay quiet while it is running. A second launch with `flock -n` can also exit silently if the lock is already held. If the snapshot has spots while the public endpoint returns 403, focus on the vhost's access rule for the stream. If the stream returns 200 with an `unavailable` event, check that PHP-FPM runs as the vhost account and can reach the relay's socket in the same private state directory.
+
+## Configure the About page contact form
+
+The About pages send requests to `contact.php` in the web root. From the vhost directory, install the recipient and sender configuration as the vhost account:
+
+```sh
+install -d -m 0700 .dxspider-state
+install -m 0600 DXSpiderWeb/contact-config.php .dxspider-state/contact-config.php
+```
+
+Edit the private copy to set `to` to the recipient inbox and `from` to a sender that your mail server accepts. Use the same private state path for PHP-FPM if your vhost sets `DXSPIDER_STATE_DIRECTORY`. PHP must be able to use sessions and send mail through the vhost's configured mail transport. Each message includes the visitor's address as `Reply-To`.
+
+If Apache denies PHP by default, allow only this endpoint to handle GET and POST using the vhost's existing PHP-FPM socket:
+
+```apache
+<Files "contact.php">
+    Require method GET POST
+    SetHandler "proxy:unix:/run/php/YOUR-VHOST-FPM.sock|fcgi://localhost/"
+</Files>
+```
+
+Run `apachectl configtest` before reloading Apache. Open the About page and submit a test message, then check the configured recipient inbox.

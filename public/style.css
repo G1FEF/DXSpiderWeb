@@ -387,3 +387,35 @@ code { direction: ltr; unicode-bidi: isolate; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.footer-brand { color: inherit; }
+.footer-brand .mark { transform: scale(.8); }
+.footer-brand:hover { text-decoration: underline; }
+.contact-section { margin-block-start: 1.5rem; }
+.contact-form:not([hidden]) { display: grid; gap: 1rem; margin-block-start: 1rem; max-width: 36rem; }
+.contact-form label { display: grid; gap: .3rem; font-weight: 600; }
+.contact-form :is(input, textarea) {
+  width: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form input[name="answer"] { max-width: 8rem; }
+.contact-form button {
+  justify-self: start;
+  border: 0;
+  border-radius: .35rem;
+  padding: .55rem 1rem;
+  background: var(--green);
+  color: var(--white);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.contact-form button:disabled { opacity: .6; cursor: default; }
+#contact-status:not(:empty), .contact-section noscript p { margin-block-start: 1rem; }

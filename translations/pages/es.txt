@@ -112,3 +112,23 @@ Compilación desconocida
 No se registraron nodos DXSpider en esta captura.
 Registros del servidor web
 Los registros del servidor web se rotan cada semana. Se conservan los registros de las últimas 12 semanas y se eliminan los anteriores.
+El formulario de contacto utiliza una cookie de sesión temporal para validar la operación matemática.
+Acerca de
+DXSpider.net es un sitio de referencia para radioaficionados y oyentes de onda corta (SWL) que utilizan el software DXSpider.
+Un grupo de radioaficionados mantiene el sitio de forma colaborativa. Envía toda comunicación relacionada con el sitio mediante el formulario de contacto que aparece a continuación.
+El sitio se tradujo con IA. Algunas traducciones aún no se han revisado por completo y pueden contener errores u omisiones. Puedes avisarnos mediante el formulario.
+Cualquier persona puede solicitar adiciones o correcciones en el sitio mediante el mismo formulario.
+Contactar con el equipo del sitio
+Escribe en inglés. El equipo que mantiene el sitio solo habla inglés.
+Nombre
+Correo electrónico de contacto
+Asunto
+Mensaje
+Operación matemática:
+Enviar mensaje
+Activa JavaScript para cargar la operación matemática y enviar un mensaje.
+Tu mensaje se ha enviado.
+Revisa los datos y vuelve a intentarlo.
+La respuesta es incorrecta o la pregunta ha caducado. Responde a la nueva pregunta.
+El formulario de contacto no está disponible temporalmente. Inténtalo más tarde.
+{host} aloja este sitio de forma gratuita.

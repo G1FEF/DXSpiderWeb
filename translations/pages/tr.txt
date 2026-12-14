@@ -112,3 +112,23 @@ Bilinmeyen derleme
 Bu görüntüde DXSpider düğümü bildirilmedi.
 Web sunucusu günlükleri
 Web sunucusu günlükleri haftalık olarak döndürülür. Son 12 haftanın günlükleri saklanır, daha eski olanlar silinir.
+İletişim formu matematik sorusunun yanıtını doğrulamak için geçici bir oturum çerezi kullanır.
+Hakkında
+DXSpider.net, DXSpider yazılımını kullanan amatör telsizciler ve kısa dalga dinleyicileri (SWL) için bir başvuru sitesidir.
+Siteyi bir grup amatör telsizci birlikte yönetir. Siteyle ilgili tüm iletilerinizi aşağıdaki iletişim formundan gönderin.
+Site yapay zekâyla çevrilmiştir. Bazı çeviriler henüz tam olarak denetlenmediği için hatalar veya eksikler olabilir. Bunları aşağıdaki formdan bildirebilirsiniz.
+Herkes aynı formu kullanarak siteye ekleme ya da düzeltme yapılmasını isteyebilir.
+Site ekibiyle iletişim
+Lütfen İngilizce yazın. Site ekibi yalnızca İngilizce konuşur.
+Ad
+İletişim e-posta adresi
+Konu
+Mesaj
+Matematik sorusu:
+Mesaj gönder
+Matematik sorusunu yüklemek ve mesaj göndermek için JavaScript’i açın.
+Mesajınız gönderildi.
+Bilgilerinizi kontrol edip tekrar deneyin.
+Yanıt yanlış veya sorunun süresi doldu. Yeni soruyu yanıtlayın.
+İletişim formu geçici olarak kullanılamıyor. Daha sonra tekrar deneyin.
+Bu site {host} tarafından ücretsiz olarak barındırılmaktadır.

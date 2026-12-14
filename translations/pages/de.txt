@@ -112,3 +112,23 @@ Unbekannter Build
 Für diesen Datenstand wurden keine DXSpider-Knoten gemeldet.
 Webserver-Protokolle
 Die Webserver-Protokolle werden wöchentlich rotiert. Die Protokolle der letzten 12 Wochen werden aufbewahrt, ältere Protokolle werden gelöscht.
+Das Kontaktformular nutzt ein temporäres Sitzungscookie, um die Antwort auf die Rechenaufgabe zu prüfen.
+Über diese Website
+DXSpider.net ist eine Informations- und Nachschlageseite für Funkamateure und Kurzwellenhörer (SWL), die DXSpider verwenden.
+Die Website wird von einer Gruppe von Funkamateuren gemeinsam gepflegt. Bitte nutzen Sie für alle Anliegen zur Website das unten stehende Kontaktformular.
+Die Website wurde mithilfe von KI übersetzt. Einige Übersetzungen sind noch nicht vollständig geprüft und können Fehler oder Auslassungen enthalten. Bitte melden Sie diese über das Formular.
+Vorschläge für Ergänzungen oder Korrekturen kann jeder über dasselbe Formular einreichen.
+Kontakt zum Website-Team
+Bitte schreiben Sie auf Englisch. Das Website-Team spricht nur Englisch.
+Name
+Kontakt-E-Mail-Adresse
+Betreff
+Nachricht
+Rechenaufgabe:
+Nachricht senden
+Aktivieren Sie JavaScript, um die Rechenaufgabe zu laden und eine Nachricht zu senden.
+Ihre Nachricht wurde gesendet.
+Prüfen Sie Ihre Angaben und versuchen Sie es erneut.
+Die Antwort ist falsch oder die Aufgabe ist abgelaufen. Lösen Sie bitte die neue Aufgabe.
+Das Kontaktformular ist vorübergehend nicht verfügbar. Versuchen Sie es später erneut.
+Diese Website wird kostenlos von {host} gehostet.

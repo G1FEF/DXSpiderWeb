@@ -112,3 +112,23 @@ Build inconnu
 Aucun nœud DXSpider n’a été signalé dans ce relevé.
 Journaux du serveur web
 Les journaux du serveur web font l’objet d’une rotation hebdomadaire. Les journaux des 12 dernières semaines sont conservés et les plus anciens sont supprimés.
+Le formulaire de contact utilise un cookie de session temporaire pour vérifier la réponse au calcul.
+À propos
+DXSpider.net est un site de référence destiné aux radioamateurs et aux écouteurs d’ondes courtes (SWL) qui utilisent le logiciel DXSpider.
+Le site est maintenu collectivement par des radioamateurs. Pour toute question ou remarque concernant le site, utilisez le formulaire de contact ci-dessous.
+Le site a été traduit à l’aide de l’IA. Certaines traductions n’ont pas encore été entièrement vérifiées et peuvent comporter des erreurs ou des omissions. Vous pouvez les signaler à l’aide du formulaire.
+Toute personne peut demander un ajout ou une correction sur le site via ce même formulaire.
+Contacter l’équipe du site
+Veuillez rédiger votre message en anglais. L’équipe chargée du site parle uniquement anglais.
+Nom
+Adresse e-mail de contact
+Objet
+Message
+Calcul de vérification :
+Envoyer le message
+Activez JavaScript pour afficher le calcul et envoyer un message.
+Votre message a été envoyé.
+Vérifiez vos informations et réessayez.
+La réponse est incorrecte ou le calcul a expiré. Répondez à la nouvelle question.
+Le formulaire de contact est temporairement indisponible. Réessayez plus tard.
+Ce site est hébergé gratuitement par {host}.

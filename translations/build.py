@@ -81,7 +81,11 @@ observer_test_heading observer_test_note observer_contact_heading observer_conta
 website_repo_label
 published_snapshot
 builds_title build_number build_unknown builds_empty
-privacy_logs privacy_logs_body
+privacy_logs privacy_logs_body contact_cookie
+about about_intro about_maintainers about_translations about_contributions
+contact_heading contact_english contact_name contact_email contact_subject contact_message
+contact_captcha contact_send contact_requires_js contact_sent contact_invalid contact_verify contact_unavailable
+about_hosting
 """.split()
 
 dynamic_keys = """
@@ -101,7 +105,7 @@ def page_file(kind, code):
         return languages[code][2]
     stem = {'cookies': 'cookies', 'privacy': 'privacy', 'terms': 'terms-of-use',
             'software': 'network-software', 'spots': 'live-spots',
-            'observer': 'observer-collaboration'}.get(kind, 'network-activity')
+            'observer': 'observer-collaboration', 'about': 'about'}.get(kind, 'network-activity')
     return stem + ('' if code == 'en' else '-' + code.lower()) + '.html'
 
 def alternate_links(kind):
@@ -123,7 +127,9 @@ def language_menu(code, kind):
     ])
 
 home_sections = ('Release', 'Operators', 'Sysops', 'Support')
-header_phrases = {'Main', 'Network activity', *home_sections}
+credit = 'DXSpider was created by Dirk Koopman, G1TLH, in 1998.'
+license_label = 'Artistic License 2.0'
+header_phrases = {'Main', 'Network activity', credit, license_label, *home_sections}
 
 def site_header(code, kind, text, home_text):
     home = page_file('home', code)
@@ -148,26 +154,35 @@ def site_header(code, kind, text, home_text):
         '</header>',
     ])
 
-def site_footer(code, kind, text):
+def site_footer(code, kind, text, home_text):
     links = []
-    for policy in policy_sections:
-        current = ' aria-current="page"' if kind == policy else ''
-        links.append(f'<a href="{page_file(policy, code)}"{current}>{escape(text[policy])}</a>')
-    return '\n'.join([
+    for page in ('about', *policy_sections):
+        current = ' aria-current="page"' if kind == page else ''
+        links.append(f'<a href="{page_file(page, code)}"{current}>{escape(text[page])}</a>')
+    home_top = page_file('home', code) + '#top'
+    footer = [
         '  <div class="wrap footer-row">',
-        '    <p>DXSpider</p>',
+        f'    <a class="brand footer-brand" href="{home_top}"><span class="mark" aria-hidden="true"></span>DXSpider</a>',
         f'    <nav class="footer-links" aria-label="{escape(text["main"])}">{" ".join(links)}</nav>',
-        '  </div>',
-    ])
+    ]
+    if kind == 'home':
+        license_url = 'https://github.com/EA3CV/dxspider/blob/83bb14958536748a81ba22bb205536ab761250d1/LICENSE'
+        footer.extend([
+            f'    <p>{escape(home_text[credit])}</p>',
+            f'    <a href="{license_url}" target="_blank" rel="noopener">{escape(home_text[license_label])}</a>',
+        ])
+    return '\n'.join([*footer, '  </div>'])
+
 
 activity_template = (translations_dir / 'network-activity-base.html').read_text()
 software_template = (translations_dir / 'network-software-base.html').read_text()
 spots_template = (translations_dir / 'live-spots-base.html').read_text()
 policy_template = (translations_dir / 'policy-base.html').read_text()
+about_template = (translations_dir / 'about-base.html').read_text()
 observer_template = (translations_dir / 'observer-collaboration-base.html').read_text()
 website_repo = 'https://github.com/G1FEF/DXSpiderWeb'
 webnodes_download = 'https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl'
-additional_pages = ('activity', 'software', 'spots', 'observer', *policy_sections)
+additional_pages = ('activity', 'software', 'spots', 'observer', 'about', *policy_sections)
 
 def render_additional_page(kind, code, direction, text, home_text):
     values = {key: escape(value) for key, value in text.items()}
@@ -175,7 +190,7 @@ def render_additional_page(kind, code, direction, text, home_text):
         lang=code, direction=direction, canonical=base_url + page_file(kind, code),
         alternates=alternate_links(kind),
         header=site_header(code, kind, text, home_text),
-        footer=site_footer(code, kind, text),
+        footer=site_footer(code, kind, text, home_text),
     )
     if kind == 'activity':
         keys = (*dynamic_keys, 'published_snapshot')
@@ -184,6 +199,11 @@ def render_additional_page(kind, code, direction, text, home_text):
     elif kind == 'observer':
         values['webnodes_download'] = webnodes_download
         template = observer_template
+    elif kind == 'about':
+        hosting_link = '<a href="https://www.hamserve.uk" target="_blank" rel="noopener">HamServe</a>'
+        values['about_hosting'] = values['about_hosting'].replace('{host}', hosting_link)
+        keys = ('contact_sent', 'contact_invalid', 'contact_verify', 'contact_unavailable')
+        template = about_template
     elif kind in ('software', 'spots'):
         if kind == 'software':
             keys = ('captured', 'stale', 'partial', 'unavailable', 'software_other', 'software_empty',
@@ -194,6 +214,8 @@ def render_additional_page(kind, code, direction, text, home_text):
             template = spots_template
     else:
         sections = policy_sections[kind]
+        if kind == 'cookies':
+            values['cookie_body'] += ' ' + values['contact_cookie']
         values['title'] = values[kind]
         values['description'] = values[sections[0][1]]
         values['content'] = '\n    '.join(
@@ -201,7 +223,7 @@ def render_additional_page(kind, code, direction, text, home_text):
             for heading, body in sections
         )
         template = policy_template
-    if kind in ('activity', 'software', 'spots'):
+    if kind in ('activity', 'software', 'spots', 'about'):
         values['messages'] = json.dumps({key: text[key] for key in keys}, ensure_ascii=False).replace('<', r'\u003c')
     (out / page_file(kind, code)).write_text(re.sub(r'\{\{(\w+)\}\}', lambda match: values[match[1]], template))
 
@@ -251,8 +273,7 @@ for code, (_, _, file) in languages.items():
         build='<bdi id="mojo-build">940</bdi>') + '</p>', 1)
     page = page.replace(f'rel="canonical" href="{base_url}"', f'rel="canonical" href="{url(code)}"', 1)
     page = page.replace(f'property="og:url" content="{base_url}"', f'property="og:url" content="{url(code)}"', 1)
-    links = ' '.join(f'<a href="{page_file(kind, code)}">{escape(page_text[kind])}</a>' for kind in policy_sections)
-    page = page.replace('  </div>\n</footer>', f'    <nav class="footer-links" aria-label="{escape(page_text["main"])}">{links}</nav>\n  </div>\n</footer>', 1)
+    page = page.replace('{{footer}}', site_footer(code, 'home', page_text, translations), 1)
     page = page.replace('</head>', '<script src="language.js" defer></script>\n</head>', 1)
     alternate = [f'<link rel="alternate" hreflang="{alt}" href="{url(alt)}">' for alt in languages]
     alternate.append(f'<link rel="alternate" hreflang="x-default" href="{base_url}">')
