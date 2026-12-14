@@ -69,19 +69,23 @@
       <h2 id="contact-heading">联系网站维护者</h2>
       <p>请用英语填写表单。网站维护者只会讲英语。</p>
       <form class="contact-form" id="contact-form" action="contact.php" method="post" hidden>
-        <label>姓名 <input name="name" autocomplete="name" maxlength="120" required></label>
-        <label>联系电子邮件地址 <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <div class="contact-person">
+          <label>姓名 <input name="name" autocomplete="name" maxlength="120" required></label>
+          <label>联系电子邮件地址 <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </div>
         <label>主题 <input name="subject" maxlength="160" required></label>
         <label>留言 <textarea name="message" rows="7" maxlength="5000" required></textarea></label>
         <div hidden>
           <label>Telephone <input name="telephone" type="text" autocomplete="off" tabindex="-1"></label>
         </div>
         <input name="challenge" type="hidden">
-        <label>
-          <span>数学验证： <bdi id="contact-question" dir="ltr"></bdi></span>
-          <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
-        </label>
-        <button type="submit" disabled>发送留言</button>
+        <div class="contact-actions">
+          <label class="contact-maths">
+            <span>数学验证： <bdi id="contact-question" dir="ltr"></bdi></span>
+            <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+          </label>
+          <button type="submit" disabled>发送留言</button>
+        </div>
       </form>
       <noscript><p>请启用 JavaScript，以加载数学题并发送留言。</p></noscript>
       <p id="contact-status" role="status"></p>

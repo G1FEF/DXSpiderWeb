@@ -69,19 +69,23 @@
       <h2 id="contact-heading">Site ekibiyle iletişim</h2>
       <p>Lütfen İngilizce yazın. Site ekibi yalnızca İngilizce konuşur.</p>
       <form class="contact-form" id="contact-form" action="contact.php" method="post" hidden>
-        <label>Ad <input name="name" autocomplete="name" maxlength="120" required></label>
-        <label>İletişim e-posta adresi <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <div class="contact-person">
+          <label>Ad <input name="name" autocomplete="name" maxlength="120" required></label>
+          <label>İletişim e-posta adresi <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </div>
         <label>Konu <input name="subject" maxlength="160" required></label>
         <label>Mesaj <textarea name="message" rows="7" maxlength="5000" required></textarea></label>
         <div hidden>
           <label>Telephone <input name="telephone" type="text" autocomplete="off" tabindex="-1"></label>
         </div>
         <input name="challenge" type="hidden">
-        <label>
-          <span>Matematik sorusu: <bdi id="contact-question" dir="ltr"></bdi></span>
-          <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
-        </label>
-        <button type="submit" disabled>Mesaj gönder</button>
+        <div class="contact-actions">
+          <label class="contact-maths">
+            <span>Matematik sorusu: <bdi id="contact-question" dir="ltr"></bdi></span>
+            <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+          </label>
+          <button type="submit" disabled>Mesaj gönder</button>
+        </div>
       </form>
       <noscript><p>Matematik sorusunu yüklemek ve mesaj göndermek için JavaScript’i açın.</p></noscript>
       <p id="contact-status" role="status"></p>

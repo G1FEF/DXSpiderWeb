@@ -69,19 +69,23 @@
       <h2 id="contact-heading">ওয়েবসাইটের রক্ষণাবেক্ষণকারীদের সঙ্গে যোগাযোগ করুন</h2>
       <p>অনুগ্রহ করে ইংরেজিতে লিখুন। ওয়েবসাইটের রক্ষণাবেক্ষণকারীরা শুধু ইংরেজিতে কথা বলেন।</p>
       <form class="contact-form" id="contact-form" action="contact.php" method="post" hidden>
-        <label>নাম <input name="name" autocomplete="name" maxlength="120" required></label>
-        <label>যোগাযোগের ইমেইল ঠিকানা <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <div class="contact-person">
+          <label>নাম <input name="name" autocomplete="name" maxlength="120" required></label>
+          <label>যোগাযোগের ইমেইল ঠিকানা <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </div>
         <label>বিষয় <input name="subject" maxlength="160" required></label>
         <label>বার্তা <textarea name="message" rows="7" maxlength="5000" required></textarea></label>
         <div hidden>
           <label>Telephone <input name="telephone" type="text" autocomplete="off" tabindex="-1"></label>
         </div>
         <input name="challenge" type="hidden">
-        <label>
-          <span>গণিতের প্রশ্ন: <bdi id="contact-question" dir="ltr"></bdi></span>
-          <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
-        </label>
-        <button type="submit" disabled>বার্তা পাঠান</button>
+        <div class="contact-actions">
+          <label class="contact-maths">
+            <span>গণিতের প্রশ্ন: <bdi id="contact-question" dir="ltr"></bdi></span>
+            <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+          </label>
+          <button type="submit" disabled>বার্তা পাঠান</button>
+        </div>
       </form>
       <noscript><p>গণিতের প্রশ্ন লোড করতে ও বার্তা পাঠাতে JavaScript চালু করুন।</p></noscript>
       <p id="contact-status" role="status"></p>

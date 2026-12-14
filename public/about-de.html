@@ -69,19 +69,23 @@
       <h2 id="contact-heading">Kontakt zum Website-Team</h2>
       <p>Bitte schreiben Sie auf Englisch. Das Website-Team spricht nur Englisch.</p>
       <form class="contact-form" id="contact-form" action="contact.php" method="post" hidden>
-        <label>Name <input name="name" autocomplete="name" maxlength="120" required></label>
-        <label>Kontakt-E-Mail-Adresse <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <div class="contact-person">
+          <label>Name <input name="name" autocomplete="name" maxlength="120" required></label>
+          <label>Kontakt-E-Mail-Adresse <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </div>
         <label>Betreff <input name="subject" maxlength="160" required></label>
         <label>Nachricht <textarea name="message" rows="7" maxlength="5000" required></textarea></label>
         <div hidden>
           <label>Telephone <input name="telephone" type="text" autocomplete="off" tabindex="-1"></label>
         </div>
         <input name="challenge" type="hidden">
-        <label>
-          <span>Rechenaufgabe: <bdi id="contact-question" dir="ltr"></bdi></span>
-          <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
-        </label>
-        <button type="submit" disabled>Nachricht senden</button>
+        <div class="contact-actions">
+          <label class="contact-maths">
+            <span>Rechenaufgabe: <bdi id="contact-question" dir="ltr"></bdi></span>
+            <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+          </label>
+          <button type="submit" disabled>Nachricht senden</button>
+        </div>
       </form>
       <noscript><p>Aktivieren Sie JavaScript, um die Rechenaufgabe zu laden und eine Nachricht zu senden.</p></noscript>
       <p id="contact-status" role="status"></p>

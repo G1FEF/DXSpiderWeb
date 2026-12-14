@@ -69,19 +69,23 @@
       <h2 id="contact-heading">Связаться с командой сайта</h2>
       <p>Пожалуйста, пишите на английском языке. Команда сайта говорит только по-английски.</p>
       <form class="contact-form" id="contact-form" action="contact.php" method="post" hidden>
-        <label>Имя <input name="name" autocomplete="name" maxlength="120" required></label>
-        <label>Контактный адрес электронной почты <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <div class="contact-person">
+          <label>Имя <input name="name" autocomplete="name" maxlength="120" required></label>
+          <label>Контактный адрес электронной почты <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </div>
         <label>Тема <input name="subject" maxlength="160" required></label>
         <label>Сообщение <textarea name="message" rows="7" maxlength="5000" required></textarea></label>
         <div hidden>
           <label>Telephone <input name="telephone" type="text" autocomplete="off" tabindex="-1"></label>
         </div>
         <input name="challenge" type="hidden">
-        <label>
-          <span>Арифметический вопрос: <bdi id="contact-question" dir="ltr"></bdi></span>
-          <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
-        </label>
-        <button type="submit" disabled>Отправить сообщение</button>
+        <div class="contact-actions">
+          <label class="contact-maths">
+            <span>Арифметический вопрос: <bdi id="contact-question" dir="ltr"></bdi></span>
+            <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+          </label>
+          <button type="submit" disabled>Отправить сообщение</button>
+        </div>
       </form>
       <noscript><p>Включите JavaScript, чтобы загрузить арифметический вопрос и отправить сообщение.</p></noscript>
       <p id="contact-status" role="status"></p>

@@ -69,19 +69,23 @@
       <h2 id="contact-heading">Contactar con el equipo del sitio</h2>
       <p>Escribe en inglés. El equipo que mantiene el sitio solo habla inglés.</p>
       <form class="contact-form" id="contact-form" action="contact.php" method="post" hidden>
-        <label>Nombre <input name="name" autocomplete="name" maxlength="120" required></label>
-        <label>Correo electrónico de contacto <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <div class="contact-person">
+          <label>Nombre <input name="name" autocomplete="name" maxlength="120" required></label>
+          <label>Correo electrónico de contacto <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </div>
         <label>Asunto <input name="subject" maxlength="160" required></label>
         <label>Mensaje <textarea name="message" rows="7" maxlength="5000" required></textarea></label>
         <div hidden>
           <label>Telephone <input name="telephone" type="text" autocomplete="off" tabindex="-1"></label>
         </div>
         <input name="challenge" type="hidden">
-        <label>
-          <span>Operación matemática: <bdi id="contact-question" dir="ltr"></bdi></span>
-          <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
-        </label>
-        <button type="submit" disabled>Enviar mensaje</button>
+        <div class="contact-actions">
+          <label class="contact-maths">
+            <span>Operación matemática: <bdi id="contact-question" dir="ltr"></bdi></span>
+            <input name="answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+          </label>
+          <button type="submit" disabled>Enviar mensaje</button>
+        </div>
       </form>
       <noscript><p>Activa JavaScript para cargar la operación matemática y enviar un mensaje.</p></noscript>
       <p id="contact-status" role="status"></p>

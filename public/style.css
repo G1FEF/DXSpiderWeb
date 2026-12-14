@@ -394,6 +394,11 @@ code { direction: ltr; unicode-bidi: isolate; }
 .contact-section { margin-block-start: 1.5rem; }
 .contact-form:not([hidden]) { display: grid; gap: 1rem; margin-block-start: 1rem; max-width: 36rem; }
 .contact-form label { display: grid; gap: .3rem; font-weight: 600; }
+.contact-person { display: grid; gap: 1rem; }
+.contact-person label { grid-template-rows: 1fr auto; }
+.contact-actions { display: grid; gap: .75rem 1rem; align-items: center; }
+.contact-form .contact-maths { display: flex; align-items: center; gap: .65rem; }
+#contact-question { white-space: nowrap; }
 .contact-form :is(input, textarea) {
   width: 100%;
   padding: .55rem .7rem;
@@ -405,9 +410,8 @@ code { direction: ltr; unicode-bidi: isolate; }
   font-weight: 400;
 }
 .contact-form textarea { resize: vertical; }
-.contact-form input[name="answer"] { max-width: 8rem; }
+.contact-form input[name="answer"] { flex: none; width: 4.5rem; }
 .contact-form button {
-  justify-self: start;
   border: 0;
   border-radius: .35rem;
   padding: .55rem 1rem;
@@ -418,4 +422,8 @@ code { direction: ltr; unicode-bidi: isolate; }
   cursor: pointer;
 }
 .contact-form button:disabled { opacity: .6; cursor: default; }
+@media (min-width: 38.01rem) {
+  .contact-person { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-actions { grid-template-columns: minmax(0, 1fr) auto; }
+}
 #contact-status:not(:empty), .contact-section noscript p { margin-block-start: 1rem; }
