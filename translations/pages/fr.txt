@@ -50,7 +50,7 @@ Vos choix
 Modifiez votre langue dans le sélecteur ou effacez le cookie de votre navigateur. Si le navigateur le bloque, vous pouvez toujours ouvrir directement chaque version linguistique. Pour toute question sur les cookies ou la confidentialité, contactez le responsable du site.
 Confidentialité
 Informations utilisées
-DXSpider est un site d’information ouvert au public. Le cookie de langue mémorise votre choix. L’hébergeur peut traiter des informations telles que les adresses IP, les pages demandées et les erreurs pour fournir le site, prévenir les abus et résoudre les incidents. Si vous nous écrivez, nous utilisons votre message et vos coordonnées pour vous répondre.
+DXSpider est un site d’information ouvert au public. Le cookie de langue mémorise votre choix. L’hébergeur peut traiter des informations telles que les adresses IP, les pages demandées et les erreurs pour fournir le site, prévenir les abus et résoudre les incidents. Si vous nous contactez via le formulaire, nous utilisons votre message et vos coordonnées pour vous répondre.
 Observations publiques du réseau
 La page d’activité publie les indicatifs des nœuds, les observations de routage et des statistiques agrégées. Par défaut, le collecteur conserve jusqu’à 30 jours d’historique. Le relevé public exclut les indicatifs de connexion individuels et les adresses des nœuds. Les services externes disposent de leurs propres règles de confidentialité.
 Vos droits et vos questions
@@ -103,7 +103,7 @@ Pour appliquer le changement immédiatement, exécutez les commandes suivantes d
 Tester la connexion de l’observateur
 Connectez-vous au port Telnet utilisateur habituel avec le nouvel indicatif et exécutez ces commandes. L’invite standard de DXSpider doit apparaître sans demander de mot de passe. La réponse de show/webnodes doit commencer par DXSPIDER-NODE-SOFTWARE 1.
 Nous envoyer les informations de connexion
-Envoyez-nous par courriel l’indicatif du nœud, son nom d’hôte ou son adresse IP, son port Telnet et l’indicatif dédié. Précisez si show/webnodes est installé et si vous devez autoriser des adresses IP précises. N’incluez aucun mot de passe.
+Envoyez-nous via le formulaire de contact l’indicatif du nœud, son nom d’hôte ou son adresse IP, son port Telnet et l’indicatif dédié. Précisez si show/webnodes est installé et si vous devez autoriser des adresses IP précises. N’incluez aucun mot de passe.
 Dépôt du site DXSpider sur GitHub
 Dernier relevé publié
 Builds de DXSpider

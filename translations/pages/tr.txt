@@ -50,7 +50,7 @@ Seçenekleriniz
 Dili sitenin dil menüsünden değiştirebilir veya çerezi tarayıcınızdan silebilirsiniz. Tarayıcı çerezi engellese de her dilin sayfasını doğrudan açabilirsiniz. Gizlilik veya çerezlerle ilgili sorular için site yöneticisine ulaşın.
 Gizlilik
 Kullandığımız bilgiler
-DXSpider herkese açık bir bilgilendirme sitesidir. Dil tercihlerinizi çerezle hatırlarız. Barındırma sağlayıcısı, siteyi sunmak, kötüye kullanımı önlemek ve hataları incelemek için IP adresi, istenen sayfalar ve hatalar gibi istek verilerini işleyebilir. Bize e-posta gönderirseniz mesajınızı ve iletişim bilgilerinizi yanıt vermek için kullanırız.
+DXSpider herkese açık bir bilgilendirme sitesidir. Dil tercihlerinizi çerezle hatırlarız. Barındırma sağlayıcısı, siteyi sunmak, kötüye kullanımı önlemek ve hataları incelemek için IP adresi, istenen sayfalar ve hatalar gibi istek verilerini işleyebilir. İletişim formundan bize ulaşırsanız mesajınızı ve iletişim bilgilerinizi yanıt vermek için kullanırız.
 Herkese açık ağ gözlemleri
 Ağ Etkinliği sayfası düğüm çağrı işaretlerini, yönlendirme gözlemlerini ve toplu istatistikleri yayımlar. Toplayıcı varsayılan olarak 30 güne kadar geçmişi saklar. Herkese açık görüntü, bireysel giriş çağrı işaretlerini veya düğüm uç nokta adreslerini içermez. Dış hizmetlerin kendi gizlilik bildirimleri vardır.
 Haklarınız ve sorularınız
@@ -103,7 +103,7 @@ Değişikliği hemen uygulamak için aşağıdakileri yerel DXSpider yönetici k
 Gözlemci girişini sınama
 Yeni hesapla düğümün normal Telnet kullanıcı bağlantı noktasına bağlanıp aşağıdaki komutları çalıştırın. Giriş, parola istemeden standart DXSpider istemine ulaşmalıdır. show/webnodes yanıtı DXSPIDER-NODE-SOFTWARE 1 ile başlamalıdır.
 Bağlantı bilgilerinizi gönderin
-Düğüm çağrı işaretini, sunucu adını veya IP adresini, Telnet bağlantı noktasını ve özel giriş çağrı işaretini e-posta ile gönderin. show/webnodes'un kurulu olup olmadığını ve IP izin listesi gerekip gerekmediğini belirtin. Mesaja parola eklemeyin.
+Düğüm çağrı işaretini, sunucu adını veya IP adresini, Telnet bağlantı noktasını ve özel giriş çağrı işaretini iletişim formu üzerinden gönderin. show/webnodes'un kurulu olup olmadığını ve IP izin listesi gerekip gerekmediğini belirtin. Mesaja parola eklemeyin.
 DXSpider web sitesinin GitHub deposu
 Yayımlanan anlık görüntü
 DXSpider derlemeleri

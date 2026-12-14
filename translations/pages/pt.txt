@@ -50,7 +50,7 @@ Suas opções
 Você pode trocar o idioma no seletor ou apagar o cookie no navegador. Se o navegador bloquear o cookie, ainda será possível abrir diretamente cada versão de idioma. Para dúvidas sobre privacidade ou cookies, entre em contato com o responsável pelo site.
 Privacidade
 Informações que usamos
-DXSpider é um site de informação pública. Usamos o cookie de idioma para lembrar sua escolha. O provedor de hospedagem pode processar endereços IP, páginas solicitadas e erros para servir o site, prevenir abusos e investigar problemas. Se você nos escrever, usaremos a mensagem e seus dados de contato para responder.
+DXSpider é um site de informação pública. Usamos o cookie de idioma para lembrar sua escolha. O provedor de hospedagem pode processar endereços IP, páginas solicitadas e erros para servir o site, prevenir abusos e investigar problemas. Se você nos contatar pelo formulário, usaremos a mensagem e seus dados de contato para responder.
 Observações públicas da rede
 A página de atividade publica indicativos de nós, observações de roteamento e estatísticas agregadas. O coletor conserva até 30 dias de histórico por padrão. A captura pública exclui indicativos individuais de login e endereços dos nós. Serviços externos têm seus próprios avisos de privacidade.
 Seus direitos e dúvidas
@@ -103,7 +103,7 @@ Para aplicar a mudança imediatamente, use os comandos abaixo no console local d
 Testar o acesso do observador
 Conecte-se à porta Telnet de usuário com o novo indicativo e execute estes comandos. O prompt padrão do DXSpider deve aparecer sem pedir senha. A resposta de show/webnodes deve começar com DXSPIDER-NODE-SOFTWARE 1.
 Envie os dados de conexão
-Envie por e-mail o indicativo do nó, o nome de host ou endereço IP, a porta Telnet e o indicativo exclusivo de acesso. Informe se instalou show/webnodes e se precisa de uma lista de IPs permitidos. Omita senhas.
+Envie pelo formulário de contato o indicativo do nó, o nome de host ou endereço IP, a porta Telnet e o indicativo exclusivo de acesso. Informe se instalou show/webnodes e se precisa de uma lista de IPs permitidos. Omita senhas.
 Repositório do site DXSpider no GitHub
 Resumo publicado
 Builds do DXSpider

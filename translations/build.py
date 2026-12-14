@@ -189,6 +189,7 @@ def render_additional_page(kind, code, direction, text, home_text):
     values.update(
         lang=code, direction=direction, canonical=base_url + page_file(kind, code),
         alternates=alternate_links(kind),
+        contact_url=page_file('about', code) + '#contact-heading',
         header=site_header(code, kind, text, home_text),
         footer=site_footer(code, kind, text, home_text),
     )

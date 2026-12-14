@@ -50,7 +50,7 @@ Tus opciones
 Puedes cambiar el idioma en el selector o borrar la cookie en el navegador. Si el navegador la bloquea, puedes abrir directamente la página de cada idioma. Para consultas sobre privacidad o cookies, contacta con la persona responsable del sitio.
 Privacidad
 Información que usamos
-DXSpider es un sitio de información pública. Usamos la cookie de idioma para recordar tu elección. El alojamiento puede procesar datos de las solicitudes, como direcciones IP, páginas solicitadas y errores, para prestar el servicio, prevenir abusos e investigar fallos. Si nos escribes, usamos tu mensaje y datos de contacto para responder.
+DXSpider es un sitio de información pública. Usamos la cookie de idioma para recordar tu elección. El alojamiento puede procesar datos de las solicitudes, como direcciones IP, páginas solicitadas y errores, para prestar el servicio, prevenir abusos e investigar fallos. Si nos contactas mediante el formulario, usamos tu mensaje y datos de contacto para responder.
 Observaciones públicas de la red
 La página de actividad publica indicativos de nodos, observaciones de rutas y estadísticas agregadas. El colector conserva hasta 30 días de historial por defecto. La captura pública excluye los indicativos individuales de acceso y las direcciones de los nodos. Los servicios externos tienen sus propios avisos de privacidad.
 Tus derechos y consultas
@@ -103,7 +103,7 @@ Para aplicar el cambio de inmediato, ejecuta lo siguiente en la consola local de
 Probar el acceso del observador
 Conéctate al puerto Telnet habitual con el nuevo indicativo y ejecuta estos comandos. Debe aparecer el indicador estándar de DXSpider sin pedir contraseña. La respuesta de show/webnodes debe empezar con DXSPIDER-NODE-SOFTWARE 1.
 Envíanos los datos de conexión
-Envíanos por correo el indicativo del nodo, el nombre de host o la dirección IP, el puerto Telnet y el indicativo de acceso exclusivo. Indica si has instalado show/webnodes y si necesitas una lista de IP permitidas. Omite las contraseñas.
+Envíanos mediante el formulario de contacto el indicativo del nodo, el nombre de host o la dirección IP, el puerto Telnet y el indicativo de acceso exclusivo. Indica si has instalado show/webnodes y si necesitas una lista de IP permitidas. Omite las contraseñas.
 Repositorio del sitio web de DXSpider en GitHub
 Resumen publicado
 Compilaciones de DXSpider

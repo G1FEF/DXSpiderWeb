@@ -50,7 +50,7 @@ Ihre Möglichkeiten
 Sie können die Sprache im Sprachmenü ändern oder das Cookie im Browser löschen. Auch bei gesperrten Cookies sind alle Sprachseiten direkt erreichbar. Bei Fragen zum Datenschutz oder zu Cookies wenden Sie sich an den Betreiber der Website.
 Datenschutz
 Welche Informationen wir verwenden
-DXSpider ist eine öffentliche Informationswebsite. Das Sprachcookie speichert Ihre Auswahl. Der Webhoster kann Anfragedaten wie IP-Adressen, aufgerufene Seiten und Fehler verarbeiten, um die Website bereitzustellen, Missbrauch zu verhindern und Störungen zu untersuchen. Bei E-Mails verwenden wir Ihre Nachricht und Kontaktdaten für die Antwort.
+DXSpider ist eine öffentliche Informationswebsite. Das Sprachcookie speichert Ihre Auswahl. Der Webhoster kann Anfragedaten wie IP-Adressen, aufgerufene Seiten und Fehler verarbeiten, um die Website bereitzustellen, Missbrauch zu verhindern und Störungen zu untersuchen. Wenn Sie uns über das Kontaktformular schreiben, verwenden wir Ihre Nachricht und Kontaktdaten für die Antwort.
 Öffentliche Netzwerkbeobachtungen
 Die Seite „Netzwerkaktivität“ veröffentlicht Knotenrufzeichen, Routingbeobachtungen und zusammengefasste Statistiken. Der Sammler speichert standardmäßig bis zu 30 Tage Verlauf. Die öffentlichen Daten enthalten weder individuelle Login-Rufzeichen der Funkamateure noch die Endpunktadressen der Knoten. Externe Dienste haben eigene Datenschutzhinweise.
 Ihre Rechte und Fragen
@@ -103,7 +103,7 @@ Für die sofortige Übernahme führen Sie die folgenden Befehle an der lokalen D
 Beobachter-Login testen
 Verbinden Sie sich mit dem normalen Telnet-Benutzerport und melden Sie sich mit dem neuen Login an. Es sollte ohne Passwortabfrage die normale DXSpider-Eingabeaufforderung erscheinen. Führen Sie diese Befehle aus. Die Ausgabe von show/webnodes sollte mit DXSPIDER-NODE-SOFTWARE 1 beginnen.
 Verbindungsdaten senden
-Senden Sie per E-Mail das Knotenrufzeichen, den Hostnamen oder die IP-Adresse, den Telnet-Port und das eigene Login-Rufzeichen. Teilen Sie mit, ob show/webnodes installiert ist und ob eine IP-Freigabe nötig ist. Senden Sie keine Passwörter.
+Senden Sie über das Kontaktformular das Knotenrufzeichen, den Hostnamen oder die IP-Adresse, den Telnet-Port und das eigene Login-Rufzeichen. Teilen Sie mit, ob show/webnodes installiert ist und ob eine IP-Freigabe nötig ist. Senden Sie keine Passwörter.
 Quellcode der DXSpider-Website auf GitHub
 Veröffentlichter Datenstand
 DXSpider-Builds

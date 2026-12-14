@@ -50,7 +50,7 @@ Your choices
 You can change the language in the site’s language picker or clear the cookie in your browser. If the browser blocks the cookie, you can still open each language page directly. For privacy or cookie questions, contact the website maintainer.
 Privacy
 Information we use
-DXSpider is a public information website. We use the language cookie to remember your choice. The web host may process request details such as IP addresses, requested pages and errors to serve the site, prevent misuse and investigate faults. If you email us, we use your message and contact details to respond.
+DXSpider is a public information website. We use the language cookie to remember your choice. The web host may process request details such as IP addresses, requested pages and errors to serve the site, prevent misuse and investigate faults. If you contact us through the form, we use your message and contact details to respond.
 Public network observations
 The Network Activity page publishes node callsigns, routing observations and aggregate statistics. The collector keeps up to 30 days of history by default. The public snapshot excludes operators’ individual login callsigns and node endpoint addresses. External services have their own privacy notices.
 Your rights and questions
@@ -103,7 +103,7 @@ To apply the change immediately, run the following on the local DXSpider sysop c
 Test the observer login
 Connect to the node’s normal Telnet user port with the new login and run these commands. Login should reach the standard DXSpider prompt without asking for a password. The show/webnodes response should start with DXSPIDER-NODE-SOFTWARE 1.
 Send us your connection details
-Email us your node callsign, hostname or IP address, Telnet port, and the dedicated login callsign. Tell us whether show/webnodes is installed and whether you need an IP allowlist. Please leave passwords out of the message.
+Use the contact form to send us your node callsign, hostname or IP address, Telnet port, and the dedicated login callsign. Tell us whether show/webnodes is installed and whether you need an IP allowlist. Please leave passwords out of the message.
 DXSpider website repository on GitHub
 Published snapshot
 DXSpider builds
