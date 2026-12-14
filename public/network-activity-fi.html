@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fi" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verkon toiminta | DXSpider</title>
+<meta name="description" content="Katso, mitkä DX-klusterin solmut näkyvät DXSpider-havaitsijoillemme ja missä havainnot eroavat toisistaan.">
+<link rel="canonical" href="https://www.dxspider.net/network-activity-fi.html">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/network-activity-bn.html">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/network-activity.html">
+<link rel="alternate" hreflang="fi" href="https://www.dxspider.net/network-activity-fi.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/network-activity-fr.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/network-activity-hi.html">
+<link rel="alternate" hreflang="it" href="https://www.dxspider.net/network-activity-it.html">
+<link rel="alternate" hreflang="ja" href="https://www.dxspider.net/network-activity-ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/network-activity-zh-hans.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/network-activity-pt.html">
+<link rel="alternate" hreflang="pa" href="https://www.dxspider.net/network-activity-pa.html">
+<link rel="alternate" hreflang="ru" href="https://www.dxspider.net/network-activity-ru.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/network-activity-es.html">
+<link rel="alternate" hreflang="de" href="https://www.dxspider.net/network-activity-de.html">
+<link rel="alternate" hreflang="sv" href="https://www.dxspider.net/network-activity-sv.html">
+<link rel="alternate" hreflang="tr" href="https://www.dxspider.net/network-activity-tr.html">
+<link rel="alternate" hreflang="uk" href="https://www.dxspider.net/network-activity-uk.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
+<script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
+<script src="network-activity.js" defer></script>
+<script type="application/json" id="activity-text">{"visible": "Näkyvissä", "missing_route": "Reitti puuttuu", "not_seen": "Ei havaittu", "endpoint_unreachable": "Yhteyspiste ei vastaa", "stale": "Vanhentunut tilannekuva.", "captured": "Viimeisin onnistunut tallennus: {date} UTC.", "partial": "Osa havaitsijoista ei vastannut.", "overview": "{total} määritetystä havaitsijasta {responding} näki reititystauluissaan yhteensä {nodes} eri solmua.", "observer_count": "{nodes} näkyvää solmua", "observer_down": "Ei saatavilla · viimeisin onnistunut kysely: {date}", "never": "Ei vielä", "history_sample": "{date} UTC · {nodes} solmua · {responding}/{total} havaitsijaa", "page": "Sivu {page}/{total}", "results": "Näytetään solmut {start}–{end}, yhteensä {total}.", "no_results": "Yksikään solmu ei vastaa suodatusta.", "unknown": "Tuntematon", "unavailable": "Verkkohavainnot eivät ole tilapäisesti saatavilla.", "published_snapshot": "Julkaistu tilannekuva"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Siirry sisältöön</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="fi.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Päävalikko">
+      <a href="fi.html">Etusivu</a>
+      <a href="fi.html#release">Julkaisu</a>
+      <a href="fi.html#operators">Operaattorit</a>
+      <a href="fi.html#sysops">Ylläpitäjät</a>
+      <a href="fi.html#support">Tuki</a>
+      <a href="network-activity-fi.html" aria-current="page">Verkon toiminta</a>
+      <a href="network-software-fi.html">DX-klusteriohjelmisto</a>
+      <a href="live-spots-fi.html">Reaaliaikaiset DX-spotit</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Kieli: </span><img src="flags/fi.png" alt="" width="20" height="14"> <span lang="fi" dir="auto">Suomi</span></summary>
+        <ul>
+          <li><a href="network-activity-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-activity.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-activity-fi.html" data-language-page hreflang="fi" lang="fi" aria-current="page"><img src="flags/fi.png" alt="" width="20" height="14"> <bdi>Suomi</bdi></a></li>
+          <li><a href="network-activity-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-activity-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-activity-it.html" data-language-page hreflang="it" lang="it"><img src="flags/it.png" alt="" width="20" height="14"> <bdi>Italiano</bdi></a></li>
+          <li><a href="network-activity-ja.html" data-language-page hreflang="ja" lang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="network-activity-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-activity-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-activity-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="network-activity-ru.html" data-language-page hreflang="ru" lang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="network-activity-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-activity-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+          <li><a href="network-activity-sv.html" data-language-page hreflang="sv" lang="sv"><img src="flags/se.png" alt="" width="20" height="14"> <bdi>Svenska</bdi></a></li>
+          <li><a href="network-activity-tr.html" data-language-page hreflang="tr" lang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="network-activity-uk.html" data-language-page hreflang="uk" lang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <bdi>Українська</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">Verkon toiminta</h1>
+      <p class="lede">Katso, mitkä DX-klusterin solmut näkyvät DXSpider-havaitsijoillemme ja missä havainnot eroavat toisistaan.</p>
+      <p class="activity-message"><a href="observer-collaboration-fi.html">Ryhdy DXSpider-havaitsijaksi</a></p>
+      <p id="snapshot-status" class="activity-message" role="status">Ladataan uusinta tilannekuvaa…</p>
+      <noscript><p>Ota JavaScript käyttöön nähdäksesi uusimman tilannekuvan verkosta.</p></noscript>
+    </div>
+  </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
+  <div id="network-data" hidden>
+    <section class="section" aria-labelledby="observer-heading">
+      <div class="wrap">
+        <h2 id="observer-heading">Havaitsijoiden kattavuus</h2>
+        <p id="network-summary" class="section-intro"></p>
+        <ul id="observer-list" class="activity-observers"></ul>
+        <details class="activity-history">
+          <summary>Näkyvät solmut viimeisten 24 tunnin aikana</summary>
+          <p>Kukin rivi näyttää kyseisen UTC-tunnin uusimman onnistuneen tilannekuvan.</p>
+          <ol id="network-history"></ol>
+        </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">Verkkokartta</h2>
+        <p id="network-map-note" class="section-intro">Viivat esittävät määritettyjen havaitsijoiden ilmoittamia suoria yhteyksiä. Valitse solmu nähdäksesi sen ilmoitetut naapurit.</p>
+        <div class="activity-filters">
+          <label for="network-map-node">Valitse solmu
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="Suorat yhteydet"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>Tälle solmulle ei ilmoitettu suoria yhteyksiä.</p>
+      </div>
+    </section>
+    <section class="section guide-section" aria-labelledby="node-heading">
+      <div class="wrap">
+        <h2 id="node-heading">DX-klusterin solmut</h2>
+        <p class="section-intro">Puuttuva reitti tarkoittaa, että toinen havaitsija, suora naapuriyhteys tai suora tarkistus näki solmun silti. Tavoittamaton yhteyspiste tarkoittaa, että tiedonkerääjän suora yhteys epäonnistui. Jos mikään vastanneista havaitsijoista ei muuten nähnyt solmua, sen tavoitettavuus ei ole tiedossa.</p>
+        <div class="activity-filters">
+          <label for="node-search">Etsi solmu
+            <input id="node-search" type="search" placeholder="Anna kutsumerkki" autocomplete="off">
+          </label>
+          <label for="node-status">Suodata tilan mukaan
+            <select id="node-status">
+              <option value="">Kaikki tilat</option>
+              <option value="visible">Näkyvissä</option>
+              <option value="missing_route">Reitti puuttuu</option>
+              <option value="not_seen">Ei havaittu</option>
+              <option value="endpoint_unreachable">Yhteyspiste ei vastaa</option>
+            </select>
+          </label>
+          <label for="page-size">Solmuja sivulla
+            <select id="page-size">
+              <option value="10">10</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+              <option value="500">500</option>
+            </select>
+          </label>
+        </div>
+        <p id="results-count" role="status"></p>
+        <div class="activity-table">
+          <table role="table">
+            <caption class="visually-hidden">Uusimmat solmuhavainnot. Ajat ovat UTC-ajassa.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Solmu</th>
+                <th scope="col">Tila</th>
+                <th scope="col">Ohjelmisto</th>
+                <th scope="col">Havaitsivat</th>
+                <th scope="col">Ei näkynyt näille</th>
+                <th scope="col">Ilmoitetut käyttäjät</th>
+                <th scope="col">Ensimmäinen havainto (UTC)</th>
+                <th scope="col">Viimeisin havainto (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="node-rows" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <nav class="activity-pagination" aria-label="Solmuluettelon sivut">
+          <button id="previous-page" type="button">Edellinen</button>
+          <span id="current-page"></span>
+          <button id="next-page" type="button">Seuraava</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <a class="brand footer-brand" href="fi.html#top"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav class="footer-links" aria-label="Päävalikko"><a href="about-fi.html">Tietoa sivustosta</a> <a href="cookies-fi.html">Evästeet</a> <a href="privacy-fi.html">Tietosuoja</a> <a href="terms-of-use-fi.html">Käyttöehdot</a></nav>
+  </div>
+</footer>
+</body>
+</html>

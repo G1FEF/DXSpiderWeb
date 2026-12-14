@@ -1,0 +1,134 @@
+Siirry sisältöön
+Päävalikko
+Etusivu
+Verkon toiminta
+Katso, mitkä DX-klusterin solmut näkyvät DXSpider-havaitsijoillemme ja missä havainnot eroavat toisistaan.
+Ladataan uusinta tilannekuvaa…
+Ota JavaScript käyttöön nähdäksesi uusimman tilannekuvan verkosta.
+Havaitsijoiden kattavuus
+Näkyvät solmut viimeisten 24 tunnin aikana
+Kukin rivi näyttää kyseisen UTC-tunnin uusimman onnistuneen tilannekuvan.
+DX-klusterin solmut
+Puuttuva reitti tarkoittaa, että toinen havaitsija, suora naapuriyhteys tai suora tarkistus näki solmun silti. Tavoittamaton yhteyspiste tarkoittaa, että tiedonkerääjän suora yhteys epäonnistui. Jos mikään vastanneista havaitsijoista ei muuten nähnyt solmua, sen tavoitettavuus ei ole tiedossa.
+Etsi solmu
+Anna kutsumerkki
+Suodata tilan mukaan
+Kaikki tilat
+Näkyvissä
+Reitti puuttuu
+Ei havaittu
+Yhteyspiste ei vastaa
+Solmuja sivulla
+Uusimmat solmuhavainnot. Ajat ovat UTC-ajassa.
+Solmu
+Tila
+Havaitsivat
+Ei näkynyt näille
+Ilmoitetut käyttäjät
+Ensimmäinen havainto
+Viimeisin havainto
+Solmuluettelon sivut
+Edellinen
+Seuraava
+Vanhentunut tilannekuva.
+Viimeisin onnistunut tallennus: {date} UTC.
+Osa havaitsijoista ei vastannut.
+{total} määritetystä havaitsijasta {responding} näki reititystauluissaan yhteensä {nodes} eri solmua.
+{nodes} näkyvää solmua
+Ei saatavilla · viimeisin onnistunut kysely: {date}
+Ei vielä
+{date} UTC · {nodes} solmua · {responding}/{total} havaitsijaa
+Sivu {page}/{total}
+Näytetään solmut {start}–{end}, yhteensä {total}.
+Yksikään solmu ei vastaa suodatusta.
+Tuntematon
+Verkkohavainnot eivät ole tilapäisesti saatavilla.
+Evästeet
+Kielivalinta
+DXSpider käyttää omaa dxspider_lang-evästettä valitsemasi kielen muistamiseen. Se tallentaa kielikoodin vuodeksi viimeisestä valinnasta. Linkkiemme kautta vierailluilla sivustoilla voi olla omia evästeitä.
+Valintasi
+Voit vaihtaa kieltä sivuston kielivalikosta tai poistaa evästeen selaimestasi. Eri kielten sivut voi avata suoraan myös ilman evästeitä. Ota yhteyttä sivuston ylläpitoon, jos sinulla on kysyttävää yksityisyydestä tai evästeistä.
+Tietosuoja
+Mitä tietoja käytämme
+DXSpider on julkinen tietosivusto. Kielieväste muistaa valintasi. Hosting-palvelu voi käsitellä pyyntöjen tietoja, kuten IP-osoitteita, pyydettyjä sivuja ja virheitä, sivuston tarjoamiseksi, väärinkäytösten ehkäisemiseksi ja vikojen selvittämiseksi. Jos otat yhteyttä lomakkeella, käytämme viestiäsi ja yhteystietojasi vastataksemme.
+Julkiset verkkohavainnot
+Verkon toiminta -sivu julkaisee solmujen kutsumerkkejä, reitityshavaintoja ja yhteistilastoja. Tiedonkerääjä säilyttää oletuksena enintään 30 päivän historian. Julkisesta tilannekuvasta jätetään pois operaattorien henkilökohtaiset kirjautumiskutsumerkit sekä solmujen yhteyspisteiden osoitteet. Ulkoisilla palveluilla on omat tietosuojailmoituksensa.
+Oikeutesi ja kysymykset
+Ota yhteys sivuston ylläpitoon, jos haluat kysyä tiedoistasi tai käyttää sovellettavaa tietosuojaoikeuttasi. Yhdistyneessä kuningaskunnassa voit kääntyä myös Information Commissioner’s Officen puoleen.
+Käyttöehdot
+Sivuston käyttö
+DXSpider.net tarjoaa projektitietoa, ohjelinkkejä ja havaintoja radioamatöörien DX-klusteriverkosta. Käytä sivustoa lainmukaisesti ja noudata käyttämiesi solmujen sekä ulkoisten palvelujen omia ehtoja. DXSpider-ohjelmisto on saatavilla lähdekoodin mukana toimitettavalla lisenssillä.
+Sisältö ja saatavuus
+Julkaistut tilastot perustuvat keruuhetkellä vastanneisiin havaitsijoihin ja voivat muuttua tai vanhentua. Sivuston tiedot on tarkoitettu yleiseen käyttöön. Linkitetyt sivustot vastaavat omista sisällöistään ja ehdoistaan. Toiminnot ja sisältö voivat muuttua tai olla poissa käytöstä huollon aikana.
+Oikeutesi ja yhteydenotot
+Ehdot eivät rajoita lakisääteisiä oikeuksiasi tai vastuuta, jota ei voida laillisesti rajoittaa. Jos sinulla on kysyttävää ehdoista, ota yhteys sivuston ylläpitoon.
+Ohjelmisto
+DX-klusteriohjelmisto
+Tutustu tilannekuvan solmujen käyttämiin ohjelmistoihin. Solmut, joiden ohjelmistotyyppiä ei ole ilmoitettu, kuuluvat Muut-ryhmään.
+Ohjelmistotyyppi
+Solmut
+Osuus
+Muut
+Yhteensä
+Tilannekuvassa ei ole solmuja.
+Reaaliaikaiset DX-spotit
+Seuraa määritetystä klusterisolmusta saapuvia uusia DX-spotteja.
+Näytettävien spottien määrä
+DX-kutsumerkki
+Taajuus
+Aika
+Ilmoittaja
+Kommentti
+{node} · Päivitetty {date} UTC
+Spotteja ei ole vielä saatavilla.
+Syöte ei ole tilapäisesti saatavilla. Näytetään viimeisin onnistunut päivitys.
+Reaaliaikaiset spotit eivät ole tilapäisesti saatavilla.
+Verkkokartta
+Viivat esittävät määritettyjen havaitsijoiden ilmoittamia suoria yhteyksiä. Valitse solmu nähdäksesi sen ilmoitetut naapurit.
+Valitse solmu
+Suorat yhteydet
+Tälle solmulle ei ilmoitettu suoria yhteyksiä.
+Ryhdy DXSpider-havaitsijaksi
+Auta laajentamaan DX-klusterin kattavuutta tarjoamalla havaitsijalle vain luku -tunnus ja asentamalla show/webnodes-komento.
+Ylläpidätkö DXSpider-solmua? Erillinen vain luku -tunnus auttaa tiedonkerääjäämme vertaamaan DX-klusteriverkon reittejä ja parantamaan verkkokarttaa. Kyselyt tehdään tavallisesti 15 minuutin välein, mutta väliä voidaan muuttaa toiveidesi mukaan.
+Luo vain luku -tunnus
+Sovi kanssamme ensin erillinen kutsumerkki ja SSID. Luo uusi tavallinen käyttäjätili. Tarkista paikallisesta DXSpiderin ylläpitokonsolista, että lähettäminen vaatii jo rekisteröitymisen (reqreg on 1), ja luo tili. Korvaa esimerkkien G1FEF-89 sovitulla tunnuksella.
+Jätä tili rekisteröimättä, ilman ylläpito-oikeuksia ja salasanaa. Jos solmusi edellyttää salasanaa tai haluat rajata käytön lähde-IP-osoitteeseemme, ota ensin yhteyttä.
+Lataa ja asenna show/webnodes
+Lataa uusin webnodes.pl GitHubista
+Suorita komennot DXSpider-palvelimella asennusta hallitsevalla tunnuksella. Korvaa /spider omalla asennuspolullasi tarvittaessa. Komento ilmoittaa solmujen kutsumerkit, tunnetut ohjelmistoversiot ja saatavilla olevat ilmoitetut käyttäjämäärät.
+Salli havaitsijan suorittaa komento
+Jotta käyttöoikeus säilyy uudelleenkäynnistyksessä, päivitä webnodes_collectors-luettelo tiedostossa /spider/local/DXVars.pm tai lisää rivi main-pakettiin ennen lopun tosiarvoa. Säilytä aiemmin hyväksytyt kutsumerkit.
+Voit ottaa muutoksen heti käyttöön suorittamalla seuraavat komennot paikallisessa ylläpitokonsolissa. Ensimmäinen komento korvaa luettelon, joten lisää siihen myös aiemmin hyväksytyt kutsumerkit. Viimeinen lataa komentovälimuistin uudelleen.
+Testaa havaitsijan tunnus
+Muodosta yhteys solmun tavalliseen Telnet-käyttäjäporttiin uudella tunnuksella ja suorita nämä komennot. Tavallisen DXSpider-kehotteen pitäisi näkyä ilman salasanakyselyä. Vastauksen komentoon show/webnodes pitäisi alkaa tekstillä DXSPIDER-NODE-SOFTWARE 1.
+Lähetä yhteystiedot
+Ilmoita yhteydenottolomakkeella solmun kutsumerkki, palvelinnimi tai IP-osoite, Telnet-portti ja erillisen tunnuksen kutsumerkki. Kerro, onko show/webnodes asennettu ja tarvitaanko IP-osoiteluetteloa. Älä lähetä salasanoja.
+DXSpider-sivuston GitHub-repositorio
+Julkaistu tilannekuva
+DXSpiderin koontiversiot
+Koontiversio
+Tuntematon koontiversio
+Tilannekuvassa ei ilmoitettu DXSpider-solmuja.
+Verkkopalvelimen lokit
+Verkkopalvelimen lokit kierrätetään viikoittain. Viimeisten 12 viikon lokit säilytetään ja sitä vanhemmat poistetaan.
+Yhteydenottolomake käyttää väliaikaista istuntoevästettä laskutehtävän vastauksen tarkistamiseen.
+Tietoa sivustosta
+DXSpider.net on viitesivusto DXSpider-ohjelmistoa käyttäville radioamatööreille ja lyhytaaltokuuntelijoille (SWL).
+Sivustoa ylläpitää joukko radioamatöörejä yhdessä. Lähetä kaikki verkkosivustoa koskevat yhteydenotot alla olevalla lomakkeella.
+Sivusto on käännetty tekoälyn avulla. Kaikkia käännöksiä ei ole tarkistettu kokonaan, joten niissä voi olla virheitä tai puutteita. Voit ilmoittaa niistä alla olevalla lomakkeella.
+Kuka tahansa voi ehdottaa lisäyksiä tai korjauksia sivustolle samalla lomakkeella.
+Ota yhteyttä sivuston ylläpitoon
+Kirjoita englanniksi. Sivuston ylläpitäjät puhuvat vain englantia.
+Nimi
+Sähköpostiosoite
+Aihe
+Viesti
+Laskutehtävä:
+Lähetä viesti
+Ota JavaScript käyttöön, jotta voit ladata laskutehtävän ja lähettää viestin.
+Viestisi on lähetetty.
+Tarkista tiedot ja yritä uudelleen.
+Vastaus oli väärä tai tehtävä vanheni. Vastaa uuteen tehtävään.
+Yhteydenottolomake ei ole tilapäisesti käytettävissä. Yritä myöhemmin uudelleen.
+{host} tarjoaa tälle sivustolle maksuttoman hosting-palvelun.

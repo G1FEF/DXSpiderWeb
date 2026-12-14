@@ -1,0 +1,51 @@
+Mojo · {release} bygge {build}
+DX-klusterprogramvara för radioamatörer
+DXSpider är fri DX-klusterprogramvara för radioamatörer. Anslut till en nod för att se DX-spottar i realtid, eller använd Mojo-nedladdningarna och Linux-guiderna för att installera och uppdatera.
+Hoppa till innehållet
+Huvudmeny
+Version
+Radioamatörer
+Sysoppar
+Support
+DX-klusterprogramvara för radioamatörer
+DXSpider är fri programvara som kopplar samman amatörradionoder så att de kan dela DX-spottar i realtid. En spott anger den hörda stationens anropssignal och frekvens. Anslut till ett befintligt kluster eller driv en egen nod.
+Ladda ned DXSpider
+Anslut till en nod
+DXSpider-konsol
+Exempel för bygge 940
+Din anropssignal
+Nyheter i bygge 940
+Mojo är den rekommenderade utvecklingsgrenen för nya installationer. Den här översikten över bygge 940 beskriver DXWeb, DXWeb Admin samt ändringar i sessioner, återställning av användardatabasen och filterlistor för spottar.
+DXWeb och DXWeb Admin
+DXWeb är en webbläsarklient för radioamatörer. DXWeb Admin ger sysoppar ett separat gränssnitt för att övervaka grannnoder, granska mätvärden och hantera registreringar. Programmen konfigureras var för sig.
+Installationsguide för DXWeb
+Återställning av databas och listor
+Mojo kan återställa en saknad SQLite-användardatabas från den veckovisa exporten. Vid start kan Mojo också reparera felaktiga filterlistor, behålla poster som kan räddas och säkerhetskopiera originalfilerna.
+Ändringslogg för bygge 940
+Dubbla sessioner
+I bygge 940 kan en session bara tas över från den lokala konsolen eller DXWeb Admin. Sysoppar kan logga avvisade dubbla inloggningar med felsökningskategorin <code>duplogin</code>.
+Git-commit för bygge 940
+Kör <code>show/version</code> på din nod för att se vilket bygge som är installerat.
+Kom igång
+Anslut till ett DX-kluster
+Använd en Telnet-klient eller ange värd och port nedan i loggprogrammets DX-klusterinställningar. Prova G1FEF:s nod och ange din anropssignal när du blir ombedd. Fråga nodens sysop om registrering innan du skickar spottar.
+När du har anslutit visar <code>show/dx on 20m</code> de senaste spottarna på 20-metersbandet. Använd filter för att välja vilka spottar som visas i realtid.
+Anslutning till en DXSpider-nod
+Användarhandbok för DXSpider
+Guide till filtrering av DX-spottar
+Användarkommandon för DXSpider
+Driv en DXSpider-nod
+Installera DXSpider Mojo på Linux från Git och ställ in noden enligt konfigurationsguiden. Säkerhetskopiera en befintlig installation av version 1.55 innan du uppgraderar. Sysoppar kan ansluta Reverse Beacon Network (RBN) för att ta emot automatiskt genererade spottar.
+Ladda ned DXSpider Mojo från GitHub
+EA3CV:s spegel
+Installationshandbok för DXSpider
+Uppgradera DXSpider v1.55 till Mojo
+Konfiguration och anslutning till RBN
+Dokumentation och support för DXSpider
+DXSpider-wikin innehåller kommandoreferenser och guider till nodkonfiguration och felsökning. Radioamatörer och sysoppar kan ställa frågor om installation, uppgraderingar och noddrift på supportens e-postlista.
+DXSpider-wiki
+E-postlista för DXSpider-support
+Dirk Koopman, G1TLH, skapade DXSpider 1998.
+Artistic License 2.0
+Nätverksaktivitet
+Fri DX-klusterprogramvara för radioamatörer.

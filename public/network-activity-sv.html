@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="sv" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nätverksaktivitet | DXSpider</title>
+<meta name="description" content="Se vilka DX-klusternoder våra DXSpider-observatörer ser och hur deras observationer skiljer sig åt.">
+<link rel="canonical" href="https://www.dxspider.net/network-activity-sv.html">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="bn" href="https://www.dxspider.net/network-activity-bn.html">
+<link rel="alternate" hreflang="en" href="https://www.dxspider.net/network-activity.html">
+<link rel="alternate" hreflang="fi" href="https://www.dxspider.net/network-activity-fi.html">
+<link rel="alternate" hreflang="fr" href="https://www.dxspider.net/network-activity-fr.html">
+<link rel="alternate" hreflang="hi" href="https://www.dxspider.net/network-activity-hi.html">
+<link rel="alternate" hreflang="it" href="https://www.dxspider.net/network-activity-it.html">
+<link rel="alternate" hreflang="ja" href="https://www.dxspider.net/network-activity-ja.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.dxspider.net/network-activity-zh-hans.html">
+<link rel="alternate" hreflang="pt" href="https://www.dxspider.net/network-activity-pt.html">
+<link rel="alternate" hreflang="pa" href="https://www.dxspider.net/network-activity-pa.html">
+<link rel="alternate" hreflang="ru" href="https://www.dxspider.net/network-activity-ru.html">
+<link rel="alternate" hreflang="es" href="https://www.dxspider.net/network-activity-es.html">
+<link rel="alternate" hreflang="de" href="https://www.dxspider.net/network-activity-de.html">
+<link rel="alternate" hreflang="sv" href="https://www.dxspider.net/network-activity-sv.html">
+<link rel="alternate" hreflang="tr" href="https://www.dxspider.net/network-activity-tr.html">
+<link rel="alternate" hreflang="uk" href="https://www.dxspider.net/network-activity-uk.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dxspider.net/network-activity.html">
+<script src="language.js" defer></script>
+<script src="network-map.js" defer></script>
+<script src="network-activity.js" defer></script>
+<script type="application/json" id="activity-text">{"visible": "Synlig", "missing_route": "Saknad rutt", "not_seen": "Ej observerad", "endpoint_unreachable": "Onåbar slutpunkt", "stale": "Ögonblicksbilden är inaktuell.", "captured": "Senaste lyckade insamling: {date} UTC.", "partial": "Vissa observatörer svarade inte.", "overview": "{responding} av {total} konfigurerade observatörer såg sammanlagt {nodes} unika noder i routingtabellerna.", "observer_count": "{nodes} synliga noder", "observer_down": "Otillgänglig · senaste lyckade avläsning: {date}", "never": "Ingen ännu", "history_sample": "{date} UTC · {nodes} noder · {responding}/{total} observatörer", "page": "Sida {page} av {total}", "results": "Visar nod {start}–{end} av {total}.", "no_results": "Inga noder matchar filtren.", "unknown": "Okänd", "unavailable": "Nätverksobservationerna är tillfälligt otillgängliga.", "published_snapshot": "Publicerad ögonblicksbild"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="sv.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Huvudmeny">
+      <a href="sv.html">Startsida</a>
+      <a href="sv.html#release">Version</a>
+      <a href="sv.html#operators">Radioamatörer</a>
+      <a href="sv.html#sysops">Sysoppar</a>
+      <a href="sv.html#support">Support</a>
+      <a href="network-activity-sv.html" aria-current="page">Nätverksaktivitet</a>
+      <a href="network-software-sv.html">DX-klusterprogramvara</a>
+      <a href="live-spots-sv.html">DX-spottar i realtid</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Språk: </span><img src="flags/se.png" alt="" width="20" height="14"> <span lang="sv" dir="auto">Svenska</span></summary>
+        <ul>
+          <li><a href="network-activity-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-activity.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-activity-fi.html" data-language-page hreflang="fi" lang="fi"><img src="flags/fi.png" alt="" width="20" height="14"> <bdi>Suomi</bdi></a></li>
+          <li><a href="network-activity-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-activity-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-activity-it.html" data-language-page hreflang="it" lang="it"><img src="flags/it.png" alt="" width="20" height="14"> <bdi>Italiano</bdi></a></li>
+          <li><a href="network-activity-ja.html" data-language-page hreflang="ja" lang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="network-activity-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-activity-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-activity-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="network-activity-ru.html" data-language-page hreflang="ru" lang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="network-activity-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-activity-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+          <li><a href="network-activity-sv.html" data-language-page hreflang="sv" lang="sv" aria-current="page"><img src="flags/se.png" alt="" width="20" height="14"> <bdi>Svenska</bdi></a></li>
+          <li><a href="network-activity-tr.html" data-language-page hreflang="tr" lang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="network-activity-uk.html" data-language-page hreflang="uk" lang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <bdi>Українська</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main">
+  <section class="hero activity-hero" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline">Nätverksaktivitet</h1>
+      <p class="lede">Se vilka DX-klusternoder våra DXSpider-observatörer ser och hur deras observationer skiljer sig åt.</p>
+      <p class="activity-message"><a href="observer-collaboration-sv.html">Bli DXSpider-observatör</a></p>
+      <p id="snapshot-status" class="activity-message" role="status">Läser in den senaste ögonblicksbilden …</p>
+      <noscript><p>Aktivera JavaScript för att se den senaste ögonblicksbilden av nätverket.</p></noscript>
+    </div>
+  </section>
+  <!-- snapshot-summary:start --><!-- snapshot-summary:end -->
+  <div id="network-data" hidden>
+    <section class="section" aria-labelledby="observer-heading">
+      <div class="wrap">
+        <h2 id="observer-heading">Observatörernas täckning</h2>
+        <p id="network-summary" class="section-intro"></p>
+        <ul id="observer-list" class="activity-observers"></ul>
+        <details class="activity-history">
+          <summary>Antal synliga noder under de senaste 24 timmarna</summary>
+          <p>Varje rad visar den senaste lyckade avläsningen för respektive timme i UTC.</p>
+          <ol id="network-history"></ol>
+        </details>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="network-map-heading">
+      <div class="wrap">
+        <h2 id="network-map-heading">Nätverkskarta</h2>
+        <p id="network-map-note" class="section-intro">Linjerna visar de direkta länkar som de konfigurerade observatörerna har rapporterat. Välj en nod för att se vilka grannnoder som rapporterats.</p>
+        <div class="activity-filters">
+          <label for="network-map-node">Välj en nod
+            <select id="network-map-node" dir="ltr"></select>
+          </label>
+        </div>
+        <div id="network-map" class="network-map" aria-describedby="network-map-note" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <p class="network-map-focus"><bdi dir="ltr"></bdi></p>
+          <ul class="network-map-peers" aria-label="Direkta länkar"></ul>
+        </div>
+        <p id="network-map-empty" role="status" hidden>Inga direkta länkar rapporterades för den här noden.</p>
+      </div>
+    </section>
+    <section class="section guide-section" aria-labelledby="node-heading">
+      <div class="wrap">
+        <h2 id="node-heading">DX-klusternoder</h2>
+        <p class="section-intro">En saknad rutt innebär att noden fortfarande sågs av en annan observatör, via en direkt länk eller i en direktkontroll. En onåbar slutpunkt innebär att insamlarens direkta anslutningsförsök misslyckades. I övriga fall är det okänt om noden går att nå när ingen av de svarande observatörerna ser den.</p>
+        <div class="activity-filters">
+          <label for="node-search">Hitta en nod
+            <input id="node-search" type="search" placeholder="Ange en anropssignal" autocomplete="off">
+          </label>
+          <label for="node-status">Filtrera efter status
+            <select id="node-status">
+              <option value="">Alla statusar</option>
+              <option value="visible">Synlig</option>
+              <option value="missing_route">Saknad rutt</option>
+              <option value="not_seen">Ej observerad</option>
+              <option value="endpoint_unreachable">Onåbar slutpunkt</option>
+            </select>
+          </label>
+          <label for="page-size">Noder per sida
+            <select id="page-size">
+              <option value="10">10</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+              <option value="500">500</option>
+            </select>
+          </label>
+        </div>
+        <p id="results-count" role="status"></p>
+        <div class="activity-table">
+          <table role="table">
+            <caption class="visually-hidden">Senaste nodobservationer. Tiderna anges i UTC.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nod</th>
+                <th scope="col">Status</th>
+                <th scope="col">Programvara</th>
+                <th scope="col">Sedd av</th>
+                <th scope="col">Saknas hos</th>
+                <th scope="col">Rapporterade användare</th>
+                <th scope="col">Först sedd (UTC)</th>
+                <th scope="col">Senast sedd (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="node-rows" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <nav class="activity-pagination" aria-label="Sidor i nodlistan">
+          <button id="previous-page" type="button">Föregående</button>
+          <span id="current-page"></span>
+          <button id="next-page" type="button">Nästa</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <a class="brand footer-brand" href="sv.html#top"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav class="footer-links" aria-label="Huvudmeny"><a href="about-sv.html">Om webbplatsen</a> <a href="cookies-sv.html">Kakor</a> <a href="privacy-sv.html">Integritet</a> <a href="terms-of-use-sv.html">Användarvillkor</a></nav>
+  </div>
+</footer>
+</body>
+</html>

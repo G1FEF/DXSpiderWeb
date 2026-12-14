@@ -8,19 +8,24 @@ translations_dir = Path(__file__).resolve().parent
 out = translations_dir.parent / 'public'
 source = (translations_dir / 'english-base.html').read_text()
 base_url = 'https://www.dxspider.net/'
+# Keep the picker in English alphabetical order while displaying native names.
 languages = {
-    'en': ('English', 'gb', './'),
-    'zh-Hans': ('简体中文', 'cn', 'zh-hans.html'),
-    'es': ('Español', 'es', 'es.html'),
-    'hi': ('हिन्दी', 'in', 'hi.html'),
-    'pt': ('Português', 'br', 'pt.html'),
     'bn': ('বাংলা', 'bd', 'bn.html'),
+    'en': ('English', 'gb', './'),
+    'fi': ('Suomi', 'fi', 'fi.html'),
+    'fr': ('Français', 'fr', 'fr.html'),
+    'hi': ('हिन्दी', 'in', 'hi.html'),
+    'it': ('Italiano', 'it', 'it.html'),
+    'ja': ('日本語', 'jp', 'ja.html'),
+    'zh-Hans': ('简体中文', 'cn', 'zh-hans.html'),  # Mandarin Chinese
+    'pt': ('Português', 'br', 'pt.html'),
     'pa': ('ਪੰਜਾਬੀ', 'in', 'pa.html'),
     'ru': ('Русский', 'ru', 'ru.html'),
-    'ja': ('日本語', 'jp', 'ja.html'),
+    'es': ('Español', 'es', 'es.html'),
+    'de': ('Deutsch', 'de', 'de.html'),  # Standard German
+    'sv': ('Svenska', 'se', 'sv.html'),
     'tr': ('Türkçe', 'tr', 'tr.html'),
-    'fr': ('Français', 'fr', 'fr.html'),
-    'de': ('Deutsch', 'de', 'de.html'),
+    'uk': ('Українська', 'ua', 'uk.html'),
 }
 phrases = [
     'Amateur Radio DX Cluster Software',
@@ -57,6 +62,7 @@ language_label = {
     'en': 'Language', 'zh-Hans': '语言', 'es': 'Idioma', 'hi': 'भाषा',
     'pt': 'Idioma', 'bn': 'ভাষা', 'pa': 'ਭਾਸ਼ਾ', 'ru': 'Язык',
     'ja': '言語', 'tr': 'Dil', 'fr': 'Langue', 'de': 'Sprache',
+    'fi': 'Kieli', 'it': 'Lingua', 'sv': 'Språk', 'uk': 'Мова',
 }
 
 def url(code):

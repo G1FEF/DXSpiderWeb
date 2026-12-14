@@ -1,0 +1,134 @@
+Vai al contenuto
+Menu principale
+Home
+Attività della rete
+Scopri quali nodi DX Cluster vedono i nostri osservatori DXSpider e dove differiscono le loro rilevazioni.
+Caricamento dell’ultima rilevazione…
+Attiva JavaScript per vedere l’ultima rilevazione della rete.
+Copertura degli osservatori
+Nodi visibili nelle ultime 24 ore
+Ogni riga mostra l’ultima rilevazione riuscita per quella fascia oraria UTC.
+Nodi DX Cluster
+Se manca una rotta, il nodo è comunque visibile da un altro osservatore, da un collegamento diretto o da una verifica diretta. Un punto di accesso irraggiungibile indica che il sistema di raccolta non è riuscito a collegarsi direttamente. Negli altri casi, se nessun osservatore che ha risposto vede il nodo, la sua raggiungibilità è sconosciuta.
+Trova un nodo
+Inserisci un nominativo
+Filtra per stato
+Tutti gli stati
+Visibile
+Rotta mancante
+Non rilevato
+Punto di accesso irraggiungibile
+Nodi per pagina
+Ultime osservazioni dei nodi. Gli orari sono in UTC.
+Nodo
+Stato
+Visto da
+Non visto da
+Utenti segnalati
+Prima rilevazione
+Ultima rilevazione
+Pagine dei nodi
+Precedente
+Successiva
+Rilevazione non aggiornata.
+Ultima acquisizione riuscita: {date} UTC.
+Alcuni osservatori non hanno risposto.
+{nodes} nodi distinti nelle tabelle di instradamento di {responding} dei {total} osservatori configurati.
+{nodes} nodi visibili
+Non disponibile · ultima interrogazione riuscita: {date}
+Nessuna per ora
+{date} UTC · {nodes} nodi · {responding}/{total} osservatori
+Pagina {page} di {total}
+Nodi da {start} a {end} di {total}.
+Nessun nodo corrisponde ai filtri.
+Sconosciuto
+Le osservazioni della rete sono temporaneamente indisponibili.
+Cookie
+Lingua preferita
+DXSpider usa un cookie di prima parte, dxspider_lang, per ricordare la lingua scelta. Il cookie conserva il codice della lingua per un anno dall'ultima scelta. I siti visitati tramite i nostri link possono usare cookie propri.
+Le tue scelte
+Puoi cambiare lingua dal menu del sito o cancellare il cookie dal browser. Anche con il cookie bloccato, puoi aprire direttamente le pagine in ogni lingua. Per domande sulla privacy o sui cookie, contatta chi gestisce il sito.
+Privacy
+Informazioni che usiamo
+DXSpider è un sito informativo pubblico. Usiamo il cookie di lingua per ricordare la tua scelta. Il fornitore di hosting può elaborare dati di richiesta, come indirizzi IP, pagine richieste ed errori, per fornire il sito, prevenire abusi e diagnosticare guasti. Se ci contatti tramite il modulo, usiamo il messaggio e i recapiti per rispondere.
+Osservazioni pubbliche della rete
+La pagina Attività della rete pubblica nominativi dei nodi, osservazioni di instradamento e statistiche aggregate. Il sistema di raccolta conserva per impostazione predefinita fino a 30 giorni di cronologia. I dati pubblici non comprendono i nominativi di accesso dei singoli operatori né gli indirizzi di connessione dei nodi. I servizi esterni hanno proprie informative sulla privacy.
+Diritti e domande
+Contatta chi gestisce il sito per chiedere informazioni sui tuoi dati o esercitare i diritti applicabili. Nel Regno Unito puoi rivolgerti anche all'Information Commissioner’s Office.
+Condizioni d’uso
+Uso del sito
+DXSpider.net offre informazioni sul progetto, collegamenti alla documentazione e osservazioni sulla rete radioamatoriale DX Cluster. Usa il sito legalmente e rispetta le condizioni dei singoli nodi e servizi esterni. Il software DXSpider è distribuito con la licenza fornita con il codice sorgente.
+Contenuti e disponibilità
+Le statistiche pubblicate dipendono dagli osservatori che hanno risposto e possono cambiare o non essere più attuali. Le informazioni del sito hanno finalità generali. I siti collegati rispondono dei propri contenuti e condizioni. Funzioni e contenuti possono cambiare o non essere disponibili durante la manutenzione.
+Diritti e contatti
+Queste condizioni si applicano fatti salvi i tuoi diritti di legge e le responsabilità che non possono essere limitate legalmente. Per domande sulle condizioni, contatta chi gestisce il sito.
+Software
+Software DX Cluster
+Esplora il software dei nodi presenti nella rilevazione. I nodi che non indicano il tipo di software sono raggruppati in Altro.
+Tipo di software
+Nodi
+Percentuale
+Altro
+Totale
+La rilevazione non contiene nodi.
+Spot DX in diretta
+Segui i nuovi spot DX che arrivano dal nodo cluster configurato.
+Spot da visualizzare
+Nominativo DX
+Frequenza
+Ora
+Segnalato da
+Commento
+{node} · Aggiornato: {date} UTC
+Non sono ancora disponibili spot.
+Il flusso è temporaneamente indisponibile. Viene mostrato l’ultimo aggiornamento riuscito.
+Gli spot in diretta sono temporaneamente indisponibili.
+Mappa della rete
+Le linee indicano i collegamenti diretti segnalati dagli osservatori configurati. Seleziona un nodo per vedere i nodi a cui risulta collegato.
+Scegli un nodo
+Collegamenti diretti
+Non sono stati segnalati collegamenti diretti per questo nodo.
+Diventa un osservatore DXSpider
+Aiutaci a migliorare la copertura del DX Cluster offrendo un accesso in sola lettura e installando show/webnodes.
+Gestisci un nodo DXSpider? Un accesso dedicato in sola lettura ci aiuta a confrontare le rotte della rete DX Cluster e a migliorare la mappa. Di norma interroghiamo gli osservatori ogni 15 minuti, ma possiamo adeguare l’intervallo alle tue esigenze.
+Configura un accesso in sola lettura
+Concorda prima con noi un nominativo e un SSID dedicati. Usa un nuovo account utente normale. Nella console locale di amministrazione controlla che per pubblicare sia già richiesta la registrazione (reqreg vale 1), poi crea l'account. Negli esempi, sostituisci G1FEF-89 con il nominativo concordato.
+Lascia l'account non registrato, senza privilegi di amministratore né password. Se il tuo nodo richiede password o devi limitare l'accesso al nostro IP di origine, contattaci prima per discutere come procedere.
+Scarica e installa show/webnodes
+Scarica l’ultima versione di webnodes.pl da GitHub
+Esegui questi comandi sull'host DXSpider con l'account che gestisce l'installazione. Sostituisci /spider se usi un percorso diverso. Il comando mostra i nominativi dei nodi, le versioni software note e, se disponibili, i totali utenti annunciati.
+Consenti all’osservatore di eseguire il comando
+Per conservare l'accesso dopo un riavvio, aggiorna l'elenco webnodes_collectors in /spider/local/DXVars.pm oppure aggiungi questa riga nel package main prima del valore vero finale. Mantieni i nominativi già autorizzati.
+Per applicare subito la modifica, esegui quanto segue nella console locale di DXSpider. Il primo comando sostituisce l'elenco, quindi includi i nominativi già autorizzati. L'ultimo comando ricarica la cache dei comandi.
+Verifica l’accesso dell’osservatore
+Collegati alla normale porta Telnet utente del nodo con il nuovo account ed esegui questi comandi. Dovresti arrivare al prompt standard di DXSpider senza dover inserire una password. La risposta di show/webnodes dovrebbe iniziare con DXSPIDER-NODE-SOFTWARE 1.
+Inviaci i dati di collegamento
+Usa il modulo di contatto per inviare il nominativo del nodo, l'host o l'indirizzo IP, la porta Telnet e il nominativo dedicato. Indica se hai installato show/webnodes e se ti serve un elenco di IP autorizzati. Non inviare password.
+Repository del sito DXSpider su GitHub
+Rilevazione pubblicata
+Build di DXSpider
+Build
+Build sconosciuta
+In questa rilevazione non sono stati segnalati nodi DXSpider.
+Registri del server web
+I registri del server web vengono ruotati ogni settimana. Sono conservati per 12 settimane e quelli più vecchi vengono eliminati.
+Il modulo di contatto usa un cookie di sessione temporaneo per verificare la risposta al calcolo.
+Informazioni
+DXSpider.net è un sito di riferimento per radioamatori e ascoltatori di onde corte (SWL) che usano DXSpider.
+Il sito è gestito da un gruppo di radioamatori. Per ogni comunicazione sul sito usa il modulo di contatto qui sotto.
+Il sito è stato tradotto con l’IA. Alcune traduzioni non sono ancora state verificate completamente e possono contenere errori o omissioni. Segnalali con il modulo qui sotto.
+Chiunque può usare lo stesso modulo per proporre aggiunte o correzioni al sito.
+Contatta chi gestisce il sito
+Scrivi in inglese. Chi gestisce il sito parla solo inglese.
+Nome
+Indirizzo e-mail di contatto
+Oggetto
+Messaggio
+Calcolo di verifica:
+Invia messaggio
+Attiva JavaScript per caricare il calcolo e inviare un messaggio.
+Il tuo messaggio è stato inviato.
+Controlla i dati e riprova.
+La risposta è errata o il calcolo è scaduto. Rispondi alla nuova domanda.
+Il modulo di contatto è temporaneamente indisponibile. Riprova più tardi.
+Il sito è ospitato gratuitamente da {host}.

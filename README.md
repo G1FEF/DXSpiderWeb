@@ -1,6 +1,6 @@
 # DXSpider website
 
-The DXSpider homepage has twelve language versions. English is the default at `/`, and the language selector links to the other eleven static homepages.
+The DXSpider homepage has sixteen language versions. English is the default at `/`, and the language selector links to the other fifteen static homepages. The selector is sorted by English language name and displays each language’s native name.
 
 ## Deploy on a vhost
 
@@ -50,7 +50,7 @@ From the same vhost directory, preview and review the staged changes:
 php DXSpiderWeb/deploy-dxspider.php --dry-run
 ```
 
-For an existing checkout, run `git -C DXSpiderWeb pull --ff-only` once to pick up the latest deployment script. The deployment script then fetches updates itself. A preview lists the retired Arabic, Indonesian, and Urdu pages that a confirmed deployment will remove. If the checkout has local changes to tracked files, the script lists them and stages the fetched upstream commit while preserving your local changes. A clean checkout is fast-forwarded before staging. The script runs the updater from the staged commit on all twelve homepages and shows a diff and an rsync preview.
+For an existing checkout, run `git -C DXSpiderWeb pull --ff-only` once to pick up the latest deployment script. The deployment script then fetches updates itself. A preview lists the retired Arabic, Indonesian, and Urdu pages that a confirmed deployment will remove. If the checkout has local changes to tracked files, the script lists them and stages the fetched upstream commit while preserving your local changes. A clean checkout is fast-forwarded before staging. The script runs the updater from the staged commit on all sixteen homepages and shows a diff and an rsync preview.
 
 To publish, run without `--dry-run` from an interactive terminal:
 
@@ -122,11 +122,11 @@ Add this entry to the vhost account's crontab. For a custom web root like `https
 
 Adjust the directory and PHP CLI as in the updater example. The collector shares the deployer's lock and skips overlapping runs.
 
-Network Activity and the footer policy pages use the same twelve languages as the homepage. The language picker saves the selected language in the first-party `dxspider_lang` cookie. To regenerate localized pages after editing the templates or translation strings, run `python3 translations/build.py`.
+Network Activity and the footer policy pages use the same sixteen languages as the homepage. The language picker saves the selected language in the first-party `dxspider_lang` cookie. To regenerate localized pages after editing the templates or translation strings, run `python3 translations/build.py`.
 
 The build generates `sitemap.xml` with all canonical HTML URLs and `robots.txt` pointing to it. Submit the live sitemap URL in Google Search Console after deploying. Language links open the selected URL directly.
 
-Deployment uses the existing network snapshot to populate timestamped HTML summaries on the Network Activity and DX Cluster Software pages. After a successful network poll, the collector refreshes those summaries in all twelve languages.
+Deployment uses the existing network snapshot to populate timestamped HTML summaries on the Network Activity and DX Cluster Software pages. After a successful network poll, the collector refreshes those summaries in all sixteen languages.
 
 ### Collect versions and advertised user counts from a DXSpider observer
 

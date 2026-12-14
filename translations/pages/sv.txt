@@ -1,0 +1,134 @@
+Hoppa till innehållet
+Huvudmeny
+Startsida
+Nätverksaktivitet
+Se vilka DX-klusternoder våra DXSpider-observatörer ser och hur deras observationer skiljer sig åt.
+Läser in den senaste ögonblicksbilden …
+Aktivera JavaScript för att se den senaste ögonblicksbilden av nätverket.
+Observatörernas täckning
+Antal synliga noder under de senaste 24 timmarna
+Varje rad visar den senaste lyckade avläsningen för respektive timme i UTC.
+DX-klusternoder
+En saknad rutt innebär att noden fortfarande sågs av en annan observatör, via en direkt länk eller i en direktkontroll. En onåbar slutpunkt innebär att insamlarens direkta anslutningsförsök misslyckades. I övriga fall är det okänt om noden går att nå när ingen av de svarande observatörerna ser den.
+Hitta en nod
+Ange en anropssignal
+Filtrera efter status
+Alla statusar
+Synlig
+Saknad rutt
+Ej observerad
+Onåbar slutpunkt
+Noder per sida
+Senaste nodobservationer. Tiderna anges i UTC.
+Nod
+Status
+Sedd av
+Saknas hos
+Rapporterade användare
+Först sedd
+Senast sedd
+Sidor i nodlistan
+Föregående
+Nästa
+Ögonblicksbilden är inaktuell.
+Senaste lyckade insamling: {date} UTC.
+Vissa observatörer svarade inte.
+{responding} av {total} konfigurerade observatörer såg sammanlagt {nodes} unika noder i routingtabellerna.
+{nodes} synliga noder
+Otillgänglig · senaste lyckade avläsning: {date}
+Ingen ännu
+{date} UTC · {nodes} noder · {responding}/{total} observatörer
+Sida {page} av {total}
+Visar nod {start}–{end} av {total}.
+Inga noder matchar filtren.
+Okänd
+Nätverksobservationerna är tillfälligt otillgängliga.
+Kakor
+Språkval
+DXSpider använder en förstapartskaka, dxspider_lang, för att komma ihåg ditt språkval. Kakan innehåller språkkoden och upphör att gälla ett år efter ditt senaste val. Andra webbplatser som du besöker via våra länkar kan använda egna kakor.
+Dina val
+Du kan byta språk i webbplatsens språkväljare eller radera kakan i webbläsaren. Om webbläsaren blockerar kakan kan du ändå öppna sidorna på respektive språk direkt. Kontakta webbplatsens ansvariga om du har frågor om integritet eller kakor.
+Integritet
+Information vi använder
+DXSpider är en offentlig informationswebbplats. Vi använder språkkakan för att komma ihåg ditt val. Webbhotellet kan behandla uppgifter om förfrågningar, till exempel IP-adresser, begärda sidor och fel, för att tillhandahålla webbplatsen, förhindra missbruk och utreda fel. Om du kontaktar oss via formuläret använder vi ditt meddelande och dina kontaktuppgifter för att svara.
+Offentliga nätverksobservationer
+Sidan Nätverksaktivitet publicerar nodernas anropssignaler, observerade rutter och sammanställd statistik. Insamlaren sparar som standard upp till 30 dagars historik. Den offentliga ögonblicksbilden utelämnar operatörernas personliga anropssignaler för inloggning och nodernas slutpunktsadresser. Externa tjänster har egna integritetspolicyer.
+Dina rättigheter och frågor
+Kontakta webbplatsens ansvariga för att ställa frågor om dina uppgifter eller utöva en tillämplig dataskyddsrättighet. I Storbritannien kan du även vända dig till Information Commissioner’s Office.
+Användarvillkor
+Användning av webbplatsen
+DXSpider.net tillhandahåller projektinformation, dokumentationslänkar och observationer om radioamatörernas DX-klusternätverk. Använd webbplatsen i enlighet med lagen och respektera villkoren för de noder och andra tjänster som du når via den. DXSpider-programvaran omfattas av licensen som medföljer källkoden.
+Innehåll och tillgänglighet
+Den publicerade statistiken bygger på de observatörer som svarade under insamlingen. Den kan ändras eller bli inaktuell. Informationen på webbplatsen tillhandahålls för allmänt bruk. Länkade webbplatser ansvarar för sitt eget innehåll och sina egna villkor. Funktioner och innehåll kan ändras eller vara otillgängliga under underhåll.
+Dina rättigheter och kontakt
+Villkoren gäller med förbehåll för dina lagstadgade rättigheter och ansvar som enligt lag inte får begränsas. Kontakta webbplatsens ansvariga om du har frågor om villkoren.
+Programvara
+DX-klusterprogramvara
+Se vilken programvara noderna i nätverkets ögonblicksbild använder. Noder utan rapporterad programvarutyp visas under Övrigt.
+Programvarutyp
+Noder
+Andel
+Övrigt
+Totalt
+Ögonblicksbilden innehåller inga noder.
+DX-spottar i realtid
+Se nya DX-spottar när de kommer från den konfigurerade klusternoden.
+Antal spottar att visa
+DX-anropssignal
+Frekvens
+Tid
+Rapporterad av
+Kommentar
+{node} · uppdaterad {date} UTC
+Det finns inga spottar ännu.
+Flödet är tillfälligt otillgängligt. Den senaste lyckade uppdateringen visas.
+DX-spottar i realtid är tillfälligt otillgängliga.
+Nätverkskarta
+Linjerna visar de direkta länkar som de konfigurerade observatörerna har rapporterat. Välj en nod för att se vilka grannnoder som rapporterats.
+Välj en nod
+Direkta länkar
+Inga direkta länkar rapporterades för den här noden.
+Bli DXSpider-observatör
+Hjälp oss att förbättra täckningen i DX-klustret genom att erbjuda ett konto med läsbehörighet åt observatören och installera kommandot show/webnodes.
+Driver du en DXSpider-nod? Hjälp oss att jämföra rutter i DX-klusternätverket och förbättra kartan på sidan Nätverksaktivitet genom att ge vår insamlare ett separat konto med läsbehörighet. Vi läser normalt av observatörerna var 15:e minut men kan anpassa intervallet efter dina önskemål.
+Skapa ett konto med läsbehörighet
+Kom först överens med oss om en särskild anropssignal och ett SSID. Använd ett nytt vanligt användarkonto. Kontrollera i DXSpiders lokala sysop-konsol att registrering redan krävs för att skicka spottar (reqreg är 1) och skapa sedan kontot. Byt ut G1FEF-89 i exemplen mot den överenskomna inloggningen.
+Låt kontot vara oregistrerat och utan sysop-behörighet eller lösenord. Om noden kräver lösenord eller om du vill begränsa åtkomsten till vår käll-IP-adress, kontakta oss först så att vi kan diskutera dina åtkomstregler.
+Ladda ned och installera show/webnodes
+Ladda ned senaste webnodes.pl från GitHub
+Kör följande kommandon på DXSpider-värden med det konto som hanterar installationen. Byt ut /spider mot din installationssökväg om den skiljer sig. Kommandot visar nodernas anropssignaler, kända programvaruversioner och rapporterade totalsiffror för användare när de finns.
+Ge observatören tillgång till kommandot
+Uppdatera den befintliga listan webnodes_collectors i /spider/local/DXVars.pm för att behålla åtkomsten efter omstart. Du kan också lägga till följande rad i paketet main före det avslutande sanna värdet. Behåll alla anropssignaler som redan har åtkomst.
+Kör följande i DXSpiders lokala sysop-konsol för att tillämpa ändringen direkt. Ta med befintliga behöriga anropssignaler i det första kommandot eftersom det ersätter listan. Det sista kommandot läser in kommandocachen på nytt.
+Testa observatörens inloggning
+Anslut till nodens vanliga Telnet-port för användare med det nya kontot och kör dessa kommandon. Inloggningen ska leda till DXSpiders vanliga kommandoprompt utan att begära lösenord. Svaret från show/webnodes ska börja med DXSPIDER-NODE-SOFTWARE 1.
+Skicka dina anslutningsuppgifter
+Skicka nodens anropssignal, värdnamn eller IP-adress, Telnet-port och det särskilda kontots anropssignal via kontaktformuläret. Berätta om show/webnodes är installerat och om du behöver en lista över tillåtna IP-adresser. Utelämna lösenord i meddelandet.
+DXSpider-webbplatsens kodarkiv på GitHub
+Publicerad ögonblicksbild
+DXSpider-byggen
+Bygge
+Okänt bygge
+Inga DXSpider-noder rapporterades i den här ögonblicksbilden.
+Webbserverloggar
+Webbserverloggarna roteras varje vecka. Loggarna från de senaste 12 veckorna sparas och äldre loggar raderas.
+Kontaktformuläret använder en tillfällig sessionskaka för att kontrollera svaret på räkneuppgiften.
+Om webbplatsen
+DXSpider.net är en referenswebbplats för radioamatörer och kortvågslyssnare (SWL) som använder DXSpider.
+Webbplatsen underhålls gemensamt av en grupp radioamatörer. Använd kontaktformuläret nedan för all kommunikation som rör webbplatsen.
+Webbplatsen har översatts med hjälp av AI. Vissa översättningar har ännu inte granskats i sin helhet, så fel och utelämnanden kan förekomma. Rapportera dem via formuläret nedan.
+Vem som helst kan föreslå tillägg eller rättelser via samma formulär.
+Kontakta webbplatsens ansvariga
+Skriv på engelska. Webbplatsens ansvariga talar bara engelska.
+Namn
+E-postadress
+Ämne
+Meddelande
+Räkneuppgift:
+Skicka meddelande
+Aktivera JavaScript för att läsa in räkneuppgiften och skicka ett meddelande.
+Ditt meddelande har skickats.
+Kontrollera dina uppgifter och försök igen.
+Svaret på räkneuppgiften var fel eller så hann uppgiften löpa ut. Svara på den nya frågan.
+Kontaktformuläret är tillfälligt otillgängligt. Försök igen senare.
+Webbplatsen tillhandahålls kostnadsfritt av webbhotellet {host}.

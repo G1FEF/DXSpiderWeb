@@ -1,0 +1,51 @@
+Mojo · {release} build {build}
+Software DX Cluster per radioamatori
+DXSpider è un software open source per DX Cluster radioamatoriali. Collegati a un nodo per ricevere spot DX in diretta o consulta download di Mojo e guide Linux.
+Vai al contenuto
+Menu principale
+Versione
+Operatori
+Amministratori
+Supporto
+Software DX Cluster per radioamatori
+DXSpider è un software open source che collega nodi radioamatoriali per scambiare spot DX in tempo reale. Ogni spot indica il nominativo ricevuto e la frequenza su cui sintonizzarsi. Collegati a un cluster esistente o gestisci un tuo nodo.
+Scarica DXSpider
+Collegati a un nodo
+Console DXSpider
+Esempio della build 940
+il tuo nominativo
+Novità della build 940
+Mojo è il ramo consigliato per le nuove installazioni. Questa panoramica della build 940 riguarda DXWeb, DXWeb Admin e le novità su sessioni, recupero del database utenti e liste dei filtri degli spot.
+DXWeb e DXWeb Admin
+DXWeb è un client via browser per gli operatori. DXWeb Admin offre agli amministratori un'interfaccia separata per monitorare i nodi collegati, consultare le metriche e gestire le registrazioni. Le due applicazioni si configurano separatamente.
+Guida all’installazione di DXWeb
+Recupero di database e liste
+Mojo può ricostruire un database SQLite degli utenti mancante dall'esportazione settimanale. All'avvio può anche riparare liste dei filtri danneggiate, preservare le voci recuperabili e salvare copie degli originali.
+Registro delle modifiche della build 940
+Sessioni duplicate
+La build 940 riserva la ripresa di una sessione alla console locale e a DXWeb Admin. Gli amministratori possono registrare i tentativi di accesso duplicati rifiutati tramite la categoria di debug <code>duplogin</code>.
+Commit della build 940
+Per vedere la build installata sul tuo nodo, esegui <code>show/version</code>.
+Per iniziare
+Collegarsi a un DX Cluster
+Usa un client Telnet oppure inserisci l'host e la porta riportati sotto nelle impostazioni DX Cluster del tuo programma di log. Prova il nodo di G1FEF e inserisci il tuo nominativo quando richiesto. Prima di inviare spot, chiedi all'amministratore come registrarti.
+Una volta connesso, prova <code>show/dx on 20m</code> per vedere gli spot recenti sui 20 metri. Usa i filtri per scegliere quali spot appaiono nel flusso in diretta.
+Come collegarsi a un nodo DXSpider
+Manuale utente di DXSpider
+Guida ai filtri degli spot DX
+Comandi utente di DXSpider
+Gestire un nodo DXSpider
+Installa DXSpider Mojo su Linux tramite Git e configura il nodo seguendo la guida. Se usi la v1.55, fai un backup prima di aggiornare. Gli amministratori possono collegare anche un flusso facoltativo di Reverse Beacon Network (RBN) per gli spot automatici.
+Scarica DXSpider Mojo da GitHub
+mirror EA3CV
+Manuale di installazione di DXSpider
+Aggiornare da DXSpider v1.55 a Mojo
+Configurazione e collegamento a RBN
+Documentazione e supporto di DXSpider
+Il wiki di DXSpider raccoglie i comandi e le guide alla configurazione e alla risoluzione dei problemi. Operatori e amministratori possono usare la mailing list di supporto per domande su installazione, aggiornamenti e gestione dei nodi.
+Wiki di DXSpider
+Mailing list di supporto di DXSpider
+DXSpider è stato creato da Dirk Koopman, G1TLH, nel 1998.
+Licenza Artistic 2.0
+Attività della rete
+Software DX Cluster open source per radioamatori.

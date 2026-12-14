@@ -1,22 +1,31 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://www.dxspider.net/bn.html</loc>
+  </url>
+  <url>
     <loc>https://www.dxspider.net/</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/zh-hans.html</loc>
+    <loc>https://www.dxspider.net/fi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/es.html</loc>
+    <loc>https://www.dxspider.net/fr.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/hi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/pt.html</loc>
+    <loc>https://www.dxspider.net/it.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/bn.html</loc>
+    <loc>https://www.dxspider.net/ja.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/zh-hans.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/pt.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/pa.html</loc>
@@ -25,34 +34,46 @@
     <loc>https://www.dxspider.net/ru.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/ja.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/tr.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/fr.html</loc>
+    <loc>https://www.dxspider.net/es.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/de.html</loc>
   </url>
   <url>
+    <loc>https://www.dxspider.net/sv.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/tr.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/uk.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-activity-bn.html</loc>
+  </url>
+  <url>
     <loc>https://www.dxspider.net/network-activity.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-activity-zh-hans.html</loc>
+    <loc>https://www.dxspider.net/network-activity-fi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-activity-es.html</loc>
+    <loc>https://www.dxspider.net/network-activity-fr.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/network-activity-hi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-activity-pt.html</loc>
+    <loc>https://www.dxspider.net/network-activity-it.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-activity-bn.html</loc>
+    <loc>https://www.dxspider.net/network-activity-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-activity-zh-hans.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-activity-pt.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/network-activity-pa.html</loc>
@@ -61,34 +82,46 @@
     <loc>https://www.dxspider.net/network-activity-ru.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-activity-ja.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/network-activity-tr.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/network-activity-fr.html</loc>
+    <loc>https://www.dxspider.net/network-activity-es.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/network-activity-de.html</loc>
   </url>
   <url>
+    <loc>https://www.dxspider.net/network-activity-sv.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-activity-tr.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-activity-uk.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-software-bn.html</loc>
+  </url>
+  <url>
     <loc>https://www.dxspider.net/network-software.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-software-zh-hans.html</loc>
+    <loc>https://www.dxspider.net/network-software-fi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-software-es.html</loc>
+    <loc>https://www.dxspider.net/network-software-fr.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/network-software-hi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-software-pt.html</loc>
+    <loc>https://www.dxspider.net/network-software-it.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-software-bn.html</loc>
+    <loc>https://www.dxspider.net/network-software-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-software-zh-hans.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-software-pt.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/network-software-pa.html</loc>
@@ -97,34 +130,46 @@
     <loc>https://www.dxspider.net/network-software-ru.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/network-software-ja.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/network-software-tr.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/network-software-fr.html</loc>
+    <loc>https://www.dxspider.net/network-software-es.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/network-software-de.html</loc>
   </url>
   <url>
+    <loc>https://www.dxspider.net/network-software-sv.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-software-tr.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/network-software-uk.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/live-spots-bn.html</loc>
+  </url>
+  <url>
     <loc>https://www.dxspider.net/live-spots.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/live-spots-zh-hans.html</loc>
+    <loc>https://www.dxspider.net/live-spots-fi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/live-spots-es.html</loc>
+    <loc>https://www.dxspider.net/live-spots-fr.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/live-spots-hi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/live-spots-pt.html</loc>
+    <loc>https://www.dxspider.net/live-spots-it.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/live-spots-bn.html</loc>
+    <loc>https://www.dxspider.net/live-spots-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/live-spots-zh-hans.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/live-spots-pt.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/live-spots-pa.html</loc>
@@ -133,34 +178,46 @@
     <loc>https://www.dxspider.net/live-spots-ru.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/live-spots-ja.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/live-spots-tr.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/live-spots-fr.html</loc>
+    <loc>https://www.dxspider.net/live-spots-es.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/live-spots-de.html</loc>
   </url>
   <url>
+    <loc>https://www.dxspider.net/live-spots-sv.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/live-spots-tr.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/live-spots-uk.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/observer-collaboration-bn.html</loc>
+  </url>
+  <url>
     <loc>https://www.dxspider.net/observer-collaboration.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/observer-collaboration-zh-hans.html</loc>
+    <loc>https://www.dxspider.net/observer-collaboration-fi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/observer-collaboration-es.html</loc>
+    <loc>https://www.dxspider.net/observer-collaboration-fr.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/observer-collaboration-hi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/observer-collaboration-pt.html</loc>
+    <loc>https://www.dxspider.net/observer-collaboration-it.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/observer-collaboration-bn.html</loc>
+    <loc>https://www.dxspider.net/observer-collaboration-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/observer-collaboration-zh-hans.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/observer-collaboration-pt.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/observer-collaboration-pa.html</loc>
@@ -169,34 +226,46 @@
     <loc>https://www.dxspider.net/observer-collaboration-ru.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/observer-collaboration-ja.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/observer-collaboration-tr.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/observer-collaboration-fr.html</loc>
+    <loc>https://www.dxspider.net/observer-collaboration-es.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/observer-collaboration-de.html</loc>
   </url>
   <url>
+    <loc>https://www.dxspider.net/observer-collaboration-sv.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/observer-collaboration-tr.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/observer-collaboration-uk.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/about-bn.html</loc>
+  </url>
+  <url>
     <loc>https://www.dxspider.net/about.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/about-zh-hans.html</loc>
+    <loc>https://www.dxspider.net/about-fi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/about-es.html</loc>
+    <loc>https://www.dxspider.net/about-fr.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/about-hi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/about-pt.html</loc>
+    <loc>https://www.dxspider.net/about-it.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/about-bn.html</loc>
+    <loc>https://www.dxspider.net/about-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/about-zh-hans.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/about-pt.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/about-pa.html</loc>
@@ -205,34 +274,46 @@
     <loc>https://www.dxspider.net/about-ru.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/about-ja.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/about-tr.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/about-fr.html</loc>
+    <loc>https://www.dxspider.net/about-es.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/about-de.html</loc>
   </url>
   <url>
+    <loc>https://www.dxspider.net/about-sv.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/about-tr.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/about-uk.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/cookies-bn.html</loc>
+  </url>
+  <url>
     <loc>https://www.dxspider.net/cookies.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/cookies-zh-hans.html</loc>
+    <loc>https://www.dxspider.net/cookies-fi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/cookies-es.html</loc>
+    <loc>https://www.dxspider.net/cookies-fr.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/cookies-hi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/cookies-pt.html</loc>
+    <loc>https://www.dxspider.net/cookies-it.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/cookies-bn.html</loc>
+    <loc>https://www.dxspider.net/cookies-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/cookies-zh-hans.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/cookies-pt.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/cookies-pa.html</loc>
@@ -241,34 +322,46 @@
     <loc>https://www.dxspider.net/cookies-ru.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/cookies-ja.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/cookies-tr.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/cookies-fr.html</loc>
+    <loc>https://www.dxspider.net/cookies-es.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/cookies-de.html</loc>
   </url>
   <url>
+    <loc>https://www.dxspider.net/cookies-sv.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/cookies-tr.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/cookies-uk.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/privacy-bn.html</loc>
+  </url>
+  <url>
     <loc>https://www.dxspider.net/privacy.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/privacy-zh-hans.html</loc>
+    <loc>https://www.dxspider.net/privacy-fi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/privacy-es.html</loc>
+    <loc>https://www.dxspider.net/privacy-fr.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/privacy-hi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/privacy-pt.html</loc>
+    <loc>https://www.dxspider.net/privacy-it.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/privacy-bn.html</loc>
+    <loc>https://www.dxspider.net/privacy-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/privacy-zh-hans.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/privacy-pt.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/privacy-pa.html</loc>
@@ -277,34 +370,46 @@
     <loc>https://www.dxspider.net/privacy-ru.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/privacy-ja.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/privacy-tr.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/privacy-fr.html</loc>
+    <loc>https://www.dxspider.net/privacy-es.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/privacy-de.html</loc>
   </url>
   <url>
+    <loc>https://www.dxspider.net/privacy-sv.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/privacy-tr.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/privacy-uk.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/terms-of-use-bn.html</loc>
+  </url>
+  <url>
     <loc>https://www.dxspider.net/terms-of-use.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/terms-of-use-zh-hans.html</loc>
+    <loc>https://www.dxspider.net/terms-of-use-fi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/terms-of-use-es.html</loc>
+    <loc>https://www.dxspider.net/terms-of-use-fr.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/terms-of-use-hi.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/terms-of-use-pt.html</loc>
+    <loc>https://www.dxspider.net/terms-of-use-it.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/terms-of-use-bn.html</loc>
+    <loc>https://www.dxspider.net/terms-of-use-ja.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/terms-of-use-zh-hans.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/terms-of-use-pt.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/terms-of-use-pa.html</loc>
@@ -313,15 +418,18 @@
     <loc>https://www.dxspider.net/terms-of-use-ru.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/terms-of-use-ja.html</loc>
+    <loc>https://www.dxspider.net/terms-of-use-es.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/terms-of-use-de.html</loc>
+  </url>
+  <url>
+    <loc>https://www.dxspider.net/terms-of-use-sv.html</loc>
   </url>
   <url>
     <loc>https://www.dxspider.net/terms-of-use-tr.html</loc>
   </url>
   <url>
-    <loc>https://www.dxspider.net/terms-of-use-fr.html</loc>
-  </url>
-  <url>
-    <loc>https://www.dxspider.net/terms-of-use-de.html</loc>
+    <loc>https://www.dxspider.net/terms-of-use-uk.html</loc>
   </url>
 </urlset>

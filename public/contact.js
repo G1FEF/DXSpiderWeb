@@ -40,5 +40,10 @@
     await loadChallenge();
   });
 
-  loadChallenge();
+  loadChallenge().then(() => {
+    // The form expands after the browser first follows the fragment.
+    if (location.hash === '#contact-heading') {
+      document.querySelector('#contact-heading').scrollIntoView();
+    }
+  });
 })();

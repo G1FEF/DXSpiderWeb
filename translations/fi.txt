@@ -1,0 +1,51 @@
+Mojo · {release}, koontiversio {build}
+DX-klusteriohjelmisto radioamatööreille
+DXSpider on avoimen lähdekoodin DX-klusteriohjelmisto radioamatööreille. Muodosta yhteys solmuun saadaksesi DX-spotit reaaliajassa tai tutustu Mojo-latauksiin sekä Linuxin asennus- ja päivitysohjeisiin.
+Siirry sisältöön
+Päävalikko
+Julkaisu
+Operaattorit
+Ylläpitäjät
+Tuki
+DX-klusteriohjelmisto radioamatööreille
+DXSpider on avoimen lähdekoodin ohjelmisto, joka yhdistää radioamatöörien solmuja reaaliaikaista DX-spottien jakamista varten. Spotti kertoo kuullun aseman kutsumerkin ja taajuuden. Voit liittyä olemassa olevaan klusteriin tai ylläpitää omaa solmua.
+Lataa DXSpider
+Yhdistä solmuun
+DXSpider-konsoli
+Koontiversion 940 esimerkki
+kutsumerkkisi
+Koontiversion 940 uutuudet
+Uusiin asennuksiin suositellaan Mojo-haaraa. Koontiversion 940 katsaus kattaa DXWebin ja DXWeb Adminin sekä istuntojen, käyttäjätietokannan palautuksen ja spottien suodatinluetteloiden muutokset.
+DXWeb ja DXWeb Admin
+DXWeb on selainasiakas operaattoreille. DXWeb Admin tarjoaa ylläpitäjille erillisen käyttöliittymän naapurien valvontaan, mittareiden tarkasteluun ja rekisteröintien hallintaan. Sovellukset määritetään erikseen.
+DXWebin asennusohje
+Tietokannan ja luetteloiden palautus
+Mojo voi palauttaa puuttuvan SQLite-käyttäjätietokannan viikoittaisesta viennistä. Käynnistyessään se voi myös korjata vioittuneita suodatinluetteloita, säilyttää palautettavat merkinnät ja varmuuskopioida alkuperäiset tiedostot.
+Koontiversion 940 muutosloki
+Päällekkäiset istunnot
+Koontiversiossa 940 istunnon haltuunotto on mahdollista vain paikallisesta konsolista tai DXWeb Administa. Ylläpitäjät voivat kirjata hylätyt päällekkäiset kirjautumiset <code>duplogin</code>-virheenkorjausluokan avulla.
+Koontiversion 940 Git-tallenne
+Näet asennetun koontiversion suorittamalla solmussasi komennon <code>show/version</code>.
+Aloittaminen
+Yhdistäminen DX-klusteriin
+Käytä Telnet-asiakasohjelmaa tai syötä alla oleva palvelin ja portti lokiohjelmasi DX-klusteriasetuksiin. Kokeile G1FEF:n solmua ja anna kutsumerkkisi pyydettäessä. Kysy solmun ylläpitäjältä rekisteröinnistä ennen spottien lähettämistä.
+Kun olet yhdistänyt, kokeile komentoa <code>show/dx on 20m</code> nähdäksesi viimeisimmät spotit 20 metrin taajuusalueelta. Suodattimilla voit valita, mitkä spotit näkyvät syötteessä.
+Yhdistäminen DXSpider-solmuun
+DXSpiderin käyttöopas
+DX-spottien suodatusohje
+DXSpiderin käyttäjäkomennot
+Oman DXSpider-solmun ylläpito
+Asenna DXSpider Mojo Linuxiin Gitistä ja määritä solmu asetusohjeen avulla. Varmuuskopioi v1.55-asennuksesi ennen päivittämistä. Ylläpitäjät voivat lisäksi kytkeä Reverse Beacon Network (RBN) -syötteen automaattisia spotteja varten.
+Lataa DXSpider Mojo GitHubista
+EA3CV:n peili
+DXSpiderin asennusopas
+Päivitys DXSpiderin versiosta 1.55 Mojoon
+Asetukset ja RBN:n käyttöönotto
+DXSpiderin ohjeet ja tuki
+DXSpider-wikissä on komentoviitteitä, solmujen määritysohjeita ja vianetsintäoppaita. Operaattorit ja ylläpitäjät voivat kysyä asennuksesta, päivityksistä ja solmujen käytöstä tukipostituslistalla.
+DXSpider-wiki
+DXSpiderin tukipostituslista
+Dirk Koopman (G1TLH) loi DXSpiderin vuonna 1998.
+Artistic License 2.0
+Verkon toiminta
+Avoimen lähdekoodin DX-klusteriohjelmisto radioamatööreille.
