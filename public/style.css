@@ -44,7 +44,7 @@ nav a:hover { text-decoration: underline; }
   background-image: linear-gradient(90deg, var(--dark) 14%, transparent 100%),
     linear-gradient(#a8c3a510 1px, transparent 1px), linear-gradient(90deg, #a8c3a510 1px, transparent 1px);
   background-size: auto, 2.25rem 2.25rem, 2.25rem 2.25rem;
-  padding-block: var(--page-title-padding) clamp(3.25rem, 8vw, 7rem);
+  padding-block: var(--page-title-padding);
 }
 .hero-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .version { display: inline-flex; align-items: center; gap: .55rem; color: var(--lime); font: .79rem/1.4 var(--mono); border: 1px solid #52654c; border-radius: 2rem; padding: .35rem .75rem; }
@@ -325,7 +325,7 @@ code { direction: ltr; unicode-bidi: isolate; }
 .activity-pagination { align-items: center; justify-content: center; margin-top: .75rem; }
 .activity-pagination button { cursor: pointer; }
 .activity-pagination button:disabled { cursor: auto; opacity: .6; }
-.software-hero { padding-block-end: clamp(1.5rem, 3vw, 2.5rem); }
+.software-hero { --page-title-padding: clamp(1.5rem, 3vw, 2.5rem); }
 .software-breakdown { padding-block-start: 1rem; }
 .software-breakdown + .software-breakdown { padding-block-start: 0; }
 .software-layout h2 { font-size: clamp(1.2rem, 3vw, 1.65rem); }
