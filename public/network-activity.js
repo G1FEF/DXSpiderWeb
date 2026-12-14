@@ -162,7 +162,8 @@ function renderSnapshot(snapshot) {
 
   const history = document.querySelector('#network-history');
   const peak = Math.max(1, ...snapshot.history.map(sample => sample.visible_nodes));
-  for (const sample of snapshot.history) {
+  const newestFirst = [...snapshot.history].sort((a, b) => b.observed_at - a.observed_at);
+  for (const sample of newestFirst) {
     const item = document.createElement('li');
     const label = translate('history_sample', {
       date: time(sample.observed_at), nodes: sample.visible_nodes,
