@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Узел | DXSpider</title>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="network-node.js" defer></script>
+<script type="application/json" id="node-text">{"captured": "Последний успешный сбор: {date} UTC.", "stale": "Устаревший снимок.", "unavailable": "Наблюдения сети временно недоступны.", "node_not_found": "Этого узла нет в последнем снимке сети.", "node": "Узел", "visible": "Виден", "missing_route": "Маршрут отсутствует", "not_seen": "Не замечен", "endpoint_unreachable": "Точка подключения недоступна", "unknown": "Неизвестно", "reachable": "Доступен", "source_verified": "Подтверждено входом", "source_configured": "Значение из конфигурации", "source_peer": "Прямая связь с соседним узлом", "source_observer": "Отчёт наблюдателя", "source_reference": "Справочный список программ", "source_compatibility": "Признак совместимости с DXSpider", "responding": "Отвечает", "not_responding": "Нет ответа"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="ru.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Главное меню">
+      <a href="ru.html">Главная</a>
+      <a href="ru.html#release">Версия</a>
+      <a href="ru.html#operators">Операторам</a>
+      <a href="ru.html#sysops">Администраторам</a>
+      <a href="ru.html#support">Поддержка</a>
+      <a href="network-activity-ru.html">Активность сети</a>
+      <a href="network-software-ru.html">ПО DX-кластера</a>
+      <a href="live-spots-ru.html">DX-споты в реальном времени</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Язык: </span><img src="flags/ru.png" alt="" width="20" height="14"> <span lang="ru" dir="auto">Русский</span></summary>
+        <ul>
+          <li><a href="network-node-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-node.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-node-fi.html" data-language-page hreflang="fi" lang="fi"><img src="flags/fi.png" alt="" width="20" height="14"> <bdi>Suomi</bdi></a></li>
+          <li><a href="network-node-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-node-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-node-it.html" data-language-page hreflang="it" lang="it"><img src="flags/it.png" alt="" width="20" height="14"> <bdi>Italiano</bdi></a></li>
+          <li><a href="network-node-ja.html" data-language-page hreflang="ja" lang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="network-node-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-node-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-node-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="network-node-ru.html" data-language-page hreflang="ru" lang="ru" aria-current="page"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="network-node-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-node-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+          <li><a href="network-node-sv.html" data-language-page hreflang="sv" lang="sv"><img src="flags/se.png" alt="" width="20" height="14"> <bdi>Svenska</bdi></a></li>
+          <li><a href="network-node-tr.html" data-language-page hreflang="tr" lang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="network-node-uk.html" data-language-page hreflang="uk" lang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <bdi>Українська</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main" class="section">
+  <div class="wrap policy node-details">
+    <h1><bdi id="node-title">Узел</bdi></h1>
+    <p><a href="network-activity-ru.html#node-heading">Активность сети</a></p>
+    <p id="node-message" role="status">Загрузка последнего снимка…</p>
+    <noscript><p>Включите JavaScript, чтобы просмотреть последний снимок сети.</p></noscript>
+    <div id="node-details" hidden>
+      <dl>
+        <dt>Состояние</dt><dd data-node-field="status"></dd>
+        <dt>Программное обеспечение</dt><dd data-node-field="software"></dd>
+        <dt>Версия</dt><dd data-node-field="version"></dd>
+        <dt>Источник определения программы</dt><dd data-node-field="software_source"></dd>
+        <dt>Виден у</dt><dd data-node-field="seen_by"></dd>
+        <dt>Отсутствует у</dt><dd data-node-field="missing_from"></dd>
+        <dt>Пользователей по отчётам</dt><dd data-node-field="users"></dd>
+        <dt>Время получения числа пользователей (UTC)</dt><dd data-node-field="users_observed_at"></dd>
+        <dt>Первое наблюдение (UTC)</dt><dd data-node-field="first_seen"></dd>
+        <dt>Последнее наблюдение (UTC)</dt><dd data-node-field="last_seen"></dd>
+        <dt>Прямая проверка</dt><dd data-node-field="direct_check"></dd>
+      </dl>
+      <section id="node-observer" aria-labelledby="node-observer-title" hidden>
+        <h2 id="node-observer-title">Наблюдатель</h2>
+        <dl>
+          <dt>Состояние наблюдателя</dt><dd data-observer-field="responding"></dd>
+          <dt>Последний успешный опрос (UTC)</dt><dd data-observer-field="last_success"></dd>
+          <dt>Виден</dt><dd data-observer-field="visible_nodes"></dd>
+          <dt>Версия</dt><dd data-observer-field="version"></dd>
+        </dl>
+      </section>
+      <section aria-labelledby="node-links-title">
+        <h2 id="node-links-title">Прямые связи</h2>
+        <p id="node-no-links">Для этого узла прямые связи не сообщались.</p>
+        <div class="node-link-table">
+          <table id="node-links" hidden>
+            <thead><tr>
+              <th scope="col">Наблюдатель</th>
+              <th scope="col">Соседний узел</th>
+              <th scope="col">Тип соседнего узла</th>
+              <th scope="col">Время работы соединения</th>
+              <th scope="col">Время приёма-передачи (с)</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <a class="brand footer-brand" href="ru.html#top"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav class="footer-links" aria-label="Главное меню"><a href="about-ru.html">О сайте</a> <a href="cookies-ru.html">Файлы cookie</a> <a href="privacy-ru.html">Конфиденциальность</a> <a href="terms-of-use-ru.html">Условия использования</a></nav>
+  </div>
+</footer>
+</body>
+</html>

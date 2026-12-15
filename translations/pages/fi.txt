@@ -132,3 +132,24 @@ Tarkista tiedot ja yritä uudelleen.
 Vastaus oli väärä tai tehtävä vanheni. Vastaa uuteen tehtävään.
 Yhteydenottolomake ei ole tilapäisesti käytettävissä. Yritä myöhemmin uudelleen.
 {host} tarjoaa tälle sivustolle maksuttoman hosting-palvelun.
+Tätä solmua ei ole verkon uusimmassa tilannekuvassa.
+Versio
+Ohjelmiston tunnistuksen lähde
+Varmennettu kirjautuminen
+Asetuksissa määritetty arvo
+Suora vertaisyhteys
+Tarkkailijan ilmoitus
+Ohjelmistojen viiteluettelo
+Viite DXSpider-yhteensopivuudesta
+Käyttäjämäärän ilmoitusaika
+Suora tarkistus
+Tavoitettavissa
+Tarkkailija
+Vertaissolmu
+Vertaissolmun tyyppi
+Yhteyden kesto
+Edestakainen viive (s)
+Tarkkailijan tila
+Vastaa
+Ei vastausta
+Viimeisin onnistunut kysely

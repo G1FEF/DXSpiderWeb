@@ -132,3 +132,24 @@ Bilgilerinizi kontrol edip tekrar deneyin.
 Yanıt yanlış veya sorunun süresi doldu. Yeni soruyu yanıtlayın.
 İletişim formu geçici olarak kullanılamıyor. Daha sonra tekrar deneyin.
 Bu site {host} tarafından ücretsiz olarak barındırılmaktadır.
+Bu düğüm ağın son anlık görüntüsünde yer almıyor.
+Sürüm
+Yazılım tanımlama kaynağı
+Doğrulanmış oturum açma
+Yapılandırmada belirtilen değer
+Doğrudan eş bağlantısı
+Gözlemci raporu
+Yazılım referans listesi
+DXSpider uyumluluk işareti
+Kullanıcı sayısının bildirildiği zaman
+Doğrudan kontrol
+Erişilebilir
+Gözlemci
+Eş düğüm
+Eş düğüm türü
+Bağlantının çalışma süresi
+Gidiş dönüş süresi (sn)
+Gözlemci durumu
+Yanıt veriyor
+Yanıt yok
+Son başarılı sorgu

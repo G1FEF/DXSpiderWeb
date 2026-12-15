@@ -132,3 +132,24 @@ Prüfen Sie Ihre Angaben und versuchen Sie es erneut.
 Die Antwort ist falsch oder die Aufgabe ist abgelaufen. Lösen Sie bitte die neue Aufgabe.
 Das Kontaktformular ist vorübergehend nicht verfügbar. Versuchen Sie es später erneut.
 Diese Website wird kostenlos von {host} gehostet.
+Dieser Knoten ist im aktuellen Netzwerkstatus nicht enthalten.
+Version
+Quelle der Softwareerkennung
+Verifizierte Anmeldung
+Konfigurierter Wert
+Direkte Verbindung zum Nachbarknoten
+Meldung eines Beobachters
+Software-Referenzliste
+Hinweis auf DXSpider-Kompatibilität
+Zeitpunkt der gemeldeten Benutzerzahl
+Direkte Prüfung
+Erreichbar
+Beobachter
+Nachbarknoten
+Typ des Nachbarknotens
+Verbindungsdauer
+Paketumlaufzeit (s)
+Beobachterstatus
+Antwort erhalten
+Keine Antwort
+Letzte erfolgreiche Abfrage

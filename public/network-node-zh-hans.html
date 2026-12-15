@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>节点 | DXSpider</title>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="network-node.js" defer></script>
+<script type="application/json" id="node-text">{"captured": "最近一次成功采集：{date} UTC。", "stale": "快照已过期。", "unavailable": "暂时无法获取网络观测数据。", "node_not_found": "最新的网络快照中没有此节点。", "node": "节点", "visible": "可见", "missing_route": "路由缺失", "not_seen": "未观测到", "endpoint_unreachable": "端点无法连接", "unknown": "未知", "reachable": "可访问", "source_verified": "登录验证", "source_configured": "配置指定", "source_peer": "直接对等连接", "source_observer": "观察节点报告", "source_reference": "软件参考列表", "source_compatibility": "DXSpider 兼容性线索", "responding": "有响应", "not_responding": "无响应"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="zh-hans.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="主导航">
+      <a href="zh-hans.html">首页</a>
+      <a href="zh-hans.html#release">版本</a>
+      <a href="zh-hans.html#operators">操作员</a>
+      <a href="zh-hans.html#sysops">管理员</a>
+      <a href="zh-hans.html#support">支持</a>
+      <a href="network-activity-zh-hans.html">网络动态</a>
+      <a href="network-software-zh-hans.html">DX 集群软件</a>
+      <a href="live-spots-zh-hans.html">实时 DX 报点</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">语言: </span><img src="flags/cn.png" alt="" width="20" height="14"> <span lang="zh-Hans" dir="auto">简体中文</span></summary>
+        <ul>
+          <li><a href="network-node-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-node.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-node-fi.html" data-language-page hreflang="fi" lang="fi"><img src="flags/fi.png" alt="" width="20" height="14"> <bdi>Suomi</bdi></a></li>
+          <li><a href="network-node-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-node-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-node-it.html" data-language-page hreflang="it" lang="it"><img src="flags/it.png" alt="" width="20" height="14"> <bdi>Italiano</bdi></a></li>
+          <li><a href="network-node-ja.html" data-language-page hreflang="ja" lang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="network-node-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans" aria-current="page"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-node-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-node-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="network-node-ru.html" data-language-page hreflang="ru" lang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="network-node-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-node-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+          <li><a href="network-node-sv.html" data-language-page hreflang="sv" lang="sv"><img src="flags/se.png" alt="" width="20" height="14"> <bdi>Svenska</bdi></a></li>
+          <li><a href="network-node-tr.html" data-language-page hreflang="tr" lang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="network-node-uk.html" data-language-page hreflang="uk" lang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <bdi>Українська</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main" class="section">
+  <div class="wrap policy node-details">
+    <h1><bdi id="node-title">节点</bdi></h1>
+    <p><a href="network-activity-zh-hans.html#node-heading">网络动态</a></p>
+    <p id="node-message" role="status">正在加载最新快照…</p>
+    <noscript><p>请启用 JavaScript 以查看最新网络快照。</p></noscript>
+    <div id="node-details" hidden>
+      <dl>
+        <dt>状态</dt><dd data-node-field="status"></dd>
+        <dt>软件</dt><dd data-node-field="software"></dd>
+        <dt>版本</dt><dd data-node-field="version"></dd>
+        <dt>软件识别来源</dt><dd data-node-field="software_source"></dd>
+        <dt>观测到的来源</dt><dd data-node-field="seen_by"></dd>
+        <dt>未观测到的来源</dt><dd data-node-field="missing_from"></dd>
+        <dt>报告的用户数</dt><dd data-node-field="users"></dd>
+        <dt>用户数量报告时间 (UTC)</dt><dd data-node-field="users_observed_at"></dd>
+        <dt>首次观测 (UTC)</dt><dd data-node-field="first_seen"></dd>
+        <dt>最近观测 (UTC)</dt><dd data-node-field="last_seen"></dd>
+        <dt>直接检查</dt><dd data-node-field="direct_check"></dd>
+      </dl>
+      <section id="node-observer" aria-labelledby="node-observer-title" hidden>
+        <h2 id="node-observer-title">观察节点</h2>
+        <dl>
+          <dt>观察节点状态</dt><dd data-observer-field="responding"></dd>
+          <dt>上次成功轮询 (UTC)</dt><dd data-observer-field="last_success"></dd>
+          <dt>可见</dt><dd data-observer-field="visible_nodes"></dd>
+          <dt>版本</dt><dd data-observer-field="version"></dd>
+        </dl>
+      </section>
+      <section aria-labelledby="node-links-title">
+        <h2 id="node-links-title">直连链路</h2>
+        <p id="node-no-links">未收到此节点的直连链路报告。</p>
+        <div class="node-link-table">
+          <table id="node-links" hidden>
+            <thead><tr>
+              <th scope="col">观察节点</th>
+              <th scope="col">对等节点</th>
+              <th scope="col">对等节点类型</th>
+              <th scope="col">连接持续时间</th>
+              <th scope="col">往返时间（秒）</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <a class="brand footer-brand" href="zh-hans.html#top"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav class="footer-links" aria-label="主导航"><a href="about-zh-hans.html">关于</a> <a href="cookies-zh-hans.html">Cookie</a> <a href="privacy-zh-hans.html">隐私</a> <a href="terms-of-use-zh-hans.html">使用条款</a></nav>
+  </div>
+</footer>
+</body>
+</html>

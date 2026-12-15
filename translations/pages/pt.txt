@@ -132,3 +132,24 @@ Confira seus dados e tente novamente.
 A resposta está incorreta ou a pergunta expirou. Responda à nova pergunta.
 O formulário de contato está temporariamente indisponível. Tente novamente mais tarde.
 Este site é hospedado gratuitamente pela {host}.
+Este nó não consta no retrato mais recente da rede.
+Versão
+Fonte de identificação do software
+Login verificado
+Valor definido na configuração
+Conexão direta com um nó par
+Relato de um observador
+Lista de referência de software
+Indício de compatibilidade com DXSpider
+Horário do registro da contagem de usuários
+Verificação direta
+Acessível
+Observador
+Nó par
+Tipo de nó par
+Tempo de atividade da conexão
+Tempo de ida e volta (s)
+Estado do observador
+Respondendo
+Sem resposta
+Última consulta bem-sucedida

@@ -92,6 +92,9 @@ about about_intro about_maintainers about_translations about_contributions
 contact_heading contact_english contact_name contact_email contact_subject contact_message
 contact_captcha contact_send contact_requires_js contact_sent contact_invalid contact_verify contact_unavailable
 about_hosting
+node_not_found version software_source source_verified source_configured source_peer source_observer
+source_reference source_compatibility users_timestamp direct_check reachable observer peer link_type
+link_uptime link_rtt observer_state responding not_responding last_poll
 """.split()
 
 dynamic_keys = """
@@ -111,7 +114,7 @@ def page_file(kind, code):
         return languages[code][2]
     stem = {'cookies': 'cookies', 'privacy': 'privacy', 'terms': 'terms-of-use',
             'software': 'network-software', 'spots': 'live-spots',
-            'observer': 'observer-collaboration', 'about': 'about'}.get(kind, 'network-activity')
+            'observer': 'observer-collaboration', 'about': 'about', 'node': 'network-node'}.get(kind, 'network-activity')
     return stem + ('' if code == 'en' else '-' + code.lower()) + '.html'
 
 def alternate_links(kind):
@@ -181,6 +184,7 @@ def site_footer(code, kind, text, home_text):
 
 
 activity_template = (translations_dir / 'network-activity-base.html').read_text()
+node_template = (translations_dir / 'network-node-base.html').read_text()
 software_template = (translations_dir / 'network-software-base.html').read_text()
 spots_template = (translations_dir / 'live-spots-base.html').read_text()
 policy_template = (translations_dir / 'policy-base.html').read_text()
@@ -188,7 +192,7 @@ about_template = (translations_dir / 'about-base.html').read_text()
 observer_template = (translations_dir / 'observer-collaboration-base.html').read_text()
 website_repo = 'https://github.com/G1FEF/DXSpiderWeb'
 webnodes_download = 'https://raw.githubusercontent.com/G1FEF/DXSpiderWeb/main/dxspider/local_cmd/show/webnodes.pl'
-additional_pages = ('activity', 'software', 'spots', 'observer', 'about', *policy_sections)
+additional_pages = ('activity', 'node', 'software', 'spots', 'observer', 'about', *policy_sections)
 
 def render_additional_page(kind, code, direction, text, home_text):
     values = {key: escape(value) for key, value in text.items()}
@@ -202,7 +206,15 @@ def render_additional_page(kind, code, direction, text, home_text):
     if kind == 'activity':
         keys = (*dynamic_keys, 'published_snapshot')
         values['observer_url'] = page_file('observer', code)
+        values['node_details_url'] = page_file('node', code)
         template = activity_template
+    elif kind == 'node':
+        keys = ('captured', 'stale', 'unavailable', 'node_not_found', 'node', 'visible', 'missing_route',
+                'not_seen', 'endpoint_unreachable', 'unknown', 'reachable', 'source_verified',
+                'source_configured', 'source_peer', 'source_observer', 'source_reference',
+                'source_compatibility', 'responding', 'not_responding')
+        values['activity_url'] = page_file('activity', code)
+        template = node_template
     elif kind == 'observer':
         values['webnodes_download'] = webnodes_download
         template = observer_template
@@ -230,7 +242,7 @@ def render_additional_page(kind, code, direction, text, home_text):
             for heading, body in sections
         )
         template = policy_template
-    if kind in ('activity', 'software', 'spots', 'about'):
+    if kind in ('activity', 'node', 'software', 'spots', 'about'):
         values['messages'] = json.dumps({key: text[key] for key in keys}, ensure_ascii=False).replace('<', r'\u003c')
     (out / page_file(kind, code)).write_text(re.sub(r'\{\{(\w+)\}\}', lambda match: values[match[1]], template))
 
@@ -289,6 +301,8 @@ for code, (_, _, file) in languages.items():
 
 sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 for kind in ('home', *additional_pages):
+    if kind == 'node':
+        continue  # The detail template requires a callsign and has no indexable default.
     for code in languages:
         ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = base_url + page_file(kind, code).removeprefix('./')
 ET.indent(sitemap)

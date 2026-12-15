@@ -132,3 +132,24 @@ Check your details and try again.
 The maths answer was incorrect or expired. Please answer the new question.
 The contact form is temporarily unavailable. Please try again later.
 This site is hosted free of charge by {host}.
+This node is not in the latest network snapshot.
+Version
+Software identification source
+Verified login
+Configured override
+Direct peer link
+Observer report
+Software reference list
+DXSpider compatibility hint
+User count reported at
+Direct check
+Reachable
+Observer
+Peer
+Peer type
+Link uptime
+Round-trip time (s)
+Observer status
+Responding
+No response
+Last successful poll

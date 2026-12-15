@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node | DXSpider</title>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="network-node.js" defer></script>
+<script type="application/json" id="node-text">{"captured": "Last successful capture: {date} UTC.", "stale": "Stale snapshot.", "unavailable": "Network observations are temporarily unavailable.", "node_not_found": "This node is not in the latest network snapshot.", "node": "Node", "visible": "Visible", "missing_route": "Missing route", "not_seen": "Not seen", "endpoint_unreachable": "Endpoint unreachable", "unknown": "Unknown", "reachable": "Reachable", "source_verified": "Verified login", "source_configured": "Configured override", "source_peer": "Direct peer link", "source_observer": "Observer report", "source_reference": "Software reference list", "source_compatibility": "DXSpider compatibility hint", "responding": "Responding", "not_responding": "No response"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./#release">Release</a>
+      <a href="./#operators">Operators</a>
+      <a href="./#sysops">Sysops</a>
+      <a href="./#support">Support</a>
+      <a href="network-activity.html">Network activity</a>
+      <a href="network-software.html">DX cluster software</a>
+      <a href="live-spots.html">Live DX spots</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">Language: </span><img src="flags/gb.png" alt="" width="20" height="14"> <span lang="en" dir="auto">English</span></summary>
+        <ul>
+          <li><a href="network-node-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-node.html" data-language-page hreflang="en" lang="en" aria-current="page"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-node-fi.html" data-language-page hreflang="fi" lang="fi"><img src="flags/fi.png" alt="" width="20" height="14"> <bdi>Suomi</bdi></a></li>
+          <li><a href="network-node-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-node-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-node-it.html" data-language-page hreflang="it" lang="it"><img src="flags/it.png" alt="" width="20" height="14"> <bdi>Italiano</bdi></a></li>
+          <li><a href="network-node-ja.html" data-language-page hreflang="ja" lang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="network-node-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-node-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-node-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="network-node-ru.html" data-language-page hreflang="ru" lang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="network-node-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-node-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+          <li><a href="network-node-sv.html" data-language-page hreflang="sv" lang="sv"><img src="flags/se.png" alt="" width="20" height="14"> <bdi>Svenska</bdi></a></li>
+          <li><a href="network-node-tr.html" data-language-page hreflang="tr" lang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="network-node-uk.html" data-language-page hreflang="uk" lang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <bdi>Українська</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main" class="section">
+  <div class="wrap policy node-details">
+    <h1><bdi id="node-title">Node</bdi></h1>
+    <p><a href="network-activity.html#node-heading">Network activity</a></p>
+    <p id="node-message" role="status">Loading the latest snapshot…</p>
+    <noscript><p>Enable JavaScript to view the latest network snapshot.</p></noscript>
+    <div id="node-details" hidden>
+      <dl>
+        <dt>Status</dt><dd data-node-field="status"></dd>
+        <dt>Software</dt><dd data-node-field="software"></dd>
+        <dt>Version</dt><dd data-node-field="version"></dd>
+        <dt>Software identification source</dt><dd data-node-field="software_source"></dd>
+        <dt>Seen by</dt><dd data-node-field="seen_by"></dd>
+        <dt>Missing from</dt><dd data-node-field="missing_from"></dd>
+        <dt>Reported users</dt><dd data-node-field="users"></dd>
+        <dt>User count reported at (UTC)</dt><dd data-node-field="users_observed_at"></dd>
+        <dt>First seen (UTC)</dt><dd data-node-field="first_seen"></dd>
+        <dt>Last seen (UTC)</dt><dd data-node-field="last_seen"></dd>
+        <dt>Direct check</dt><dd data-node-field="direct_check"></dd>
+      </dl>
+      <section id="node-observer" aria-labelledby="node-observer-title" hidden>
+        <h2 id="node-observer-title">Observer</h2>
+        <dl>
+          <dt>Observer status</dt><dd data-observer-field="responding"></dd>
+          <dt>Last successful poll (UTC)</dt><dd data-observer-field="last_success"></dd>
+          <dt>Visible</dt><dd data-observer-field="visible_nodes"></dd>
+          <dt>Version</dt><dd data-observer-field="version"></dd>
+        </dl>
+      </section>
+      <section aria-labelledby="node-links-title">
+        <h2 id="node-links-title">Direct links</h2>
+        <p id="node-no-links">No direct links were reported for this node.</p>
+        <div class="node-link-table">
+          <table id="node-links" hidden>
+            <thead><tr>
+              <th scope="col">Observer</th>
+              <th scope="col">Peer</th>
+              <th scope="col">Peer type</th>
+              <th scope="col">Link uptime</th>
+              <th scope="col">Round-trip time (s)</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <a class="brand footer-brand" href="./#top"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav class="footer-links" aria-label="Main"><a href="about.html">About</a> <a href="cookies.html">Cookies</a> <a href="privacy.html">Privacy</a> <a href="terms-of-use.html">Terms of use</a></nav>
+  </div>
+</footer>
+</body>
+</html>

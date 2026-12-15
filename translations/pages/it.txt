@@ -132,3 +132,24 @@ Controlla i dati e riprova.
 La risposta è errata o il calcolo è scaduto. Rispondi alla nuova domanda.
 Il modulo di contatto è temporaneamente indisponibile. Riprova più tardi.
 Il sito è ospitato gratuitamente da {host}.
+Questo nodo non compare nell’ultima istantanea della rete.
+Versione
+Fonte di identificazione del software
+Accesso verificato
+Valore configurato
+Collegamento diretto con un peer
+Rapporto di un osservatore
+Elenco di riferimento dei software
+Indizio di compatibilità DXSpider
+Ora del conteggio degli utenti
+Verifica diretta
+Raggiungibile
+Osservatore
+Peer
+Tipo di peer
+Durata del collegamento
+Tempo di andata e ritorno (s)
+Stato dell’osservatore
+Risponde
+Nessuna risposta
+Ultima interrogazione riuscita

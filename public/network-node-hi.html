@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>नोड | DXSpider</title>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="network-node.js" defer></script>
+<script type="application/json" id="node-text">{"captured": "आखिरी सफल जाँच: {date} UTC।", "stale": "स्नैपशॉट पुराना है।", "unavailable": "नेटवर्क के नतीजे कुछ समय के लिए अनुपलब्ध हैं।", "node_not_found": "यह नोड नेटवर्क के नवीनतम स्नैपशॉट में नहीं है।", "node": "नोड", "visible": "दिखाई देता है", "missing_route": "मार्ग गायब", "not_seen": "नहीं देखा गया", "endpoint_unreachable": "एंडपॉइंट पहुँच से बाहर", "unknown": "अज्ञात", "reachable": "पहुँच योग्य", "source_verified": "सत्यापित लॉगिन", "source_configured": "कॉन्फ़िगरेशन में दिया गया मान", "source_peer": "सीधा पीयर लिंक", "source_observer": "पर्यवेक्षक की रिपोर्ट", "source_reference": "सॉफ़्टवेयर संदर्भ सूची", "source_compatibility": "DXSpider संगतता का संकेत", "responding": "जवाब दे रहा है", "not_responding": "कोई जवाब नहीं"}</script>
+</head>
+<body>
+<a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="hi.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="मुख्य नेविगेशन">
+      <a href="hi.html">मुखपृष्ठ</a>
+      <a href="hi.html#release">रिलीज़</a>
+      <a href="hi.html#operators">ऑपरेटर</a>
+      <a href="hi.html#sysops">प्रशासक</a>
+      <a href="hi.html#support">सहायता</a>
+      <a href="network-activity-hi.html">नेटवर्क गतिविधि</a>
+      <a href="network-software-hi.html">DX क्लस्टर सॉफ़्टवेयर</a>
+      <a href="live-spots-hi.html">लाइव DX स्पॉट</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">भाषा: </span><img src="flags/in.png" alt="" width="20" height="14"> <span lang="hi" dir="auto">हिन्दी</span></summary>
+        <ul>
+          <li><a href="network-node-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-node.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-node-fi.html" data-language-page hreflang="fi" lang="fi"><img src="flags/fi.png" alt="" width="20" height="14"> <bdi>Suomi</bdi></a></li>
+          <li><a href="network-node-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-node-hi.html" data-language-page hreflang="hi" lang="hi" aria-current="page"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-node-it.html" data-language-page hreflang="it" lang="it"><img src="flags/it.png" alt="" width="20" height="14"> <bdi>Italiano</bdi></a></li>
+          <li><a href="network-node-ja.html" data-language-page hreflang="ja" lang="ja"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="network-node-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-node-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-node-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="network-node-ru.html" data-language-page hreflang="ru" lang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="network-node-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-node-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+          <li><a href="network-node-sv.html" data-language-page hreflang="sv" lang="sv"><img src="flags/se.png" alt="" width="20" height="14"> <bdi>Svenska</bdi></a></li>
+          <li><a href="network-node-tr.html" data-language-page hreflang="tr" lang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="network-node-uk.html" data-language-page hreflang="uk" lang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <bdi>Українська</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main" class="section">
+  <div class="wrap policy node-details">
+    <h1><bdi id="node-title">नोड</bdi></h1>
+    <p><a href="network-activity-hi.html#node-heading">नेटवर्क गतिविधि</a></p>
+    <p id="node-message" role="status">नवीनतम स्नैपशॉट लोड हो रहा है…</p>
+    <noscript><p>नवीनतम नेटवर्क स्नैपशॉट देखने के लिए JavaScript चालू करें।</p></noscript>
+    <div id="node-details" hidden>
+      <dl>
+        <dt>स्थिति</dt><dd data-node-field="status"></dd>
+        <dt>सॉफ़्टवेयर</dt><dd data-node-field="software"></dd>
+        <dt>संस्करण</dt><dd data-node-field="version"></dd>
+        <dt>सॉफ़्टवेयर पहचान का स्रोत</dt><dd data-node-field="software_source"></dd>
+        <dt>इन्हें दिखाई दिया</dt><dd data-node-field="seen_by"></dd>
+        <dt>इन्हें दिखाई नहीं दिया</dt><dd data-node-field="missing_from"></dd>
+        <dt>रिपोर्ट किए गए उपयोगकर्ता</dt><dd data-node-field="users"></dd>
+        <dt>उपयोगकर्ता संख्या की रिपोर्ट का समय (UTC)</dt><dd data-node-field="users_observed_at"></dd>
+        <dt>पहली बार देखा गया (UTC)</dt><dd data-node-field="first_seen"></dd>
+        <dt>आखिरी बार देखा गया (UTC)</dt><dd data-node-field="last_seen"></dd>
+        <dt>सीधी जाँच</dt><dd data-node-field="direct_check"></dd>
+      </dl>
+      <section id="node-observer" aria-labelledby="node-observer-title" hidden>
+        <h2 id="node-observer-title">पर्यवेक्षक</h2>
+        <dl>
+          <dt>पर्यवेक्षक की स्थिति</dt><dd data-observer-field="responding"></dd>
+          <dt>पिछली सफल पूछताछ (UTC)</dt><dd data-observer-field="last_success"></dd>
+          <dt>दिखाई देता है</dt><dd data-observer-field="visible_nodes"></dd>
+          <dt>संस्करण</dt><dd data-observer-field="version"></dd>
+        </dl>
+      </section>
+      <section aria-labelledby="node-links-title">
+        <h2 id="node-links-title">सीधे कनेक्शन</h2>
+        <p id="node-no-links">इस नोड के लिए कोई सीधा कनेक्शन रिपोर्ट नहीं किया गया।</p>
+        <div class="node-link-table">
+          <table id="node-links" hidden>
+            <thead><tr>
+              <th scope="col">पर्यवेक्षक</th>
+              <th scope="col">पीयर</th>
+              <th scope="col">पीयर का प्रकार</th>
+              <th scope="col">लिंक के सक्रिय रहने की अवधि</th>
+              <th scope="col">आने-जाने का समय (सेकंड)</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <a class="brand footer-brand" href="hi.html#top"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav class="footer-links" aria-label="मुख्य नेविगेशन"><a href="about-hi.html">परिचय</a> <a href="cookies-hi.html">कुकीज़</a> <a href="privacy-hi.html">गोपनीयता</a> <a href="terms-of-use-hi.html">उपयोग की शर्तें</a></nav>
+  </div>
+</footer>
+</body>
+</html>

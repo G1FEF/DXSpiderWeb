@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ノード | DXSpider</title>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="network-node.js" defer></script>
+<script type="application/json" id="node-text">{"captured": "最終取得成功: {date} UTC。", "stale": "古いスナップショットです。", "unavailable": "ネットワークの観測結果は一時的に利用できません。", "node_not_found": "このノードは最新のネットワークスナップショットに含まれていません。", "node": "ノード", "visible": "確認済み", "missing_route": "経路なし", "not_seen": "未確認", "endpoint_unreachable": "接続先に到達不可", "unknown": "不明", "reachable": "到達可能", "source_verified": "ログインによる確認", "source_configured": "設定による指定", "source_peer": "直接ピア接続", "source_observer": "オブザーバーからの報告", "source_reference": "ソフトウェア参照リスト", "source_compatibility": "DXSpider 互換性の手がかり", "responding": "応答あり", "not_responding": "応答なし"}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="ja.html"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav aria-label="メインメニュー">
+      <a href="ja.html">ホーム</a>
+      <a href="ja.html#release">リリース</a>
+      <a href="ja.html#operators">運用者向け</a>
+      <a href="ja.html#sysops">管理者向け</a>
+      <a href="ja.html#support">サポート</a>
+      <a href="network-activity-ja.html">ネットワークの活動状況</a>
+      <a href="network-software-ja.html">DX クラスターソフトウェア</a>
+      <a href="live-spots-ja.html">ライブ DX スポット</a>
+    </nav>
+      <details class="language-picker">
+        <summary><span class="visually-hidden">言語: </span><img src="flags/jp.png" alt="" width="20" height="14"> <span lang="ja" dir="auto">日本語</span></summary>
+        <ul>
+          <li><a href="network-node-bn.html" data-language-page hreflang="bn" lang="bn"><img src="flags/bd.png" alt="" width="20" height="14"> <bdi>বাংলা</bdi></a></li>
+          <li><a href="network-node.html" data-language-page hreflang="en" lang="en"><img src="flags/gb.png" alt="" width="20" height="14"> <bdi>English</bdi></a></li>
+          <li><a href="network-node-fi.html" data-language-page hreflang="fi" lang="fi"><img src="flags/fi.png" alt="" width="20" height="14"> <bdi>Suomi</bdi></a></li>
+          <li><a href="network-node-fr.html" data-language-page hreflang="fr" lang="fr"><img src="flags/fr.png" alt="" width="20" height="14"> <bdi>Français</bdi></a></li>
+          <li><a href="network-node-hi.html" data-language-page hreflang="hi" lang="hi"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>हिन्दी</bdi></a></li>
+          <li><a href="network-node-it.html" data-language-page hreflang="it" lang="it"><img src="flags/it.png" alt="" width="20" height="14"> <bdi>Italiano</bdi></a></li>
+          <li><a href="network-node-ja.html" data-language-page hreflang="ja" lang="ja" aria-current="page"><img src="flags/jp.png" alt="" width="20" height="14"> <bdi>日本語</bdi></a></li>
+          <li><a href="network-node-zh-hans.html" data-language-page hreflang="zh-Hans" lang="zh-Hans"><img src="flags/cn.png" alt="" width="20" height="14"> <bdi>简体中文</bdi></a></li>
+          <li><a href="network-node-pt.html" data-language-page hreflang="pt" lang="pt"><img src="flags/br.png" alt="" width="20" height="14"> <bdi>Português</bdi></a></li>
+          <li><a href="network-node-pa.html" data-language-page hreflang="pa" lang="pa"><img src="flags/in.png" alt="" width="20" height="14"> <bdi>ਪੰਜਾਬੀ</bdi></a></li>
+          <li><a href="network-node-ru.html" data-language-page hreflang="ru" lang="ru"><img src="flags/ru.png" alt="" width="20" height="14"> <bdi>Русский</bdi></a></li>
+          <li><a href="network-node-es.html" data-language-page hreflang="es" lang="es"><img src="flags/es.png" alt="" width="20" height="14"> <bdi>Español</bdi></a></li>
+          <li><a href="network-node-de.html" data-language-page hreflang="de" lang="de"><img src="flags/de.png" alt="" width="20" height="14"> <bdi>Deutsch</bdi></a></li>
+          <li><a href="network-node-sv.html" data-language-page hreflang="sv" lang="sv"><img src="flags/se.png" alt="" width="20" height="14"> <bdi>Svenska</bdi></a></li>
+          <li><a href="network-node-tr.html" data-language-page hreflang="tr" lang="tr"><img src="flags/tr.png" alt="" width="20" height="14"> <bdi>Türkçe</bdi></a></li>
+          <li><a href="network-node-uk.html" data-language-page hreflang="uk" lang="uk"><img src="flags/ua.png" alt="" width="20" height="14"> <bdi>Українська</bdi></a></li>
+        </ul>
+      </details>
+  </div>
+</header>
+<main id="main" class="section">
+  <div class="wrap policy node-details">
+    <h1><bdi id="node-title">ノード</bdi></h1>
+    <p><a href="network-activity-ja.html#node-heading">ネットワークの活動状況</a></p>
+    <p id="node-message" role="status">最新のスナップショットを読み込み中…</p>
+    <noscript><p>最新のネットワークスナップショットを見るには JavaScript を有効にしてください。</p></noscript>
+    <div id="node-details" hidden>
+      <dl>
+        <dt>ステータス</dt><dd data-node-field="status"></dd>
+        <dt>ソフトウェア</dt><dd data-node-field="software"></dd>
+        <dt>バージョン</dt><dd data-node-field="version"></dd>
+        <dt>ソフトウェアの識別元</dt><dd data-node-field="software_source"></dd>
+        <dt>確認した監視ノード</dt><dd data-node-field="seen_by"></dd>
+        <dt>確認できなかった監視ノード</dt><dd data-node-field="missing_from"></dd>
+        <dt>報告ユーザー数</dt><dd data-node-field="users"></dd>
+        <dt>ユーザー数の報告時刻 (UTC)</dt><dd data-node-field="users_observed_at"></dd>
+        <dt>初回確認 (UTC)</dt><dd data-node-field="first_seen"></dd>
+        <dt>最終確認 (UTC)</dt><dd data-node-field="last_seen"></dd>
+        <dt>直接確認</dt><dd data-node-field="direct_check"></dd>
+      </dl>
+      <section id="node-observer" aria-labelledby="node-observer-title" hidden>
+        <h2 id="node-observer-title">オブザーバー</h2>
+        <dl>
+          <dt>オブザーバーの状態</dt><dd data-observer-field="responding"></dd>
+          <dt>最終取得成功時刻 (UTC)</dt><dd data-observer-field="last_success"></dd>
+          <dt>確認済み</dt><dd data-observer-field="visible_nodes"></dd>
+          <dt>バージョン</dt><dd data-observer-field="version"></dd>
+        </dl>
+      </section>
+      <section aria-labelledby="node-links-title">
+        <h2 id="node-links-title">直接接続</h2>
+        <p id="node-no-links">このノードの直接接続は報告されていません。</p>
+        <div class="node-link-table">
+          <table id="node-links" hidden>
+            <thead><tr>
+              <th scope="col">オブザーバー</th>
+              <th scope="col">ピア</th>
+              <th scope="col">ピアの種類</th>
+              <th scope="col">リンクの稼働時間</th>
+              <th scope="col">往復時間（秒）</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <a class="brand footer-brand" href="ja.html#top"><span class="mark" aria-hidden="true"></span>DXSpider</a>
+    <nav class="footer-links" aria-label="メインメニュー"><a href="about-ja.html">このサイトについて</a> <a href="cookies-ja.html">Cookie</a> <a href="privacy-ja.html">プライバシー</a> <a href="terms-of-use-ja.html">利用規約</a></nav>
+  </div>
+</footer>
+</body>
+</html>

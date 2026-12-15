@@ -132,3 +132,24 @@ Kontrollera dina uppgifter och försök igen.
 Svaret på räkneuppgiften var fel eller så hann uppgiften löpa ut. Svara på den nya frågan.
 Kontaktformuläret är tillfälligt otillgängligt. Försök igen senare.
 Webbplatsen tillhandahålls kostnadsfritt av webbhotellet {host}.
+Noden finns inte i nätverkets senaste ögonblicksbild.
+Version
+Källa för identifiering av programvara
+Verifierad inloggning
+Konfigurerat värde
+Direkt länk till grannnod
+Rapport från observatör
+Referenslista över programvara
+Tecken på DXSpider-kompatibilitet
+Tid för rapporterat antal användare
+Direktkontroll
+Nåbar
+Observatör
+Grannnod
+Typ av grannnod
+Länkens drifttid
+Tur- och returtid (s)
+Observatörens status
+Svarar
+Inget svar
+Senaste lyckade avläsning

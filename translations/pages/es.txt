@@ -132,3 +132,24 @@ Revisa los datos y vuelve a intentarlo.
 La respuesta es incorrecta o la pregunta ha caducado. Responde a la nueva pregunta.
 El formulario de contacto no está disponible temporalmente. Inténtalo más tarde.
 {host} aloja este sitio de forma gratuita.
+Este nodo no figura en la última captura de la red.
+Versión
+Fuente de identificación del software
+Inicio de sesión verificado
+Valor configurado
+Enlace directo con un nodo par
+Informe de un observador
+Lista de referencia de software
+Indicio de compatibilidad con DXSpider
+Hora del recuento de usuarios
+Comprobación directa
+Accesible
+Observador
+Nodo par
+Tipo de nodo par
+Tiempo activo del enlace
+Tiempo de ida y vuelta (s)
+Estado del observador
+Responde
+Sin respuesta
+Última consulta correcta

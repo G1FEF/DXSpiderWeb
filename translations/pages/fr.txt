@@ -132,3 +132,24 @@ Vérifiez vos informations et réessayez.
 La réponse est incorrecte ou le calcul a expiré. Répondez à la nouvelle question.
 Le formulaire de contact est temporairement indisponible. Réessayez plus tard.
 Ce site est hébergé gratuitement par {host}.
+Ce nœud ne figure pas dans le dernier instantané du réseau.
+Version
+Source d’identification du logiciel
+Connexion vérifiée
+Valeur définie dans la configuration
+Lien direct avec un pair
+Rapport d’un observateur
+Liste de référence des logiciels
+Indice de compatibilité DXSpider
+Heure du relevé du nombre d’utilisateurs
+Vérification directe
+Joignable
+Observateur
+Pair
+Type de pair
+Durée de la connexion
+Temps aller-retour (s)
+État de l’observateur
+Répond
+Aucune réponse
+Dernière interrogation réussie

@@ -438,3 +438,16 @@ code { direction: ltr; unicode-bidi: isolate; }
   .contact-actions { grid-template-columns: minmax(0, 1fr) auto; }
 }
 #contact-status:not(:empty), .contact-section noscript p { margin-block-start: 1rem; }
+
+.node-details dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); margin-block: 1rem; }
+.node-details :is(dt, dd) { margin: 0; padding: .4rem .65rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.node-details dt { font-weight: 650; }
+#node-details section { margin-block-start: 1.5rem; }
+.node-link-table { overflow-x: auto; }
+.node-link-table table { width: 100%; border-collapse: collapse; }
+.node-link-table :is(th, td) { border-bottom: 1px solid var(--line); padding: .45rem; text-align: start; }
+
+@media (max-width: 28rem) {
+  .node-details dl { grid-template-columns: minmax(0, 1fr); }
+  .node-details dt { border-bottom: 0; padding-block-end: 0; }
+}

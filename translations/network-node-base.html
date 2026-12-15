@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{direction}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{node}} | DXSpider</title>
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="style.css">
+<script src="language.js" defer></script>
+<script src="network-node.js" defer></script>
+<script type="application/json" id="node-text">{{messages}}</script>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+{{header}}
+<main id="main" class="section">
+  <div class="wrap policy node-details">
+    <h1><bdi id="node-title">{{node}}</bdi></h1>
+    <p><a href="{{activity_url}}#node-heading">{{activity}}</a></p>
+    <p id="node-message" role="status">{{loading}}</p>
+    <noscript><p>{{javascript}}</p></noscript>
+    <div id="node-details" hidden>
+      <dl>
+        <dt>{{status}}</dt><dd data-node-field="status"></dd>
+        <dt>{{software_version}}</dt><dd data-node-field="software"></dd>
+        <dt>{{version}}</dt><dd data-node-field="version"></dd>
+        <dt>{{software_source}}</dt><dd data-node-field="software_source"></dd>
+        <dt>{{seen_by}}</dt><dd data-node-field="seen_by"></dd>
+        <dt>{{missing_from}}</dt><dd data-node-field="missing_from"></dd>
+        <dt>{{reported_users}}</dt><dd data-node-field="users"></dd>
+        <dt>{{users_timestamp}} (UTC)</dt><dd data-node-field="users_observed_at"></dd>
+        <dt>{{first_seen}} (UTC)</dt><dd data-node-field="first_seen"></dd>
+        <dt>{{last_seen}} (UTC)</dt><dd data-node-field="last_seen"></dd>
+        <dt>{{direct_check}}</dt><dd data-node-field="direct_check"></dd>
+      </dl>
+      <section id="node-observer" aria-labelledby="node-observer-title" hidden>
+        <h2 id="node-observer-title">{{observer}}</h2>
+        <dl>
+          <dt>{{observer_state}}</dt><dd data-observer-field="responding"></dd>
+          <dt>{{last_poll}} (UTC)</dt><dd data-observer-field="last_success"></dd>
+          <dt>{{visible}}</dt><dd data-observer-field="visible_nodes"></dd>
+          <dt>{{version}}</dt><dd data-observer-field="version"></dd>
+        </dl>
+      </section>
+      <section aria-labelledby="node-links-title">
+        <h2 id="node-links-title">{{map_links}}</h2>
+        <p id="node-no-links">{{map_empty}}</p>
+        <div class="node-link-table">
+          <table id="node-links" hidden>
+            <thead><tr>
+              <th scope="col">{{observer}}</th>
+              <th scope="col">{{peer}}</th>
+              <th scope="col">{{link_type}}</th>
+              <th scope="col">{{link_uptime}}</th>
+              <th scope="col">{{link_rtt}}</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+{{footer}}
+</footer>
+</body>
+</html>

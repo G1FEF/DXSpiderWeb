@@ -21,8 +21,8 @@ const linkSoftware = {
 };
 const sortValues = [
   node => node.callsign, statusLabel, softwareLabel,
-  node => node.seen_by.join(', ') || null,
-  node => node.missing_from.join(', ') || null,
+  node => node.seen_by.length,
+  node => node.missing_from.length,
   node => node.users, node => node.first_seen, node => node.last_seen,
 ];
 
@@ -107,14 +107,17 @@ function renderRows() {
     const heading = document.createElement('th');
     heading.scope = 'row';
     heading.setAttribute('role', 'rowheader');
-    heading.textContent = node.callsign;
+    const details = document.createElement('a');
+    details.href = `${nodesTable.dataset.nodeDetails}?call=${encodeURIComponent(node.callsign)}`;
+    details.textContent = node.callsign;
+    heading.append(details);
     row.append(heading);
 
     const values = [
       statusLabel(node),
       softwareLabel(node) ?? messages.unknown,
-      node.seen_by.join(', ') || '—',
-      node.missing_from.join(', ') || '—', reportedUsers(node),
+      prettyNumber.format(node.seen_by.length),
+      prettyNumber.format(node.missing_from.length), reportedUsers(node),
       time(node.first_seen), time(node.last_seen),
     ];
     for (const [index, value] of values.entries()) {
