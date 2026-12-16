@@ -11,6 +11,42 @@ require_once __DIR__ . '/website-cli.php';
 require_once __DIR__ . '/network-snapshot.php';
 require_once __DIR__ . '/website-summaries.php';
 
+/** Recover the last pre-upgrade poll once, using its original timestamp. */
+function importPreviousSoftware(PDO $db, string $path, array $config, int $now): void
+{
+    if ((int) $db->query('PRAGMA user_version')->fetchColumn() !== 0) {
+        return;
+    }
+    $lastPoll = (int) $db->query('SELECT MAX(observed_at) FROM network_history')->fetchColumn();
+    $cutoff = $now - $config['retention_days'] * 86400;
+    $snapshot = $lastPoll >= $cutoff && $lastPoll <= $now ? readWebsiteSnapshot($path) : null;
+    $reports = [];
+    if (($snapshot['generated_at'] ?? null) === $lastPoll && is_array($snapshot['nodes'] ?? null)) {
+        foreach ($snapshot['nodes'] as $node) {
+            $call = $node['callsign'] ?? null;
+            $version = $node['version'] ?? null;
+            if (!is_string($call) || !dxCallsign($call)
+                || !in_array($node['software'] ?? null, DX_SOFTWARE_NAMES, true)
+                || !in_array($node['software_source'] ?? null, ['verified', 'configured', 'peer', 'observer', 'reference', 'compatibility'], true)
+                || ($version !== null && (!is_string($version) || !preg_match('/\A(?:v?[0-9.-]+(?: build [0-9]+)?|build [0-9]+)\z/', $version)))) {
+                continue;
+            }
+            $reports[$call] = $node + ['version' => null];
+        }
+    }
+    $db->beginTransaction();
+    try {
+        if ($reports !== []) {
+            recordNodeSoftware($db, $reports, $config['software_overrides'] ?? [], $lastPoll, $cutoff);
+        }
+        $db->exec('PRAGMA user_version = 1');
+        $db->commit();
+    } catch (Throwable $problem) {
+        $db->rollBack();
+        throw $problem;
+    }
+}
+
 function collectNetwork(array $args): int
 {
     if (PHP_VERSION_ID < 80400 || !extension_loaded('pdo_sqlite')) {
@@ -41,7 +77,11 @@ function collectNetwork(array $args): int
 
         $observations = pollNetworkObservers($config);
         $db = $dryRun ? networkDatabase(':memory:') : networkDatabase($state . '/network.sqlite');
-        $snapshot = snapshotNetwork($db, $config, $observations, time());
+        $now = time();
+        if (!$dryRun) {
+            importPreviousSoftware($db, $web . '/network-activity.json', $config, $now);
+        }
+        $snapshot = snapshotNetwork($db, $config, $observations, $now);
         if ($dryRun) {
             echo json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT) . "\n";
         } else {

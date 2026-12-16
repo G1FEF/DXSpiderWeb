@@ -155,8 +155,18 @@ function snapshotNetwork(
         }
     }
 
+    // Only fresh reports may renew stored software. Run direct checks before applying history.
+    $reports = [];
+    foreach ($software as $call => $family) {
+        $reports[$call] = [
+            'software' => $family,
+            'software_source' => $softwareSource[$call],
+            'version' => $version[$call] ?? null,
+        ];
+    }
     recordNetworkHistory(
         $db, $healthy, array_keys($seenNodes), count($routes), count($observers), $config['retention_days'], $now,
+        $reports, $config['software_overrides'] ?? [],
     );
     $history = networkNodeHistory($db);
     $nodes = [];
@@ -178,9 +188,6 @@ function snapshotNetwork(
             'missing_from' => $missing,
             'users' => $users[$call] ?? null,
             'users_observed_at' => $usersObservedAt[$call] ?? null,
-            'software' => $software[$call] ?? null,
-            'software_source' => $softwareSource[$call] ?? null,
-            'version' => $version[$call] ?? null,
             'direct_check' => $probe,
             'links' => $links[$call] ?? [],
         ];

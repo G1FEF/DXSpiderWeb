@@ -7,10 +7,21 @@ function networkDatabase(string $database): PDO
     $db = new PDO('sqlite:' . $database, options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $db->exec('PRAGMA busy_timeout = 5000');
     $db->exec(<<<'SQL'
+        PRAGMA foreign_keys = ON;
         CREATE TABLE IF NOT EXISTS node_history (
             callsign TEXT PRIMARY KEY,
             first_seen INTEGER NOT NULL,
             last_seen INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS node_software (
+            callsign TEXT PRIMARY KEY REFERENCES node_history(callsign) ON DELETE CASCADE,
+            software TEXT NOT NULL,
+            software_source TEXT NOT NULL,
+            software_at INTEGER NOT NULL,
+            release TEXT,
+            release_at INTEGER,
+            build TEXT,
+            build_at INTEGER
         );
         CREATE TABLE IF NOT EXISTS observer_history (
             callsign TEXT PRIMARY KEY,
@@ -39,6 +50,8 @@ function recordNetworkHistory(
     int $observerCount,
     int $retentionDays,
     int $now,
+    array $softwareReports = [],
+    array $softwareOverrides = [],
 ): void {
     $db->beginTransaction();
     try {
@@ -61,6 +74,7 @@ function recordNetworkHistory(
         $cutoff = $now - $retentionDays * 86400;
         $db->prepare('DELETE FROM network_history WHERE observed_at < ?')->execute([$cutoff]);
         $db->prepare('DELETE FROM node_history WHERE last_seen < ?')->execute([$cutoff]);
+        recordNodeSoftware($db, $softwareReports, $softwareOverrides, $now, $cutoff);
         $db->commit();
     } catch (Throwable $problem) {
         $db->rollBack();
@@ -68,9 +82,72 @@ function recordNetworkHistory(
     }
 }
 
+function recordNodeSoftware(PDO $db, array $reports, array $overrides, int $now, int $cutoff): void
+{
+    $db->prepare('DELETE FROM node_software WHERE software_at < ?')->execute([$cutoff]);
+    $db->prepare('UPDATE node_software SET release = NULL, release_at = NULL WHERE release_at < ?')
+        ->execute([$cutoff]);
+    $db->prepare('UPDATE node_software SET build = NULL, build_at = NULL WHERE build_at < ?')
+        ->execute([$cutoff]);
+
+    $remove = $db->prepare('DELETE FROM node_software WHERE callsign = ?');
+    $save = $db->prepare(<<<'SQL'
+        INSERT OR REPLACE INTO node_software
+            (callsign, software, software_source, software_at, release, release_at, build, build_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        SQL);
+    $previous = $db->query(<<<'SQL'
+        SELECT callsign, software, software_source, release, release_at, build, build_at
+        FROM node_history LEFT JOIN node_software USING (callsign)
+        SQL)->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($previous as $node) {
+        $call = $node['callsign'];
+        // Removing an override or opting out of a reference must take effect immediately.
+        if (($node['software_source'] === 'configured' && !isset($overrides[$call]))
+            || ($node['software_source'] === 'reference' && array_key_exists($call, $overrides))) {
+            $remove->execute([$call]);
+            $node['software'] = null;
+        }
+        if (!isset($reports[$call])) {
+            continue;
+        }
+        $report = $reports[$call];
+        // Reports may include just a release, just a build, or both.
+        $parts = explode('build ', $report['version'] ?? '', 2);
+        $release = trim($parts[0]) ?: null;
+        $build = $parts[1] ?? null;
+        $releaseAt = $release === null ? null : $now;
+        $buildAt = $build === null ? null : $now;
+        // A generic DXSP peer link alone cannot identify a change of software.
+        if ($report['software_source'] === 'compatibility' && $node['software'] !== null
+            && $node['software'] !== 'DXSpider' && $release === null) {
+            continue;
+        }
+        if ($node['software'] === $report['software']) {
+            if ($release === null && ($build === null || $build === $node['build'])) {
+                $release = $node['release'];
+                $releaseAt = $node['release_at'];
+            }
+            if ($build === null && $release === $node['release']) {
+                $build = $node['build'];
+                $buildAt = $node['build_at'];
+            }
+        }
+        $save->execute([$call, $report['software'], $report['software_source'], $now,
+            $release, $releaseAt, $build, $buildAt]);
+    }
+}
+
 function networkNodeHistory(PDO $db): array
 {
-    return $db->query('SELECT * FROM node_history ORDER BY callsign')->fetchAll(PDO::FETCH_ASSOC);
+    return $db->query(<<<'SQL'
+        SELECT callsign, first_seen, last_seen, software, software_source,
+               CASE WHEN build IS NULL THEN release
+                    WHEN release IS NULL THEN 'build ' || build
+                    ELSE release || ' build ' || build END AS version
+        FROM node_history LEFT JOIN node_software USING (callsign)
+        ORDER BY callsign
+        SQL)->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function recentNetworkHistory(PDO $db, int $now): array

@@ -92,6 +92,10 @@ php DXSpiderWeb/network-collector.php
 
 Use `php network-collector.php` if the vhost directory itself is the checkout. If the vhost serves a folder other than `public_html/`, pass the same `--web-root DIRECTORY` as for deployment. The dry run prints the snapshot without writing public data or SQLite history. A successful collection publishes `network-activity.json` in the web root and keeps the database at `.dxspider-state/network.sqlite`. The deployment script preserves the generated snapshot.
 
+The collector keeps the last known software type, identification source and version for each callsign in SQLite. The software chart counts each retained node once, and the build chart covers nodes identified as DXSpider. The type, release and build each expire after `retention_days` (30 by default) from their last report. A route alone cannot renew a build. A software change clears any version from the previous family. Node status, observer coverage and user counts still use the current poll and their existing freshness rules.
+
+The first regular poll after upgrading creates the software history table automatically. It imports available software details from the previous public snapshot if its timestamp matches the latest stored poll and falls within the retention period. Earlier reports cannot be recovered from the old database. A dry run uses an empty in-memory database, so it shows only the newly collected data.
+
 The shipped [configuration](network-config.php) starts with G1FEF-2 at `dxc.hamserve.uk:7300`, using the dedicated read-only login `G1FEF-89`. To add redundant observers or direct checks, copy the configuration into the private state directory and edit that copy:
 
 ```sh

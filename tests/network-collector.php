@@ -88,4 +88,66 @@ expectSame(false, $snapshot['observers'][1]['responding'], 'A missing observer i
 expectSame($now, $snapshot['observers'][1]['last_success'], 'A missing observer retains its last success');
 expectSame([$now - 300, $now + 300], array_column($snapshot['history'], 'observed_at'), 'Only the latest sample in each hour is published');
 
+// Exercise an upgrade from a real, file-backed history database across collector runs.
+$directory = realpath(sys_get_temp_dir()) . '/dxspider-history-' . bin2hex(random_bytes(8));
+mkdir($directory, 0700);
+$database = $directory . '/network.sqlite';
+$public = $directory . '/network-activity.json';
+try {
+    $legacy = new PDO('sqlite:' . $database);
+    $legacy->exec('CREATE TABLE node_history (callsign TEXT PRIMARY KEY, first_seen INTEGER, last_seen INTEGER)');
+    $legacy->exec("INSERT INTO node_history VALUES ('N2DX', 1735689000, $now)");
+    $legacy->exec('CREATE TABLE network_history (observed_at INTEGER PRIMARY KEY, visible_nodes INTEGER, responding_observers INTEGER, configured_observers INTEGER)');
+    $legacy->exec("INSERT INTO network_history VALUES ($now, 1, 1, 1)");
+    unset($legacy);
+    publishNetworkSnapshot($directory, ['generated_at' => $now, 'nodes' => array_values($nodes)]);
+    $config['direct_checks'] = [];
+    $db = networkDatabase($database);
+    importPreviousSoftware($db, $public, $config, $now + 900);
+    $poll = static function (int $offset, array $routes, array $reports = [], array $links = []) use ($database, $config, $now): array {
+        $observation = [
+            'routes' => ['N0OBS' => 0] + $routes, 'links' => $links, 'software' => $reports,
+            'version' => null, 'advertised_users' => [],
+        ];
+        $snapshot = snapshotNetwork(networkDatabase($database), $config, ['N0OBS' => $observation], $now + $offset);
+        return array_column($snapshot['nodes'], null, 'callsign');
+    };
+    $retained = $poll(900, []);
+    expectSame(['N0OBS', 'N2DX'], array_keys($retained), 'Import only restores software for existing nodes');
+    $node = $retained['N2DX'];
+    expectSame(['AR-Cluster', 'observer', '6.6 build 5499', 'not_seen', 1735689000, $now, null], [
+        $node['software'], $node['software_source'], $node['version'], $node['status'],
+        $node['first_seen'], $node['last_seen'], $node['users'],
+    ], 'An absent node retains software without refreshing sightings or users');
+    $node = $poll(1800, ['N2DX' => null], [], ['N2DX' => ['software' => 'DXSP']])['N2DX'];
+    expectSame('AR-Cluster', $node['software'], 'A compatibility hint cannot displace an identified family');
+    $node = $poll(2700, ['N2DX' => null], ['N2DX' => reportedDxSoftware('CCCL', null, null)])['N2DX'];
+    expectSame(['CC Cluster', null], [$node['software'], $node['version']], 'A change of family discards the old version');
+    $poll(3600, ['N2DX' => null], ['N2DX' => reportedDxSoftware('DXSP', '1.57', '939')]);
+    $poll(4500, ['N2DX' => null], ['N2DX' => reportedDxSoftware('DXSP', '1.57', '940')]);
+    $node = $poll(5400, ['N2DX' => null], [], ['N2DX' => ['software' => 'DXSP']])['N2DX'];
+    expectSame('v1.57 build 940', $node['version'], 'A type-only observation retains the newest matching build');
+    $node = $poll(4500 + 86400, ['N2DX' => null])['N2DX'];
+    expectSame('v1.57 build 940', $node['version'], 'A version at the retention boundary is still valid');
+    $node = $poll(4501 + 86400, ['N2DX' => null])['N2DX'];
+    expectSame(['DXSpider', null], [$node['software'], $node['version']], 'A type-only poll cannot renew an old build');
+    $node = $poll(5401 + 86400, ['N2DX' => null])['N2DX'];
+    expectSame([null, null, null], [$node['software'], $node['software_source'], $node['version']],
+        'A visible node loses expired software when only routes are received');
+    $later = 5402 + 86400;
+    $poll($later, ['N2DX' => null], ['N2DX' => reportedDxSoftware('DXSP', '1.57', '941')]);
+    $node = $poll($later + 900, ['N2DX' => null], ['N2DX' => reportedDxSoftware('DXSP', '1.57', null)])['N2DX'];
+    expectSame('v1.57 build 941', $node['version'], 'A matching release-only report preserves the build');
+    $node = $poll($later + 86401, [])['N2DX'];
+    expectSame('v1.57', $node['version'], 'The newer release report survives expiration of the build');
+    expectSame(false, isset($poll($later + 900 + 86401, [])['N2DX']), 'Unseen nodes expire normally');
+    expectSame(0, (int) $db->query('SELECT COUNT(*) FROM node_software')->fetchColumn(), 'Expired nodes leave no software history');
+} finally {
+    unset($db, $legacy);
+    foreach (glob($directory . '/*') as $file) {
+        unlink($file);
+    }
+    rmdir($directory);
+}
+
 echo "Network collector regression checks passed.\n";
